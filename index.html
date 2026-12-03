@@ -1,1159 +1,307 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
-<meta name="description" content="Kevin Taake - Kiribati Cyber Developer">
-<title>KEVIN TAAKE 🇰🇮 | CYBER PORTFOLIO</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071a33">
+<meta name="description" content="Kevin Taake — i-Kiribati developer, digital creator and technology enthusiast.">
+<title>KEVIN TAAKE 🇰🇮 | Developer Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
-
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
 <style>
-:root {
-  --blue:#0878ef;
-  --blue2:#00baff;
-  --dark:#10294c;
-  --white:#ffffff;
-  --bg:#f3f8ff;
-  --gray:#64748b;
-  --border:#dceaff;
-}
-
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
-
-html {
-  scroll-behavior:smooth;
-}
-
-body {
-  font-family:'Inter',sans-serif;
-  background:var(--bg);
-  color:var(--dark);
-  overflow-x:hidden;
-  isolation:isolate;
-}
-
-/* VIDEO BACKGROUND */
-
-.bg-video {
-  position:fixed;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  z-index:-2;
-  opacity:1;
-  pointer-events:none;
-}
-
-.video-overlay {
-  position:fixed;
-  inset:0;
-  z-index:-1;
-  background:rgba(245,250,255,0.30);
-  pointer-events:none;
-}
-
-/* BACKGROUND EFFECT */
-
-body::after {
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:-1;
-  pointer-events:none;
-  background-image:
-    linear-gradient(rgba(0,120,239,.035) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(0,120,239,.035) 1px,transparent 1px);
-  background-size:35px 35px;
-}
-
-.container {
-  max-width:1200px;
-  margin:auto;
-  padding:0 22px;
-}
-
-/* HEADER */
-
-header {
-  position:fixed;
-  top:0;
-  left:0;
-  width:100%;
-  z-index:1000;
-  padding:17px 0;
-  background:rgba(255,255,255,.90);
-  backdrop-filter:blur(15px);
-  border-bottom:1px solid var(--border);
-}
-
-.navbar {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-}
-
-.logo {
-  font-family:'Orbitron',sans-serif;
-  font-weight:800;
-  font-size:19px;
-  color:var(--dark);
-  text-decoration:none;
-}
-
-.logo span {
-  color:var(--blue);
-}
-
-.nav-links {
-  display:flex;
-  gap:25px;
-}
-
-.nav-links a {
-  text-decoration:none;
-  color:var(--dark);
-  font-size:13px;
-  font-weight:700;
-  transition:.3s;
-}
-
-.nav-links a:hover {
-  color:var(--blue);
-}
-
-.menu-btn {
-  display:none;
-  border:none;
-  background:var(--blue);
-  color:white;
-  padding:10px 13px;
-  border-radius:9px;
-  font-size:18px;
-}
-
-/* HERO */
-
-.hero {
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  padding:120px 0 70px;
-}
-
-.hero-grid {
-  display:grid;
-  grid-template-columns:1.2fr .8fr;
-  align-items:center;
-  gap:50px;
-}
-
-.status {
-  display:inline-flex;
-  gap:9px;
-  align-items:center;
-  background:#e5f2ff;
-  color:var(--blue);
-  padding:9px 15px;
-  border-radius:30px;
-  font-size:12px;
-  font-weight:800;
-  margin-bottom:25px;
-}
-
-.status i {
-  animation:pulse 1.5s infinite;
-}
-
-@keyframes pulse {
-  50% {opacity:.2;}
-}
-
-.hero h1 {
-  font-family:'Orbitron',sans-serif;
-  font-size:clamp(35px,5vw,65px);
-  line-height:1.15;
-  font-weight:800;
-  margin-bottom:20px;
-}
-
-.hero h1 span {
-  color:var(--blue);
-}
-
-.hero h2 {
-  color:var(--blue);
-  font-size:21px;
-  margin-bottom:18px;
-}
-
-.hero p {
-  color:#526783;
-  line-height:1.9;
-  max-width:600px;
-  margin-bottom:30px;
-}
-
-.buttons {
-  display:flex;
-  gap:14px;
-  flex-wrap:wrap;
-}
-
-.btn {
-  padding:14px 23px;
-  border-radius:10px;
-  text-decoration:none;
-  font-weight:800;
-  font-size:13px;
-  display:inline-flex;
-  gap:10px;
-  align-items:center;
-  transition:.3s;
-}
-
-.btn-primary {
-  color:white;
-  background:linear-gradient(135deg,var(--blue),var(--blue2));
-  box-shadow:0 8px 20px rgba(0,120,239,.2);
-}
-
-.btn-outline {
-  color:var(--blue);
-  border:2px solid var(--blue);
-  background:rgba(255,255,255,.8);
-}
-
-.btn:hover {
-  transform:translateY(-4px);
-}
-
-/* PROFILE */
-
-.profile-box {
-  display:flex;
-  justify-content:center;
-  position:relative;
-}
-
-.profile-frame {
-  width:320px;
-  height:320px;
-  border-radius:50%;
-  padding:8px;
-  background:linear-gradient(135deg,var(--blue),#00d4ff);
-  box-shadow:0 15px 50px rgba(0,120,239,.25);
-  animation:float 5s ease-in-out infinite;
-}
-
-.profile-frame img {
-  width:100%;
-  height:100%;
-  border-radius:50%;
-  object-fit:cover;
-  border:6px solid white;
-}
-
-@keyframes float {
-  50% {transform:translateY(-15px);}
-}
-
-.profile-label {
-  position:absolute;
-  bottom:5px;
-  background:white;
-  padding:13px 22px;
-  border-radius:12px;
-  box-shadow:0 8px 25px rgba(0,0,0,.1);
-  font-weight:900;
-  color:var(--blue);
-}
-
-/* GENERAL SECTIONS */
-
-section:not(.hero) {
-  padding:85px 0;
-}
-
-.section-heading {
-  text-align:center;
-  margin-bottom:45px;
-}
-
-.section-heading h2 {
-  font-family:'Orbitron',sans-serif;
-  font-size:30px;
-  margin-bottom:12px;
-}
-
-.section-heading h2 span {
-  color:var(--blue);
-}
-
-.section-heading p {
-  color:var(--gray);
-  font-size:14px;
-}
-
-/* ABOUT */
-
-.about-card {
-  background:rgba(255,255,255,.83);
-  border:1px solid var(--border);
-  border-radius:20px;
-  padding:35px;
-  box-shadow:0 10px 35px rgba(30,90,160,.06);
-  line-height:1.9;
-}
-
-.about-card p {
-  color:#526783;
-  margin-bottom:15px;
-}
-
-.stats {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:15px;
-  margin-top:25px;
-}
-
-.stat {
-  text-align:center;
-  background:#edf6ff;
-  padding:20px 10px;
-  border-radius:12px;
-}
-
-.stat h3 {
-  font-size:25px;
-  color:var(--blue);
-}
-
-.stat p {
-  font-size:11px;
-  margin:0;
-  font-weight:700;
-}
-
-/* SKILLS */
-
-.skills-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:20px;
-}
-
-.skill {
-  background:rgba(255,255,255,.9);
-  padding:25px;
-  border:1px solid var(--border);
-  border-radius:15px;
-  transition:.3s;
-}
-
-.skill:hover {
-  transform:translateY(-6px);
-  border-color:var(--blue);
-}
-
-.skill i {
-  color:var(--blue);
-  font-size:27px;
-  margin-bottom:17px;
-}
-
-.skill h3 {
-  font-size:17px;
-  margin-bottom:10px;
-}
-
-.skill p {
-  color:var(--gray);
-  font-size:13px;
-  line-height:1.7;
-}
-
-/* PROJECTS */
-
-.projects-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
-  gap:23px;
-}
-
-.project {
-  background:rgba(255,255,255,.94);
-  border:1px solid var(--border);
-  border-radius:17px;
-  overflow:hidden;
-  transition:.3s;
-}
-
-.project:hover {
-  transform:translateY(-7px);
-  box-shadow:0 15px 35px rgba(0,100,220,.12);
-}
-
-.project img {
-  width:100%;
-  height:200px;
-  object-fit:cover;
-  background:#e5f2ff;
-}
-
-.project-content {
-  padding:22px;
-}
-
-.project-content h3 {
-  margin-bottom:10px;
-}
-
-.project-content p {
-  color:var(--gray);
-  font-size:13px;
-  line-height:1.8;
-  margin-bottom:15px;
-}
-
-.project-tag {
-  display:inline-block;
-  background:#e5f2ff;
-  color:var(--blue);
-  padding:6px 11px;
-  font-size:10px;
-  font-weight:800;
-  border-radius:20px;
-}
-
-/* MAP */
-
-.map-container {
-  background:white;
-  padding:12px;
-  border:1px solid var(--border);
-  border-radius:17px;
-  box-shadow:0 10px 30px rgba(0,0,0,.06);
-}
-
-#map {
-  width:100%;
-  height:400px;
-  border-radius:12px;
-  z-index:1;
-}
-
-.map-caption {
-  padding:15px 5px 5px;
-  color:var(--gray);
-  font-size:13px;
-}
-
-/* CONTACT */
-
-.contact-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:25px;
-}
-
-.contact-card {
-  background:rgba(255,255,255,.92);
-  border:1px solid var(--border);
-  border-radius:17px;
-  padding:28px;
-}
-
-.contact-item {
-  display:flex;
-  align-items:center;
-  gap:15px;
-  margin:22px 0;
-}
-
-.contact-item img {
-  width:48px;
-  height:48px;
-  object-fit:cover;
-  border-radius:12px;
-  background:#eaf4ff;
-}
-
-.contact-item h4 {
-  font-size:14px;
-}
-
-.contact-item p {
-  color:var(--gray);
-  font-size:12px;
-}
-
-.socials {
-  display:flex;
-  gap:12px;
-  margin-top:25px;
-  flex-wrap:wrap;
-}
-
-.socials a {
-  width:43px;
-  height:43px;
-  display:grid;
-  place-items:center;
-  border-radius:11px;
-  color:var(--blue);
-  background:#eaf4ff;
-  text-decoration:none;
-  transition:.3s;
-}
-
-.socials a:hover {
-  color:white;
-  background:var(--blue);
-}
-
-.contact-form input,
-.contact-form textarea {
-  width:100%;
-  padding:14px;
-  border:1px solid var(--border);
-  border-radius:9px;
-  margin:10px 0 17px;
-  font-family:inherit;
-  outline:none;
-  background:#f8fbff;
-}
-
-.contact-form input:focus,
-.contact-form textarea:focus {
-  border-color:var(--blue);
-}
-
-.contact-form textarea {
-  height:120px;
-  resize:vertical;
-}
-
-.contact-form button {
-  border:none;
-  cursor:pointer;
-}
-
-/* FOOTER */
-
-footer {
-  padding:35px 0;
-  text-align:center;
-  background:rgba(255,255,255,.94);
-  border-top:1px solid var(--border);
-}
-
-footer h3 {
-  font-family:'Orbitron',sans-serif;
-  margin-bottom:10px;
-}
-
-footer h3 span {
-  color:var(--blue);
-}
-
-footer p {
-  color:var(--gray);
-  font-size:12px;
-}
-
-/* MUSIC PLAYER */
-
-.music-player {
-  position:fixed;
-  right:15px;
-  bottom:15px;
-  z-index:2000;
-  display:flex;
-  align-items:center;
-  gap:10px;
-  background:rgba(255,255,255,.96);
-  border:1px solid var(--border);
-  padding:10px;
-  border-radius:15px;
-  box-shadow:0 8px 30px rgba(0,0,0,.13);
-}
-
-.music-player img {
-  width:39px;
-  height:39px;
-  border-radius:50%;
-  object-fit:cover;
-}
-
-.music-player button {
-  border:none;
-  background:var(--blue);
-  color:white;
-  border-radius:8px;
-  padding:10px;
-  cursor:pointer;
-}
-
-/* RESPONSIVE */
-
-@media(max-width:800px) {
-  .hero-grid {
-    grid-template-columns:1fr;
-    text-align:center;
-  }
-
-  .hero p {
-    margin-left:auto;
-    margin-right:auto;
-  }
-
-  .buttons {
-    justify-content:center;
-  }
-
-  .profile-frame {
-    width:250px;
-    height:250px;
-  }
-
-  .nav-links {
-    display:none;
-    position:absolute;
-    top:100%;
-    left:0;
-    width:100%;
-    padding:22px;
-    background:white;
-    flex-direction:column;
-    border-bottom:1px solid var(--border);
-  }
-
-  .nav-links.open {
-    display:flex;
-  }
-
-  .menu-btn {
-    display:block;
-  }
-
-  .stats {
-    grid-template-columns:repeat(2,1fr);
-  }
-
-  .contact-grid {
-    grid-template-columns:1fr;
-  }
-}
-
-@media(max-width:480px) {
-  .section-heading h2 {
-    font-size:23px;
-  }
-
-  .about-card {
-    padding:22px;
-  }
-
-  .music-player {
-    bottom:10px;
-    right:10px;
-  }
-}
+:root{--blue:#1679ed;--cyan:#00c9f5;--navy:#071a33;--ink:#102847;--muted:#60758f;--pale:#edf6ff;--line:#d9e9fb;--glass:rgba(255,255,255,.86);--shadow:0 22px 70px rgba(19,75,139,.12);--radius:24px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#f5f9ff;overflow-x:hidden}
+body.lock{overflow:hidden}
+a{color:inherit}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+::selection{background:#1679ed;color:#fff}
+#ambient{position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 12% 15%,#d8edff 0,transparent 35%),radial-gradient(ellipse at 85% 40%,#d9faff 0,transparent 34%),#f6faff}
+.grid-bg{position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(#1679ed08 1px,transparent 1px),linear-gradient(90deg,#1679ed08 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(to bottom,#000,transparent 90%)}
+#particles{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.video-bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-4;opacity:.16;pointer-events:none}
+.video-tint{position:fixed;inset:0;z-index:-3;background:linear-gradient(120deg,#f5f9ffe8,#f5f9ffb8);pointer-events:none}
+.wrap{width:min(1180px,calc(100% - 40px));margin:auto}
+header{position:fixed;top:0;left:0;right:0;z-index:1000;background:#ffffffd9;border-bottom:1px solid #d9e9fb;backdrop-filter:blur(18px);transition:.3s}
+header.scrolled{box-shadow:0 8px 30px #1c4e8510}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 14px Orbitron,sans-serif;white-space:nowrap}
+.brand-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:white;background:linear-gradient(135deg,var(--blue),var(--cyan));box-shadow:0 8px 18px #1679ed35}
+.brand span{color:var(--blue)}
+.navlinks{display:flex;align-items:center;gap:23px}
+.navlinks a{text-decoration:none;font-size:11px;font-weight:800;letter-spacing:.7px;color:#47617e;transition:.2s}
+.navlinks a:hover,.navlinks a.active{color:var(--blue)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.pill{border:1px solid var(--line);background:#fff;border-radius:100px;padding:10px 14px;font-size:11px;font-weight:800;color:var(--ink);display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.pill.primary{background:linear-gradient(120deg,var(--blue),var(--cyan));color:#fff;border:0}
+.menu{display:none;border:1px solid var(--line);background:#fff;width:42px;height:42px;border-radius:12px;color:var(--blue)}
+.hero{min-height:100svh;display:flex;align-items:center;padding:130px 0 70px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:50px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid #bfe0ff;background:#eaf5ff;color:#1679ed;border-radius:100px;padding:9px 13px;font-size:10px;font-weight:900;letter-spacing:1.5px;margin-bottom:24px}
+.pulse{width:7px;height:7px;border-radius:50%;background:#15c98a;box-shadow:0 0 0 5px #15c98a20;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px #15c98a00}}
+h1{font:900 clamp(36px,5.8vw,74px)/1.08 Orbitron,sans-serif;letter-spacing:-2px;margin-bottom:18px}
+.gradient-text{background:linear-gradient(100deg,#126fe5,#00bfe9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:clamp(17px,2.2vw,24px);font-weight:800;color:#1679ed;margin-bottom:18px}
+.hero-copy{max-width:620px;color:#526b87;font-size:15px;line-height:1.9;margin-bottom:28px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 19px;border-radius:13px;text-decoration:none;font-size:12px;font-weight:900;border:1px solid var(--line);background:#fff;color:var(--ink);transition:transform .25s,box-shadow .25s,border .25s}
+.btn:hover{transform:translateY(-4px);box-shadow:0 12px 28px #1679ed18;border-color:#91c7ff}
+.btn.main{background:linear-gradient(120deg,#1679ed,#00bfe9);border:0;color:white;box-shadow:0 12px 28px #1679ed2b}
+.quickfacts{display:flex;gap:20px;flex-wrap:wrap;margin-top:30px;color:#71849a;font-size:11px;font-weight:700}
+.quickfacts span{display:flex;align-items:center;gap:7px}.quickfacts i{color:var(--blue)}
+.hero-art{position:relative;display:grid;place-items:center;min-height:440px}
+.orbit{position:absolute;width:min(410px,90%);aspect-ratio:1;border:1px solid #9ccfff88;border-radius:50%;animation:spin 30s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px dashed #91c8ff80;border-radius:50%;inset:28px}
+.orbit:after{inset:68px;border-style:solid}
+@keyframes spin{to{transform:rotate(360deg)}}
+.profile-halo{position:relative;width:min(280px,70vw);aspect-ratio:1;border-radius:50%;padding:9px;background:conic-gradient(from 30deg,var(--blue),#00e0f8,#fff,var(--blue));box-shadow:0 30px 70px #1679ed28;animation:float 6s ease-in-out infinite}
+.profile-halo img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:7px solid white;background:#e7f4ff}
+@keyframes float{50%{transform:translateY(-12px)}}
+.float-card{position:absolute;background:#ffffffed;border:1px solid #d8eaff;border-radius:16px;padding:13px 16px;box-shadow:0 16px 40px #154d8518;backdrop-filter:blur(10px)}
+.float-card strong{display:block;font-size:11px}.float-card small{display:block;color:var(--muted);font-size:9px;margin-top:5px}
+.float-card i{color:var(--blue);margin-right:7px}
+.card-top{top:55px;right:0}.card-bottom{bottom:48px;left:0}
+.section{padding:92px 0;position:relative}
+.section-head{text-align:center;margin-bottom:42px}
+.section-head .eyebrow{margin-bottom:14px}
+.section-head h2{font:800 clamp(25px,4vw,40px) Orbitron,sans-serif;margin-bottom:12px}
+.section-head h2 span{color:var(--blue)}
+.section-head p{color:var(--muted);font-size:13px;line-height:1.8}
+.about-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:22px}
+.info-card,.glass-card{background:var(--glass);border:1px solid #dceafb;border-radius:var(--radius);box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+.info-card{padding:30px}
+.info-card h3{font:800 18px Orbitron,sans-serif;margin-bottom:15px}
+.info-card p{color:#58708a;font-size:13px;line-height:1.9;margin-bottom:13px}
+.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.tag{padding:8px 11px;border-radius:100px;background:#e9f4ff;color:#1679ed;font-size:10px;font-weight:800;border:1px solid #d2e8ff}
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat-box{padding:22px;background:#f1f8ff;border:1px solid #e0efff;border-radius:16px}
+.stat-box strong{font:800 25px Orbitron,sans-serif;color:var(--blue);display:block}
+.stat-box span{display:block;font-size:10px;color:#71849a;font-weight:800;letter-spacing:1px;margin-top:8px}
+.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.skill{padding:23px;background:#ffffffd9;border:1px solid var(--line);border-radius:18px;transition:.25s}
+.skill:hover{transform:translateY(-6px);border-color:#91c7ff;box-shadow:0 18px 35px #1679ed13}
+.skill-icon{width:47px;height:47px;border-radius:14px;background:#eaf5ff;color:var(--blue);display:grid;place-items:center;font-size:20px;margin-bottom:17px}
+.skill h3{font-size:14px;margin-bottom:9px}.skill p{font-size:11px;color:var(--muted);line-height:1.8}
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.project{overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:20px;transition:.25s}
+.project:hover{transform:translateY(-7px);box-shadow:0 22px 45px #1679ed18}
+.project-media{height:190px;background:linear-gradient(135deg,#eaf5ff,#cceaff);position:relative;overflow:hidden;display:grid;place-items:center}
+.project-media img{width:100%;height:100%;object-fit:cover}
+.project-media .placeholder{font:900 38px Orbitron,sans-serif;color:#1679ed44}
+.project-content{padding:22px}.project-content h3{font-size:15px;margin-bottom:10px}.project-content p{font-size:12px;line-height:1.8;color:var(--muted);min-height:64px}
+.project-foot{display:flex;align-items:center;justify-content:space-between;margin-top:17px}
+.project-foot .tag{font-size:9px}.project-foot a{color:var(--blue);text-decoration:none;font-size:11px;font-weight:900}
+.map-layout{display:grid;grid-template-columns:1fr 300px;gap:16px}
+.map-card{overflow:hidden;border-radius:22px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}
+.map-title{display:flex;align-items:center;justify-content:space-between;padding:16px 19px;border-bottom:1px solid var(--line)}
+.map-title strong{font:700 12px Orbitron,sans-serif}.map-title span{font-size:10px;color:var(--blue);font-weight:800}
+#map{height:440px;width:100%;background:#e5f2ff}
+.map-caption{padding:13px 18px;color:var(--muted);font-size:10px;border-top:1px solid var(--line)}
+.map-side{display:flex;flex-direction:column;gap:15px}
+.map-profile{padding:22px;text-align:center}
+.map-profile img{width:82px;height:82px;border-radius:50%;object-fit:cover;border:3px solid var(--cyan);box-shadow:0 0 0 6px #1679ed12;margin-bottom:12px}
+.map-profile h3{font:800 13px Orbitron,sans-serif}.map-profile p{font-size:10px;color:var(--muted);margin-top:8px}
+.map-actions{padding:18px}.map-actions p{font-size:11px;line-height:1.7;color:var(--muted);margin-bottom:10px}
+.map-actions button{width:100%;margin-top:8px}
+.event-list{padding:0 18px 18px}.event{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #e7f1fc;font-size:11px}.event-icon{width:34px;height:34px;display:grid;place-items:center;background:#eaf5ff;border-radius:10px;color:var(--blue)}.event small{display:block;color:var(--muted);margin-top:4px;font-size:9px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.contact-card{padding:28px}.contact-card h3{font:800 15px Orbitron,sans-serif;margin-bottom:18px}
+.contact-line{display:flex;align-items:center;gap:13px;margin:17px 0}.contact-line i{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#eaf5ff;color:var(--blue)}
+.contact-line strong{font-size:12px;display:block}.contact-line small{font-size:11px;color:var(--muted);display:block;margin-top:4px}
+.socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.socials a{width:42px;height:42px;border-radius:12px;background:#eaf5ff;color:var(--blue);display:grid;place-items:center;text-decoration:none;transition:.2s}.socials a:hover{background:var(--blue);color:white;transform:translateY(-3px)}
+form label{display:block;font-size:10px;font-weight:800;color:#526b87;margin:12px 0 7px}
+form input,form textarea{width:100%;border:1px solid var(--line);background:#f8fbff;border-radius:11px;padding:13px;outline:none;color:var(--ink);font-size:12px}
+form input:focus,form textarea:focus{border-color:#83bfff;box-shadow:0 0 0 4px #1679ed10}
+form textarea{min-height:115px;resize:vertical}
+form button{margin-top:14px;width:100%}
+footer{padding:30px 0;text-align:center;background:#fff;border-top:1px solid var(--line);color:var(--muted);font-size:10px}
+footer strong{font:800 13px Orbitron,sans-serif;color:var(--ink);display:block;margin-bottom:9px}
+footer strong span{color:var(--blue)}
+.music{position:fixed;right:18px;bottom:18px;z-index:1200;display:flex;align-items:center;gap:10px;padding:9px;background:#ffffffed;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 35px #0a315b22;backdrop-filter:blur(12px)}
+.music img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #d5eaff}
+.music button{border:0;background:var(--blue);color:#fff;width:37px;height:37px;border-radius:10px}
+.music button.secondary{background:#eaf5ff;color:var(--blue)}
+.music-label{font-size:10px;font-weight:800;max-width:95px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music-label small{display:block;font-size:9px;color:var(--muted);font-weight:500;margin-top:4px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:2000;background:#071a33;color:white;padding:12px 16px;border-radius:12px;font-size:11px;box-shadow:0 12px 30px #0002;transition:.25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));z-index:2000}
+@media(max-width:950px){.navlinks{gap:13px}.navlinks a{font-size:10px}.hero-grid{gap:25px}.skills-grid{grid-template-columns:repeat(2,1fr)}.project-grid{grid-template-columns:repeat(2,1fr)}.map-layout{grid-template-columns:1fr 260px}}
+@media(max-width:760px){.wrap{width:min(100% - 28px,1180px)}.nav{height:68px}.nav-actions .pill{display:none}.menu{display:grid;place-items:center}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;padding:18px;background:#fffffff5;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch}.navlinks.open{display:flex}.navlinks a{padding:12px;font-size:12px}.hero{padding-top:105px}.hero-grid{grid-template-columns:1fr;text-align:center}.hero-copy{margin-inline:auto}.ctas,.quickfacts{justify-content:center}.hero-art{min-height:350px}.orbit{width:330px}.profile-halo{width:220px}.card-top{right:4%}.card-bottom{left:4%}.section{padding:70px 0}.about-layout,.map-layout,.contact-grid{grid-template-columns:1fr}.map-side{display:grid;grid-template-columns:1fr 1fr}.map-events{grid-column:1/-1}}
+@media(max-width:520px){h1{letter-spacing:-1px}.hero-art{min-height:315px}.orbit{width:285px}.profile-halo{width:195px}.float-card{padding:10px 12px}.card-top{top:24px}.card-bottom{bottom:25px}.skills-grid,.project-grid{grid-template-columns:1fr}.project-media{height:210px}.map-side{display:flex}#map{height:350px}.music{right:10px;bottom:10px}.music-label{display:none}.section-head{margin-bottom:30px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
-
 <body>
-
-<!-- BACKGROUND VIDEO -->
-<video class="bg-video" autoplay muted loop playsinline>
-  <source src="assets/bg.mp4" type="video/mp4">
-</video>
-<div class="video-overlay"></div>
-
-<!-- HEADER -->
-<header>
-  <div class="container navbar">
-
-    <a href="#home" class="logo">
-      KEVIN<span>TAAKE 🇰🇮</span>
-    </a>
-
-    <nav class="nav-links" id="navLinks">
-      <a href="#home">HOME</a>
-      <a href="#about">ABOUT</a>
-      <a href="#skills">SKILLS</a>
-      <a href="#projects">PROJECTS</a>
-      <a href="#location">LOCATION</a>
-      <a href="#contact">CONTACT</a>
-    </nav>
-
-    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">
-      <i class="fas fa-bars"></i>
-    </button>
-
-  </div>
-</header>
-
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="container hero-grid">
-
-    <div>
-      <div class="status">
-        <i class="fas fa-circle"></i>
-        KIRIBATI DIGITAL CREATOR
-      </div>
-
-      <h1>
-        MAURI, I'M<br>
-        <span>KEVIN TAAKE</span>
-      </h1>
-
-      <h2>CYBER DEVELOPER 🇰🇮</h2>
-
-      <p>
-        Welcome to my digital world. I am passionate about
-        technology, website development, programming,
-        Termux scripting, gaming projects and digital creativity.
-        Building ideas into reality from Kiribati.
-      </p>
-
-      <div class="buttons">
-        <a href="#projects" class="btn btn-primary">
-          <i class="fas fa-rocket"></i> EXPLORE PROJECTS
-        </a>
-
-        <a href="#contact" class="btn btn-outline">
-          <i class="fas fa-envelope"></i> CONTACT ME
-        </a>
-      </div>
-    </div>
-
-    <div class="profile-box">
-      <div class="profile-frame">
-        <img src="assets/profile.png" alt="Kevin Taake Profile">
-      </div>
-
-      <div class="profile-label">
-        KEVIN TAAKE 🇰🇮
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="container">
-
-    <div class="section-heading">
-      <h2>ABOUT <span>ME</span></h2>
-      <p>Discover my digital journey</p>
-    </div>
-
-    <div class="about-card">
-      <h2>KEVIN TAAKE EREKANA 🇰🇮</h2>
-
-      <p>
-        MAURI! I am a digital creator from Kiribati.
-        I enjoy exploring technology, creating websites,
-        learning programming and developing digital projects.
-      </p>
-
-      <p>
-        My interests include HTML, CSS, JavaScript, Python,
-        Linux, Termux and creative technology.
-        My goal is to continue learning and building useful
-        digital experiences.
-      </p>
-
-      <div class="stats">
-        <div class="stat">
-          <h3>🇰🇮</h3>
-          <p>KIRIBATI</p>
-        </div>
-
-        <div class="stat">
-          <h3>WEB</h3>
-          <p>DEVELOPMENT</p>
-        </div>
-
-        <div class="stat">
-          <h3>TECH</h3>
-          <p>CREATIVITY</p>
-        </div>
-
-        <div class="stat">
-          <h3>24/7</h3>
-          <p>LEARNING</p>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-  <div class="container">
-
-    <div class="section-heading">
-      <h2>MY <span>SKILLS</span></h2>
-      <p>Technology and development interests</p>
-    </div>
-
-    <div class="skills-grid">
-
-      <div class="skill">
-        <i class="fas fa-code"></i>
-        <h3>Web Development</h3>
-        <p>HTML, CSS, JavaScript and responsive website design.</p>
-      </div>
-
-      <div class="skill">
-        <i class="fab fa-python"></i>
-        <h3>Python</h3>
-        <p>Python programming and creative scripting projects.</p>
-      </div>
-
-      <div class="skill">
-        <i class="fas fa-terminal"></i>
-        <h3>Termux & Linux</h3>
-        <p>Command-line tools, Linux learning and automation.</p>
-      </div>
-
-      <div class="skill">
-        <i class="fas fa-gamepad"></i>
-        <h3>Game Development</h3>
-        <p>Gaming projects, customization and digital creativity.</p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="container">
-
-    <div class="section-heading">
-      <h2>MY <span>PROJECTS</span></h2>
-      <p>Explore my digital creations</p>
-    </div>
-
-    <div class="projects-grid">
-
-      <div class="project">
-        <img src="assets/learning.png" alt="Learning Hub">
-        <div class="project-content">
-          <h3>LEARNING HUB</h3>
-          <p>
-            A digital learning project designed to explore
-            educational resources and technology.
-          </p>
-          <span class="project-tag">EDUCATION</span>
-        </div>
-      </div>
-
-      <div class="project">
-        <img src="assets/hook.png" alt="Hook Generator">
-        <div class="project-content">
-          <h3>HOOK GENERATOR</h3>
-          <p>
-            A creative development project for experimenting
-            with digital tools and interfaces.
-          </p>
-          <span class="project-tag">DEVELOPMENT</span>
-        </div>
-      </div>
-
-      <div class="project">
-        <img src="assets/hhhh.png" alt="Digital Project">
-        <div class="project-content">
-          <h3>DIGITAL PROJECT</h3>
-          <p>
-            Another part of my technology journey and
-            personal development portfolio.
-          </p>
-          <span class="project-tag">TECHNOLOGY</span>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- LOCATION MAP -->
-<section id="location">
-  <div class="container">
-
-    <div class="section-heading">
-      <h2>MY <span>LOCATION</span></h2>
-      <p>Kiribati - South Tarawa 🇰🇮</p>
-    </div>
-
-    <div class="map-container">
-      <div id="map"></div>
-
-      <div class="map-caption">
-        <i class="fas fa-location-dot"></i>
-        SOUTH TARAWA, KIRIBATI
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="container">
-
-    <div class="section-heading">
-      <h2>GET IN <span>TOUCH</span></h2>
-      <p>Connect with Kevin Taake</p>
-    </div>
-
-    <div class="contact-grid">
-
-      <div class="contact-card">
-
-        <h3>CONTACT INFORMATION</h3>
-
-        <div class="contact-item">
-          <img src="assets/location.png" alt="Location">
-          <div>
-            <h4>LOCATION</h4>
-            <p>Kiribati 🇰🇮</p>
-          </div>
-        </div>
-
-        <div class="contact-item">
-          <img src="assets/email.png" alt="Email">
-          <div>
-            <h4>EMAIL</h4>
-            <p>baraamwords@gmail.com</p>
-          </div>
-        </div>
-
-        <div class="contact-item">
-          <img src="assets/phone.png" alt="Phone">
-          <div>
-            <h4>PHONE</h4>
-            <p>Available on request</p>
-          </div>
-        </div>
-
-        <div class="socials">
-          <a href="https://github.com/kevintaake" target="_blank" rel="noopener" aria-label="GitHub">
-            <i class="fab fa-github"></i>
-          </a>
-
-          <a href="https://t.me/kevintaake" target="_blank" rel="noopener" aria-label="Telegram">
-            <i class="fab fa-telegram"></i>
-          </a>
-
-          <a href="https://www.facebook.com/kevinbarai" target="_blank" rel="noopener" aria-label="Facebook">
-            <i class="fab fa-facebook"></i>
-          </a>
-
-          <a href="https://www.youtube.com/@KEVINTAAKEMATAIO" target="_blank" rel="noopener" aria-label="YouTube">
-            <i class="fab fa-youtube"></i>
-          </a>
-        </div>
-
-      </div>
-
-      <div class="contact-card contact-form">
-
-        <h3>SEND A MESSAGE</h3>
-
-        <form id="contactForm">
-
-          <label for="name">Your Name</label>
-          <input type="text" id="name" placeholder="Enter your name" required>
-
-          <label for="email">Your Email</label>
-          <input type="email" id="email" placeholder="Enter your email" required>
-
-          <label for="message">Message</label>
-          <textarea id="message" placeholder="Write your message..." required></textarea>
-
-          <button type="submit" class="btn btn-primary">
-            <i class="fas fa-paper-plane"></i> SEND MESSAGE
-          </button>
-
-        </form>
-
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="container">
-    <h3>KEVIN <span>TAAKE 🇰🇮</span></h3>
-    <p>CYBER DEVELOPER | KIRIBATI DIGITAL CREATOR</p>
-    <br>
-    <p>© <span id="year"></span> KEVIN TAAKE. ALL RIGHTS RESERVED.</p>
-  </div>
-</footer>
-
-<!-- MUSIC PLAYER -->
-<div class="music-player">
-
-  <img src="assets/profile.png" alt="Kevin">
-
-  <audio id="music" preload="none"></audio>
-
-  <button id="playBtn" aria-label="Play or pause music">
-    <i class="fas fa-play"></i>
-  </button>
-
-  <button id="nextBtn" aria-label="Next song">
-    <i class="fas fa-forward"></i>
-  </button>
-
+<div id="ambient"></div><div class="grid-bg"></div><canvas id="particles"></canvas>
+<video class="video-bg" autoplay muted loop playsinline aria-hidden="true"><source src="bg.mp4" type="video/mp4"></video><div class="video-tint"></div>
+<div class="progress" id="progress"></div>
+
+<header id="header"><div class="wrap nav">
+<a class="brand" href="#home"><div class="brand-mark"><i class="fa-solid fa-code"></i></div><div>KEVIN <span>TAAKE 🇰🇮</span></div></a>
+<nav class="navlinks" id="navlinks"><a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#skills">SKILLS</a><a href="#projects">PROJECTS</a><a href="#location">LOCATION</a><a href="#contact">CONTACT</a></nav>
+<div class="nav-actions"><a class="pill primary" href="#projects"><i class="fa-solid fa-rocket"></i> EXPLORE</a><button class="menu" id="menu" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button></div>
+</div></header>
+
+<section class="hero" id="home"><div class="wrap hero-grid">
+<div class="hero-copybox">
+<div class="eyebrow"><span class="pulse"></span> I-KIRIBATI DEVELOPER · DIGITAL CREATOR</div>
+<h1>MAURI,<br>I'M <span class="gradient-text">KEVIN TAAKE</span></h1>
+<div class="role">Developer · Technology Creator 🇰🇮</div>
+<p class="hero-copy">Welcome to my digital world. I build websites, explore programming, create interactive projects and learn new technology. Turning ideas into digital experiences from Kiribati.</p>
+<div class="ctas"><a class="btn main" href="#projects"><i class="fa-solid fa-rocket"></i> EXPLORE PROJECTS</a><a class="btn" href="#contact"><i class="fa-regular fa-paper-plane"></i> CONTACT ME</a></div>
+<div class="quickfacts"><span><i class="fa-solid fa-location-dot"></i> Kiribati 🇰🇮</span><span><i class="fa-solid fa-laptop-code"></i> Web & Software</span><span><i class="fa-solid fa-lightbulb"></i> Always learning</span></div>
 </div>
+<div class="hero-art"><div class="orbit"></div><div class="profile-halo"><img src="https://raw.githubusercontent.com/kevintaake/PORTFOLIO/main/file_00000000fcf0820ba61712a286de947a.png" alt="Kevin Taake profile photo"></div>
+<div class="float-card card-top"><strong><i class="fa-solid fa-circle-check"></i> DIGITAL CREATOR</strong><small>Building from Kiribati</small></div>
+<div class="float-card card-bottom"><strong><i class="fa-solid fa-code"></i> KEVIN TAAKE 🇰🇮</strong><small>Developer portfolio</small></div></div>
+</div></section>
 
-<!-- MAP LIBRARY -->
+<section class="section" id="about"><div class="wrap">
+<div class="section-head reveal"><div class="eyebrow">WHO I AM</div><h2>ABOUT <span>ME</span></h2><p>My journey through technology, creativity and digital development.</p></div>
+<div class="about-layout">
+<div class="info-card reveal"><h3>KEVIN TAAKE EREKANA 🇰🇮</h3><p>Mauri! I am an i-Kiribati developer and digital creator. I enjoy learning how technology works, building websites and turning creative ideas into useful digital projects.</p><p>My interests include web development, programming, Linux, Termux, maps, interactive interfaces and game-related projects. I keep learning and improving one project at a time.</p><div class="badge-row"><span class="tag">Kiribati 🇰🇮</span><span class="tag">Developer</span><span class="tag">Digital creator</span><span class="tag">Technology</span></div></div>
+<div class="stats-grid reveal"><div class="stat-box"><strong>🇰🇮</strong><span>HOME · KIRIBATI</span></div><div class="stat-box"><strong>WEB</strong><span>DEVELOPMENT</span></div><div class="stat-box"><strong>CODE</strong><span>PROGRAMMING</span></div><div class="stat-box"><strong>∞</strong><span>LEARNING JOURNEY</span></div></div>
+</div></div></section>
+
+<section class="section" id="skills"><div class="wrap">
+<div class="section-head reveal"><div class="eyebrow">WHAT I EXPLORE</div><h2>MY <span>SKILLS</span></h2><p>Tools and technologies I practice and use in personal projects.</p></div>
+<div class="skills-grid">
+<div class="skill reveal"><div class="skill-icon"><i class="fa-brands fa-html5"></i></div><h3>Web Development</h3><p>HTML, CSS, JavaScript, responsive layouts and interactive websites.</p></div>
+<div class="skill reveal"><div class="skill-icon"><i class="fa-brands fa-python"></i></div><h3>Python</h3><p>Learning Python programming, automation concepts and useful scripts.</p></div>
+<div class="skill reveal"><div class="skill-icon"><i class="fa-solid fa-terminal"></i></div><h3>Linux & Termux</h3><p>Command-line workflows, Linux basics, shell tools and development setup.</p></div>
+<div class="skill reveal"><div class="skill-icon"><i class="fa-brands fa-github"></i></div><h3>GitHub</h3><p>Version control, repositories, project hosting and GitHub Pages.</p></div>
+<div class="skill reveal"><div class="skill-icon"><i class="fa-solid fa-mobile-screen"></i></div><h3>Android Projects</h3><p>Exploring Android development tools and mobile-first experiences.</p></div>
+<div class="skill reveal"><div class="skill-icon"><i class="fa-solid fa-map-location-dot"></i></div><h3>Interactive Maps</h3><p>Leaflet maps, map markers and browser-based location features.</p></div>
+<div class="skill reveal"><div class="skill-icon"><i class="fa-solid fa-gamepad"></i></div><h3>Game Projects</h3><p>Gaming interfaces, creative experiments and game-related web tools.</p></div>
+<div class="skill reveal"><div class="skill-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div><h3>Creative UI</h3><p>Animated interfaces, clean visual systems and digital experiences.</p></div>
+</div></div></section>
+
+<section class="section" id="projects"><div class="wrap">
+<div class="section-head reveal"><div class="eyebrow">MADE WITH CURIOSITY</div><h2>FEATURED <span>PROJECTS</span></h2><p>A selection of personal development ideas and digital experiments.</p></div>
+<div class="project-grid">
+<article class="project reveal"><div class="project-media"><img src="learning.png" alt="Learning Hub project" onerror="this.remove();this.parentElement.innerHTML='<div class=&quot;placeholder&quot;>LEARN</div>'"></div><div class="project-content"><h3>Learning Hub</h3><p>A digital learning concept for exploring educational resources and technology topics.</p><div class="project-foot"><span class="tag">EDUCATION</span><a href="https://github.com/kevintaake" target="_blank" rel="noopener">VIEW <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></div></article>
+<article class="project reveal"><div class="project-media"><img src="hook.png" alt="Creative tool project" onerror="this.remove();this.parentElement.innerHTML='<div class=&quot;placeholder&quot;>CREATE</div>'"></div><div class="project-content"><h3>Creative Tool</h3><p>A web interface experiment for creative digital tools and interactive components.</p><div class="project-foot"><span class="tag">WEB TOOL</span><a href="https://github.com/kevintaake" target="_blank" rel="noopener">VIEW <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></div></article>
+<article class="project reveal"><div class="project-media"><img src="hhhh.png" alt="Digital project" onerror="this.remove();this.parentElement.innerHTML='<div class=&quot;placeholder&quot;>DIGITAL</div>'"></div><div class="project-content"><h3>Digital Project</h3><p>A personal technology project focused on learning, design and useful features.</p><div class="project-foot"><span class="tag">TECHNOLOGY</span><a href="https://github.com/kevintaake" target="_blank" rel="noopener">VIEW <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></div></article>
+</div></div></section>
+
+<section class="section" id="location"><div class="wrap">
+<div class="section-head reveal"><div class="eyebrow">ISLANDS OF KIRIBATI</div><h2>MY <span>LOCATION</span></h2><p>Interactive map of South Tarawa. Use the location button to request your phone's current GPS position.</p></div>
+<div class="map-layout">
+<div class="map-card reveal"><div class="map-title"><strong><i class="fa-solid fa-satellite-dish"></i> LIVE LOCATION MAP</strong><span>OPENSTREETMAP</span></div><div id="map"></div><div class="map-caption" id="mapCaption">Map starts at South Tarawa, Kiribati. GPS requires permission and a secure HTTPS site.</div></div>
+<div class="map-side">
+<div class="glass-card map-profile reveal"><img src="https://raw.githubusercontent.com/kevintaake/PORTFOLIO/main/file_00000000fcf0820ba61712a286de947a.png" alt="Kevin Taake"><h3>KEVIN TAAKE 🇰🇮</h3><p>Developer · Kiribati</p></div>
+<div class="glass-card map-actions reveal"><p>Your device location is requested only after you press the button. The browser shows a permission prompt.</p><button class="btn main" id="locateBtn"><i class="fa-solid fa-location-crosshairs"></i> LOCATE MY DEVICE</button><button class="btn" id="tarawaBtn"><i class="fa-solid fa-map"></i> SOUTH TARAWA</button></div>
+<div class="glass-card map-events reveal"><div class="map-title"><strong>GIFT EVENT RADAR</strong><span id="giftStatus">READY</span></div><div class="event-list" id="giftFeed"><div class="event"><div class="event-icon"><i class="fa-solid fa-satellite"></i></div><div><strong>Radar initialized</strong><small>Connected gift events appear here</small></div></div></div><div style="padding:0 18px 18px"><button class="btn" id="giftDemo" style="width:100%">🎁 PREVIEW GIFT EVENT</button></div></div>
+</div></div></div></section>
+
+<section class="section" id="contact"><div class="wrap">
+<div class="section-head reveal"><div class="eyebrow">LET'S CONNECT</div><h2>GET IN <span>TOUCH</span></h2><p>Have a project idea or want to connect? Send a message.</p></div>
+<div class="contact-grid">
+<div class="glass-card contact-card reveal"><h3>CONTACT INFORMATION</h3>
+<div class="contact-line"><i class="fa-solid fa-location-dot"></i><div><strong>Location</strong><small>Kiribati 🇰🇮</small></div></div>
+<div class="contact-line"><i class="fa-regular fa-envelope"></i><div><strong>Email</strong><small>baraamwords@gmail.com</small></div></div>
+<div class="contact-line"><i class="fa-solid fa-phone"></i><div><strong>Phone</strong><small>Available on request</small></div></div>
+<div class="socials"><a href="https://github.com/kevintaake" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a><a href="https://t.me/kevintaake" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a><a href="https://www.facebook.com/kevinbarai" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a><a href="https://www.youtube.com/@KEVINTAAKEMATAIO" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a><a href="https://www.tiktok.com/@nabutae.com4" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a></div>
+</div>
+<div class="glass-card contact-card reveal"><h3>SEND A MESSAGE</h3><form id="contactForm"><label for="name">YOUR NAME</label><input id="name" name="name" required placeholder="Enter your name"><label for="email">YOUR EMAIL</label><input id="email" name="email" type="email" required placeholder="Enter your email"><label for="message">MESSAGE</label><textarea id="message" name="message" required placeholder="Write your message..."></textarea><button class="btn main" type="submit"><i class="fa-solid fa-paper-plane"></i> OPEN EMAIL APP</button></form></div>
+</div></div></section>
+
+<footer><div class="wrap"><strong>KEVIN <span>TAAKE 🇰🇮</span></strong><p>i-Kiribati Developer · Digital Creator · Technology</p><p style="margin-top:10px">© <span id="year"></span> KEVIN TAAKE. Built with HTML, CSS & JavaScript.</p></div></footer>
+
+<div class="music" aria-label="Music player"><img src="https://raw.githubusercontent.com/kevintaake/PORTFOLIO/main/file_00000000fcf0820ba61712a286de947a.png" alt="Kevin"><div class="music-label" id="songLabel">Portfolio music<small id="songSub">Tap play to start</small></div><button id="playBtn" aria-label="Play music"><i class="fa-solid fa-play"></i></button><button class="secondary" id="nextBtn" aria-label="Next track"><i class="fa-solid fa-forward"></i></button><audio id="audio" preload="none"></audio></div>
+<div class="toast" id="toast" role="status"></div>
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
 <script>
+(() => {
+"use strict";
+const $=(s,root=document)=>root.querySelector(s);
+const $$=(s,root=document)=>[...root.querySelectorAll(s)];
+$("#year").textContent=new Date().getFullYear();
 
-/* MOBILE MENU */
+// Navigation and scroll effects
+const header=$("#header"), nav=$("#navlinks"), menu=$("#menu");
+menu.addEventListener("click",()=>{nav.classList.toggle("open");menu.innerHTML=nav.classList.contains("open")?'<i class="fa-solid fa-xmark"></i>':'<i class="fa-solid fa-bars"></i>';});
+$$(".navlinks a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.innerHTML='<i class="fa-solid fa-bars"></i>';}));
+const progress=$("#progress");
+function onScroll(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+"%";header.classList.toggle("scrolled",scrollY>20);}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
 
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
+// Scroll reveal and active navigation
+const revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");revealObserver.unobserve(e.target);}}),{threshold:.12});
+$$(".reveal").forEach(el=>revealObserver.observe(el));
+const sectionObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){const id=e.target.id;$$(".navlinks a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+id));}}),{rootMargin:"-35% 0px -55% 0px"});
+$$("section[id]").forEach(s=>sectionObserver.observe(s));
 
-menuBtn.addEventListener("click", () => {
-  navLinks.classList.toggle("open");
+// Soft animated particles, reduced-motion aware
+const canvas=$("#particles"),ctx=canvas.getContext("2d");let particles=[],raf;
+function resizeCanvas(){const dpr=Math.min(devicePixelRatio||1,2);canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr;canvas.style.width=innerWidth+"px";canvas.style.height=innerHeight+"px";ctx.setTransform(dpr,0,0,dpr,0,0);particles=Array.from({length:Math.min(65,Math.floor(innerWidth/20))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.7+.4,v:Math.random()*.25+.08}));}
+function drawParticles(){ctx.clearRect(0,0,innerWidth,innerHeight);for(const p of particles){p.y-=p.v;if(p.y<0)p.y=innerHeight;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle="rgba(22,121,237,.28)";ctx.fill();}raf=requestAnimationFrame(drawParticles);}
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){resizeCanvas();drawParticles();addEventListener("resize",resizeCanvas);}
+
+// Leaflet map
+const tarawa=[1.451,173.035];let map,kevinMarker,gpsCircle;
+const profileURL="https://raw.githubusercontent.com/kevintaake/PORTFOLIO/main/file_00000000fcf0820ba61712a286de947a.png";
+if(window.L){
+ map=L.map("map",{zoomControl:true}).setView(tarawa,11);
+ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+ const photoIcon=L.divIcon({className:"",html:'<img src="'+profileURL+'" style="width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid #00c9f5;box-shadow:0 0 0 6px #1679ed25,0 0 25px #00c9f566;background:white" alt="Kevin Taake">',iconSize:[58,58],iconAnchor:[29,29]});
+ kevinMarker=L.marker(tarawa,{icon:photoIcon}).addTo(map).bindPopup("<b>KEVIN TAAKE 🇰🇮</b><br>South Tarawa, Kiribati").openPopup();
+ setTimeout(()=>map.invalidateSize(),300);
+}else{$("#map").innerHTML="Map library could not load. Check your internet connection.";}
+
+function toast(message){const t=$("#toast");t.textContent=message;t.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),3200);}
+$("#locateBtn").addEventListener("click",()=>{
+ if(!navigator.geolocation){toast("This browser does not support GPS location.");return;}
+ $("#mapCaption").textContent="Requesting your phone's GPS permission…";
+ navigator.geolocation.getCurrentPosition(pos=>{
+  const lat=pos.coords.latitude,lon=pos.coords.longitude,accuracy=pos.coords.accuracy;
+  map.setView([lat,lon],16);kevinMarker.setLatLng([lat,lon]).bindPopup("<b>KEVIN TAAKE 🇰🇮</b><br>Your device GPS location").openPopup();
+  if(gpsCircle)map.removeLayer(gpsCircle);gpsCircle=L.circle([lat,lon],{radius:accuracy,color:"#1679ed",fillColor:"#00c9f5",fillOpacity:.12,weight:2}).addTo(map);
+  $("#mapCaption").textContent="Your device location is shown in this browser. Approximate accuracy: "+Math.round(accuracy)+" metres.";
+  toast("Your GPS location is now on the map.");
+ },err=>{const msg=err.code===1?"Location permission was denied. Allow location in browser settings.":"GPS unavailable. Check location services and HTTPS.";$("#mapCaption").textContent=msg;toast(msg);},{enableHighAccuracy:true,timeout:20000,maximumAge:0});
+});
+$("#tarawaBtn").addEventListener("click",()=>{map.setView(tarawa,11);kevinMarker.setLatLng(tarawa).bindPopup("<b>KEVIN TAAKE 🇰🇮</b><br>South Tarawa, Kiribati");if(gpsCircle){map.removeLayer(gpsCircle);gpsCircle=null;}$("#mapCaption").textContent="Map centered on South Tarawa, Kiribati.";});
+
+// Gift event UI preview only. Real LIVE events require an authorized provider/backend.
+let giftCount=0;
+$("#giftDemo").addEventListener("click",()=>{
+ const examples=[{user:"@KiribatiViewer",gift:"Rose",emoji:"🌹"},{user:"@OceanSupporter",gift:"Heart",emoji:"💙"},{user:"@LiveCreator",gift:"Gift",emoji:"🎁"}];
+ const d=examples[Math.floor(Math.random()*examples.length)];giftCount++;
+ const row=document.createElement("div");row.className="event";
+ const icon=document.createElement("div");icon.className="event-icon";icon.textContent=d.emoji;
+ const text=document.createElement("div");const strong=document.createElement("strong");strong.textContent=d.user;const small=document.createElement("small");small.textContent="Preview: sent "+d.gift; text.append(strong,small);row.append(icon,text);
+ $("#giftFeed").prepend(row);while($("#giftFeed").children.length>4)$("#giftFeed").lastElementChild.remove();
+ $("#giftStatus").textContent="PREVIEW "+giftCount;toast("Preview gift event added. This is not a real TikTok event.");
 });
 
-document.querySelectorAll(".nav-links a").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-  });
+// Contact form opens user's email app; no form data is sent to a server.
+$("#contactForm").addEventListener("submit",e=>{
+ e.preventDefault();const name=$("#name").value.trim(),email=$("#email").value.trim(),message=$("#message").value.trim();
+ const subject=encodeURIComponent("Portfolio message from "+name),body=encodeURIComponent("Name: "+name+"\nEmail: "+email+"\n\nMessage:\n"+message);
+ location.href="mailto:baraamwords@gmail.com?subject="+subject+"&body="+body;
 });
 
-/* FOOTER YEAR */
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-/* CONTACT FORM */
-
-document.getElementById("contactForm")
-.addEventListener("submit", function(e) {
-  e.preventDefault();
-
-  const name = document.getElementById("name").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const message = document.getElementById("message").value.trim();
-
-  const subject = encodeURIComponent("Website message from " + name);
-  const body = encodeURIComponent(
-    "Name: " + name +
-    "\nEmail: " + email +
-    "\n\nMessage:\n" + message
-  );
-
-  window.location.href =
-    "mailto:baraamwords@gmail.com?subject=" +
-    subject + "&body=" + body;
-});
-
-/* TARAWA MAP */
-
-const map = L.map("map").setView([1.451, 173.035], 11);
-
-L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-  maxZoom: 19
-}).addTo(map);
-
-L.marker([1.451, 173.035])
-.addTo(map)
-.bindPopup("<b>South Tarawa 🇰🇮</b><br>Kiribati")
-.openPopup();
-
-/* MUSIC PLAYER */
-
-const music = document.getElementById("music");
-const playBtn = document.getElementById("playBtn");
-const nextBtn = document.getElementById("nextBtn");
-
-const songs = [
-  "assets/music1.mp3",
-  "assets/music2.mp3",
-  "assets/music3.mp3"
-];
-
-let currentSong = 0;
-
-music.src = songs[currentSong];
-
-function updatePlayButton(playing) {
-  playBtn.innerHTML = playing
-    ? '<i class="fas fa-pause"></i>'
-    : '<i class="fas fa-play"></i>';
-}
-
-async function playMusic() {
-  try {
-    await music.play();
-    updatePlayButton(true);
-  } catch(error) {
-    updatePlayButton(false);
-    alert("Please check your music files.");
-  }
-}
-
-playBtn.addEventListener("click", () => {
-  if(music.paused) {
-    playMusic();
-  } else {
-    music.pause();
-    updatePlayButton(false);
-  }
-});
-
-nextBtn.addEventListener("click", () => {
-  currentSong = (currentSong + 1) % songs.length;
-  music.src = songs[currentSong];
-  playMusic();
-});
-
-music.addEventListener("ended", () => {
-  currentSong = (currentSong + 1) % songs.length;
-  music.src = songs[currentSong];
-  playMusic();
-});
-
-music.addEventListener("pause", () => {
-  updatePlayButton(false);
-});
-
-music.addEventListener("play", () => {
-  updatePlayButton(true);
-});
-
+// Playlist player
+const audio=$("#audio"),play=$("#playBtn"),next=$("#nextBtn"),label=$("#songLabel"),sub=$("#songSub");
+const songs=["music1.mp3","music2.mp3","music3.mp3"];let song=0;
+function loadSong(){audio.src=songs[song];label.firstChild.textContent="Track "+(song+1);sub.textContent="Portfolio music";}
+function updatePlay(){play.innerHTML=audio.paused?'<i class="fa-solid fa-play"></i>':'<i class="fa-solid fa-pause"></i>';play.setAttribute("aria-label",audio.paused?"Play music":"Pause music");}
+async function playAudio(){try{await audio.play();}catch(e){toast("Add music1.mp3, music2.mp3 and music3.mp3 inside .");}updatePlay();}
+play.addEventListener("click",()=>audio.paused?playAudio():(audio.pause(),updatePlay()));
+function nextSong(){song=(song+1)%songs.length;loadSong();playAudio();}
+next.addEventListener("click",nextSong);audio.addEventListener("ended",nextSong);audio.addEventListener("play",updatePlay);audio.addEventListener("pause",updatePlay);loadSong();
+})();
 </script>
-
 </body>
 </html>
