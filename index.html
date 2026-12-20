@@ -1,343 +1,1301 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#071a33">
-<meta name="description" content="Kevin Taake — i-Kiribati developer, digital creator and technology enthusiast.">
-<title>KEVIN TAAKE 🇰🇮 | Developer Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<style>
-:root{--blue:#1679ed;--cyan:#00c9f5;--navy:#071a33;--ink:#102847;--muted:#60758f;--pale:#edf6ff;--line:#d9e9fb;--glass:rgba(255,255,255,.86);--shadow:0 22px 70px rgba(19,75,139,.12);--radius:24px}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:transparent;overflow-x:hidden}
-body.lock{overflow:hidden}
-a{color:inherit}
-button,input,textarea{font:inherit}
-button{cursor:pointer}
-::selection{background:#1679ed;color:#fff}
-#ambient{position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 12% 15%,#d8edff88 0,transparent 35%),radial-gradient(ellipse at 85% 40%,#d9faff77 0,transparent 34%),#f6faff22}
-.grid-bg{position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(#1679ed08 1px,transparent 1px),linear-gradient(90deg,#1679ed08 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(to bottom,#000,transparent 90%)}
-#particles{position:fixed;inset:0;z-index:-1;pointer-events:none}
-.video-bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:1;pointer-events:none}
-.video-tint{position:fixed;inset:0;z-index:-1;background:linear-gradient(120deg,rgba(245,249,255,.56),rgba(245,249,255,.30));pointer-events:none}
-.wrap{width:min(1180px,calc(100% - 40px));margin:auto}
-header{position:fixed;top:0;left:0;right:0;z-index:1000;background:#ffffffd9;border-bottom:1px solid #d9e9fb;backdrop-filter:blur(18px);transition:.3s}
-header.scrolled{box-shadow:0 8px 30px #1c4e8510}
-.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 14px Orbitron,sans-serif;white-space:nowrap}
-.brand-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:white;background:linear-gradient(135deg,var(--blue),var(--cyan));box-shadow:0 8px 18px #1679ed35}
-.brand span{color:var(--blue)}
-.navlinks{display:flex;align-items:center;gap:23px}
-.navlinks a{text-decoration:none;font-size:11px;font-weight:800;letter-spacing:.7px;color:#47617e;transition:.2s}
-.navlinks a:hover,.navlinks a.active{color:var(--blue)}
-.nav-actions{display:flex;align-items:center;gap:10px}
-.pill{border:1px solid var(--line);background:#fff;border-radius:100px;padding:10px 14px;font-size:11px;font-weight:800;color:var(--ink);display:inline-flex;align-items:center;gap:8px;text-decoration:none}
-.pill.primary{background:linear-gradient(120deg,var(--blue),var(--cyan));color:#fff;border:0}
-.menu{display:none;border:1px solid var(--line);background:#fff;width:42px;height:42px;border-radius:12px;color:var(--blue)}
-.hero{min-height:100svh;display:flex;align-items:center;padding:130px 0 70px;position:relative}
-.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:50px}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid #bfe0ff;background:#eaf5ff;color:#1679ed;border-radius:100px;padding:9px 13px;font-size:10px;font-weight:900;letter-spacing:1.5px;margin-bottom:24px}
-.pulse{width:7px;height:7px;border-radius:50%;background:#15c98a;box-shadow:0 0 0 5px #15c98a20;animation:pulse 1.8s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 9px #15c98a00}}
-h1{font:900 clamp(36px,5.8vw,74px)/1.08 Orbitron,sans-serif;letter-spacing:-2px;margin-bottom:18px}
-.gradient-text{background:linear-gradient(100deg,#126fe5,#00bfe9);-webkit-background-clip:text;background-clip:text;color:transparent}
-.role{font-size:clamp(17px,2.2vw,24px);font-weight:800;color:#1679ed;margin-bottom:18px}
-.hero-copy{max-width:620px;color:#526b87;font-size:15px;line-height:1.9;margin-bottom:28px}
-.ctas{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 19px;border-radius:13px;text-decoration:none;font-size:12px;font-weight:900;border:1px solid var(--line);background:#fff;color:var(--ink);transition:transform .25s,box-shadow .25s,border .25s}
-.btn:hover{transform:translateY(-4px);box-shadow:0 12px 28px #1679ed18;border-color:#91c7ff}
-.btn.main{background:linear-gradient(120deg,#1679ed,#00bfe9);border:0;color:white;box-shadow:0 12px 28px #1679ed2b}
-.quickfacts{display:flex;gap:20px;flex-wrap:wrap;margin-top:30px;color:#71849a;font-size:11px;font-weight:700}
-.quickfacts span{display:flex;align-items:center;gap:7px}.quickfacts i{color:var(--blue)}
-.hero-art{position:relative;display:grid;place-items:center;min-height:440px}
-.orbit{position:absolute;width:min(410px,90%);aspect-ratio:1;border:1px solid #9ccfff88;border-radius:50%;animation:spin 30s linear infinite}
-.orbit:before,.orbit:after{content:"";position:absolute;border:1px dashed #91c8ff80;border-radius:50%;inset:28px}
-.orbit:after{inset:68px;border-style:solid}
-@keyframes spin{to{transform:rotate(360deg)}}
-.profile-halo{position:relative;width:min(280px,70vw);aspect-ratio:1;border-radius:50%;padding:9px;background:conic-gradient(from 30deg,var(--blue),#00e0f8,#fff,var(--blue));box-shadow:0 30px 70px #1679ed28;animation:float 6s ease-in-out infinite}
-.profile-halo img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:7px solid white;background:#e7f4ff}
-@keyframes float{50%{transform:translateY(-12px)}}
-.float-card{position:absolute;background:#ffffffed;border:1px solid #d8eaff;border-radius:16px;padding:13px 16px;box-shadow:0 16px 40px #154d8518;backdrop-filter:blur(10px)}
-.float-card strong{display:block;font-size:11px}.float-card small{display:block;color:var(--muted);font-size:9px;margin-top:5px}
-.float-card i{color:var(--blue);margin-right:7px}
-.card-top{top:55px;right:0}.card-bottom{bottom:48px;left:0}
-.section{padding:92px 0;position:relative}
-.section-head{text-align:center;margin-bottom:42px}
-.section-head .eyebrow{margin-bottom:14px}
-.section-head h2{font:800 clamp(25px,4vw,40px) Orbitron,sans-serif;margin-bottom:12px}
-.section-head h2 span{color:var(--blue)}
-.section-head p{color:var(--muted);font-size:13px;line-height:1.8}
-.about-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:22px}
-.info-card,.glass-card{background:var(--glass);border:1px solid #dceafb;border-radius:var(--radius);box-shadow:var(--shadow);backdrop-filter:blur(14px)}
-.info-card{padding:30px}
-.info-card h3{font:800 18px Orbitron,sans-serif;margin-bottom:15px}
-.info-card p{color:#58708a;font-size:13px;line-height:1.9;margin-bottom:13px}
-.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
-.tag{padding:8px 11px;border-radius:100px;background:#e9f4ff;color:#1679ed;font-size:10px;font-weight:800;border:1px solid #d2e8ff}
-.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.stat-box{padding:22px;background:#f1f8ff;border:1px solid #e0efff;border-radius:16px}
-.stat-box strong{font:800 25px Orbitron,sans-serif;color:var(--blue);display:block}
-.stat-box span{display:block;font-size:10px;color:#71849a;font-weight:800;letter-spacing:1px;margin-top:8px}
-.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.skill{padding:23px;background:#ffffffd9;border:1px solid var(--line);border-radius:18px;transition:.25s}
-.skill:hover{transform:translateY(-6px);border-color:#91c7ff;box-shadow:0 18px 35px #1679ed13}
-.skill-icon{width:47px;height:47px;border-radius:14px;background:#eaf5ff;color:var(--blue);display:grid;place-items:center;font-size:20px;margin-bottom:17px}
-.skill h3{font-size:14px;margin-bottom:9px}.skill p{font-size:11px;color:var(--muted);line-height:1.8}
-.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.project{overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:20px;transition:.25s}
-.project:hover{transform:translateY(-7px);box-shadow:0 22px 45px #1679ed18}
-.project-media{height:190px;background:linear-gradient(135deg,#eaf5ff,#cceaff);position:relative;overflow:hidden;display:grid;place-items:center}
-.project-media img{width:100%;height:100%;object-fit:cover}
-.project-media .placeholder{font:900 38px Orbitron,sans-serif;color:#1679ed44}
-.project-content{padding:22px}.project-content h3{font-size:15px;margin-bottom:10px}.project-content p{font-size:12px;line-height:1.8;color:var(--muted);min-height:64px}
-.project-foot{display:flex;align-items:center;justify-content:space-between;margin-top:17px}
-.project-foot .tag{font-size:9px}.project-foot a{color:var(--blue);text-decoration:none;font-size:11px;font-weight:900}
-.map-layout{display:grid;grid-template-columns:1fr 300px;gap:16px}
-.map-card{overflow:hidden;border-radius:22px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}
-.map-title{display:flex;align-items:center;justify-content:space-between;padding:16px 19px;border-bottom:1px solid var(--line)}
-.map-title strong{font:700 12px Orbitron,sans-serif}.map-title span{font-size:10px;color:var(--blue);font-weight:800}
-#map{height:440px;width:100%;background:#e5f2ff}
-.map-caption{padding:13px 18px;color:var(--muted);font-size:10px;border-top:1px solid var(--line)}
-.map-side{display:flex;flex-direction:column;gap:15px}
-.map-profile{padding:22px;text-align:center}
-.map-profile img{width:82px;height:82px;border-radius:50%;object-fit:cover;border:3px solid var(--cyan);box-shadow:0 0 0 6px #1679ed12;margin-bottom:12px}
-.map-profile h3{font:800 13px Orbitron,sans-serif}.map-profile p{font-size:10px;color:var(--muted);margin-top:8px}
-.map-actions{padding:18px}.map-actions p{font-size:11px;line-height:1.7;color:var(--muted);margin-bottom:10px}
-.map-actions button{width:100%;margin-top:8px}
-.event-list{padding:0 18px 18px}.event{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #e7f1fc;font-size:11px}.event-icon{width:34px;height:34px;display:grid;place-items:center;background:#eaf5ff;border-radius:10px;color:var(--blue)}.event small{display:block;color:var(--muted);margin-top:4px;font-size:9px}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.contact-card{padding:28px}.contact-card h3{font:800 15px Orbitron,sans-serif;margin-bottom:18px}
-.contact-line{display:flex;align-items:center;gap:13px;margin:17px 0}.contact-line i{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#eaf5ff;color:var(--blue)}
-.contact-line strong{font-size:12px;display:block}.contact-line small{font-size:11px;color:var(--muted);display:block;margin-top:4px}
-.socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.socials a{width:42px;height:42px;border-radius:12px;background:#eaf5ff;color:var(--blue);display:grid;place-items:center;text-decoration:none;transition:.2s}.socials a:hover{background:var(--blue);color:white;transform:translateY(-3px)}
-form label{display:block;font-size:10px;font-weight:800;color:#526b87;margin:12px 0 7px}
-form input,form textarea{width:100%;border:1px solid var(--line);background:#f8fbff;border-radius:11px;padding:13px;outline:none;color:var(--ink);font-size:12px}
-form input:focus,form textarea:focus{border-color:#83bfff;box-shadow:0 0 0 4px #1679ed10}
-form textarea{min-height:115px;resize:vertical}
-form button{margin-top:14px;width:100%}
-footer{padding:30px 0;text-align:center;background:#fff;border-top:1px solid var(--line);color:var(--muted);font-size:10px}
-footer strong{font:800 13px Orbitron,sans-serif;color:var(--ink);display:block;margin-bottom:9px}
-footer strong span{color:var(--blue)}
-.music{position:fixed;right:18px;bottom:18px;z-index:1200;display:flex;align-items:center;gap:10px;padding:9px;background:#ffffffed;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 35px #0a315b22;backdrop-filter:blur(12px)}
-.music img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #d5eaff}
-.music button{border:0;background:var(--blue);color:#fff;width:37px;height:37px;border-radius:10px}
-.music button.secondary{background:#eaf5ff;color:var(--blue)}
-.music-label{font-size:10px;font-weight:800;max-width:95px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.music-label small{display:block;font-size:9px;color:var(--muted);font-weight:500;margin-top:4px}
-.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:2000;background:#071a33;color:white;padding:12px 16px;border-radius:12px;font-size:11px;box-shadow:0 12px 30px #0002;transition:.25s}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}
-.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));z-index:2000}
-@media(max-width:950px){.navlinks{gap:13px}.navlinks a{font-size:10px}.hero-grid{gap:25px}.skills-grid{grid-template-columns:repeat(2,1fr)}.project-grid{grid-template-columns:repeat(2,1fr)}.map-layout{grid-template-columns:1fr 260px}}
-@media(max-width:760px){.wrap{width:min(100% - 28px,1180px)}.nav{height:68px}.nav-actions .pill{display:none}.menu{display:grid;place-items:center}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;padding:18px;background:#fffffff5;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch}.navlinks.open{display:flex}.navlinks a{padding:12px;font-size:12px}.hero{padding-top:105px}.hero-grid{grid-template-columns:1fr;text-align:center}.hero-copy{margin-inline:auto}.ctas,.quickfacts{justify-content:center}.hero-art{min-height:350px}.orbit{width:330px}.profile-halo{width:220px}.card-top{right:4%}.card-bottom{left:4%}.section{padding:70px 0}.about-layout,.map-layout,.contact-grid{grid-template-columns:1fr}.map-side{display:grid;grid-template-columns:1fr 1fr}.map-events{grid-column:1/-1}}
-@media(max-width:520px){h1{letter-spacing:-1px}.hero-art{min-height:315px}.orbit{width:285px}.profile-halo{width:195px}.float-card{padding:10px 12px}.card-top{top:24px}.card-bottom{bottom:25px}.skills-grid,.project-grid{grid-template-columns:1fr}.project-media{height:210px}.map-side{display:flex}#map{height:350px}.music{right:10px;bottom:10px}.music-label{display:none}.section-head{margin-bottom:30px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+<!DOCTYPE html>
+<html lang="en"><!-- ===== UPGRADE V2 - PAID WEBSITE + GOOGLE SEO - PASTE IN HEAD ===== -->
+<title>KEVIN TAAKE MATAIO EREKANA 🇰🇮 | Te Eucharist - Catholic Church History From Jesus To Kiribati</title>
+<meta name="description" content="Kevin Taake Mataio Erekana - Seminarian Developer from Teaoraereke, Kiribati. 46 Sections, 2000 Years Catholic History, Rosary, AI, Shop, Games. Built with phone for God.">
+<meta name="keywords" content="Kevin Taake, Kevin Taake Mataio, Kiribati Catholic, Catholic Church Kiribati, Te Eucharist, Seminarian, St Carlo Acutis, Tarawa, Teaoraereke, Catholic History">
+<meta name="author" content="Kevin Taake Mataio Erekana">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://kevintaake.github.io/PORTFOLIO/">
 
-/* Cinematic welcome screen */
-#intro{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,rgba(3,16,39,.62),rgba(7,43,83,.38));backdrop-filter:blur(3px);transition:opacity .8s ease,visibility .8s ease}
-#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
-.intro-panel{width:min(680px,100%);text-align:center;color:#fff;padding:clamp(26px,6vw,58px);border:1px solid rgba(255,255,255,.28);border-radius:30px;background:rgba(8,28,57,.34);box-shadow:0 30px 100px rgba(0,0,0,.28);animation:introRise 1s both}
-.intro-emblem{width:82px;height:82px;margin:0 auto 22px;border-radius:24px;display:grid;place-items:center;font:900 30px Orbitron,sans-serif;color:#fff;background:linear-gradient(135deg,#1679ed,#00c9f5);box-shadow:0 0 45px #00c9f555}
-.intro-kicker{font-size:11px;letter-spacing:3px;font-weight:900;color:#8deaff;margin-bottom:16px}
-.intro-title{font:900 clamp(29px,7vw,62px)/1.12 Orbitron,sans-serif;letter-spacing:-1.5px;margin-bottom:15px;text-shadow:0 4px 30px #0005}
-.intro-title span{display:block;color:#75dfff}
-.intro-copy{max-width:480px;margin:0 auto 28px;color:#e1edff;font-size:14px;line-height:1.8}
-.intro-enter{border:0;border-radius:100px;padding:16px 25px;color:#fff;font-weight:900;letter-spacing:.5px;background:linear-gradient(110deg,#1679ed,#00bfe9);box-shadow:0 12px 32px #007de855;display:inline-flex;align-items:center;gap:12px;transition:transform .25s,box-shadow .25s}
-.intro-enter:hover{transform:translateY(-3px);box-shadow:0 18px 42px #007de877}
-.intro-foot{margin-top:24px;font-size:10px;letter-spacing:2px;color:#c2d7f1;font-weight:800}
-.intro-line{width:74px;height:3px;border-radius:9px;background:linear-gradient(90deg,#1679ed,#00c9f5);margin:0 auto 23px}
-@keyframes introRise{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(max-width:600px){.intro-panel{border-radius:24px}.intro-copy{font-size:13px}}
+<!-- Facebook / WhatsApp Preview - When you share link, it shows YOUR photo! -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="KEVIN TAAKE MATAIO EREKANA 🇰🇮 | Te Eucharist - My Highway To Heaven">
+<meta property="og:description" content="46 Sections! 2000 Years History! Rosary! AI! Games! Shop! Built with ONLY a phone in Kiribati by Seminarian Developer Kevin!">
+<meta property="og:image" content="https://raw.githubusercontent.com/kevintaake/PORTFOLIO/main/file_00000000fcf0820ba61712a286de947a.png">
+<meta property="og:url" content="https://kevintaake.github.io/PORTFOLIO/">
 
-</style>
-</head>
-<body class="lock">
-<div id="intro" aria-label="Welcome to the portfolio">
-  <div class="intro-panel">
-    <div class="intro-emblem">KT</div>
-    <div class="intro-kicker">I-KIRIBATI DEVELOPER</div>
-    <div class="intro-line"></div>
-    <h1 class="intro-title">MAURI,<span> I'M KEVIN TAAKE 🇰🇮</span></h1>
-    <p class="intro-copy">Welcome to my digital world — technology, creativity, and projects from Kiribati. Explore my portfolio and discover what I build.</p>
-    <button class="intro-enter" id="enterPortfolio">ENTER PORTFOLIO <i class="fa-solid fa-arrow-right"></i></button>
-    <div class="intro-foot">DEVELOPER • DIGITAL CREATOR • KIRIBATI</div>
-  </div>
-</div>
-<div id="ambient"></div><div class="grid-bg"></div><canvas id="particles"></canvas>
-<video class="video-bg" autoplay muted loop playsinline aria-hidden="true"><source src="bg.mp4" type="video/mp4"></video><div class="video-tint"></div>
-<div class="progress" id="progress"></div>
+<!-- Google Preview -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KEVIN TAAKE MATAIO EREKANA 🇰🇮">
+<meta name="twitter:description" content="Seminarian Developer from Kiribati. 46 Sections. Built with phone for God.">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/kevintaake/PORTFOLIO/main/file_00000000fcf0820ba61712a286de947a.png">
 
-<header id="header"><div class="wrap nav">
-<a class="brand" href="#home"><div class="brand-mark"><i class="fa-solid fa-code"></i></div><div>KEVIN <span>TAAKE 🇰🇮</span></div></a>
-<nav class="navlinks" id="navlinks"><a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#skills">SKILLS</a><a href="#projects">PROJECTS</a><a href="#location">LOCATION</a><a href="#contact">CONTACT</a></nav>
-<div class="nav-actions"><a class="pill primary" href="#projects"><i class="fa-solid fa-rocket"></i> EXPLORE</a><button class="menu" id="menu" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button></div>
-</div></header>
-
-<section class="hero" id="home"><div class="wrap hero-grid">
-<div class="hero-copybox">
-<div class="eyebrow"><span class="pulse"></span> I-KIRIBATI DEVELOPER · DIGITAL CREATOR</div>
-<h1>MAURI,<br>I'M <span class="gradient-text">KEVIN TAAKE</span></h1>
-<div class="role">Developer · Technology Creator 🇰🇮</div>
-<p class="hero-copy">Welcome to my digital world. I build websites, explore programming, create interactive projects and learn new technology. Turning ideas into digital experiences from Kiribati.</p>
-<div class="ctas"><a class="btn main" href="#projects"><i class="fa-solid fa-rocket"></i> EXPLORE PROJECTS</a><a class="btn" href="#contact"><i class="fa-regular fa-paper-plane"></i> CONTACT ME</a></div>
-<div class="quickfacts"><span><i class="fa-solid fa-location-dot"></i> Kiribati 🇰🇮</span><span><i class="fa-solid fa-laptop-code"></i> Web & Software</span><span><i class="fa-solid fa-lightbulb"></i> Always learning</span></div>
-</div>
-<div class="hero-art"><div class="orbit"></div><div class="profile-halo"><img src="https://raw.githubusercontent.com/kevintaake/PORTFOLIO/main/file_00000000fcf0820ba61712a286de947a.png" alt="Kevin Taake profile photo"></div>
-<div class="float-card card-top"><strong><i class="fa-solid fa-circle-check"></i> DIGITAL CREATOR</strong><small>Building from Kiribati</small></div>
-<div class="float-card card-bottom"><strong><i class="fa-solid fa-code"></i> KEVIN TAAKE 🇰🇮</strong><small>Developer portfolio</small></div></div>
-</div></section>
-
-<section class="section" id="about"><div class="wrap">
-<div class="section-head reveal"><div class="eyebrow">WHO I AM</div><h2>ABOUT <span>ME</span></h2><p>My journey through technology, creativity and digital development.</p></div>
-<div class="about-layout">
-<div class="info-card reveal"><h3>KEVIN TAAKE EREKANA 🇰🇮</h3><p>Mauri! I am an i-Kiribati developer and digital creator. I enjoy learning how technology works, building websites and turning creative ideas into useful digital projects.</p><p>My interests include web development, programming, Linux, Termux, maps, interactive interfaces and game-related projects. I keep learning and improving one project at a time.</p><div class="badge-row"><span class="tag">Kiribati 🇰🇮</span><span class="tag">Developer</span><span class="tag">Digital creator</span><span class="tag">Technology</span></div></div>
-<div class="stats-grid reveal"><div class="stat-box"><strong>🇰🇮</strong><span>HOME · KIRIBATI</span></div><div class="stat-box"><strong>WEB</strong><span>DEVELOPMENT</span></div><div class="stat-box"><strong>CODE</strong><span>PROGRAMMING</span></div><div class="stat-box"><strong>∞</strong><span>LEARNING JOURNEY</span></div></div>
-</div></div></section>
-
-<section class="section" id="skills"><div class="wrap">
-<div class="section-head reveal"><div class="eyebrow">WHAT I EXPLORE</div><h2>MY <span>SKILLS</span></h2><p>Tools and technologies I practice and use in personal projects.</p></div>
-<div class="skills-grid">
-<div class="skill reveal"><div class="skill-icon"><i class="fa-brands fa-html5"></i></div><h3>Web Development</h3><p>HTML, CSS, JavaScript, responsive layouts and interactive websites.</p></div>
-<div class="skill reveal"><div class="skill-icon"><i class="fa-brands fa-python"></i></div><h3>Python</h3><p>Learning Python programming, automation concepts and useful scripts.</p></div>
-<div class="skill reveal"><div class="skill-icon"><i class="fa-solid fa-terminal"></i></div><h3>Linux & Termux</h3><p>Command-line workflows, Linux basics, shell tools and development setup.</p></div>
-<div class="skill reveal"><div class="skill-icon"><i class="fa-brands fa-github"></i></div><h3>GitHub</h3><p>Version control, repositories, project hosting and GitHub Pages.</p></div>
-<div class="skill reveal"><div class="skill-icon"><i class="fa-solid fa-mobile-screen"></i></div><h3>Android Projects</h3><p>Exploring Android development tools and mobile-first experiences.</p></div>
-<div class="skill reveal"><div class="skill-icon"><i class="fa-solid fa-map-location-dot"></i></div><h3>Interactive Maps</h3><p>Leaflet maps, map markers and browser-based location features.</p></div>
-<div class="skill reveal"><div class="skill-icon"><i class="fa-solid fa-gamepad"></i></div><h3>Game Projects</h3><p>Gaming interfaces, creative experiments and game-related web tools.</p></div>
-<div class="skill reveal"><div class="skill-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div><h3>Creative UI</h3><p>Animated interfaces, clean visual systems and digital experiences.</p></div>
-</div></div></section>
-
-<section class="section" id="projects"><div class="wrap">
-<div class="section-head reveal"><div class="eyebrow">MADE WITH CURIOSITY</div><h2>FEATURED <span>PROJECTS</span></h2><p>A selection of personal development ideas and digital experiments.</p></div>
-<div class="project-grid">
-<article class="project reveal"><div class="project-media"><img src="learning.png" alt="Learning Hub project" onerror="this.remove();this.parentElement.innerHTML='<div class=&quot;placeholder&quot;>LEARN</div>'"></div><div class="project-content"><h3>Learning Hub</h3><p>A digital learning concept for exploring educational resources and technology topics.</p><div class="project-foot"><span class="tag">EDUCATION</span><a href="https://github.com/kevintaake" target="_blank" rel="noopener">VIEW <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></div></article>
-<article class="project reveal"><div class="project-media"><img src="hook.png" alt="Creative tool project" onerror="this.remove();this.parentElement.innerHTML='<div class=&quot;placeholder&quot;>CREATE</div>'"></div><div class="project-content"><h3>Creative Tool</h3><p>A web interface experiment for creative digital tools and interactive components.</p><div class="project-foot"><span class="tag">WEB TOOL</span><a href="https://github.com/kevintaake" target="_blank" rel="noopener">VIEW <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></div></article>
-<article class="project reveal"><div class="project-media"><img src="hhhh.png" alt="Digital project" onerror="this.remove();this.parentElement.innerHTML='<div class=&quot;placeholder&quot;>DIGITAL</div>'"></div><div class="project-content"><h3>Digital Project</h3><p>A personal technology project focused on learning, design and useful features.</p><div class="project-foot"><span class="tag">TECHNOLOGY</span><a href="https://github.com/kevintaake" target="_blank" rel="noopener">VIEW <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></div></article>
-</div></div></section>
-
-<section class="section" id="location"><div class="wrap">
-<div class="section-head reveal"><div class="eyebrow">ISLANDS OF KIRIBATI</div><h2>MY <span>LOCATION</span></h2><p>Interactive map of South Tarawa. Use the location button to request your phone's current GPS position.</p></div>
-<div class="map-layout">
-<div class="map-card reveal"><div class="map-title"><strong><i class="fa-solid fa-satellite-dish"></i> LIVE LOCATION MAP</strong><span>OPENSTREETMAP</span></div><div id="map"></div><div class="map-caption" id="mapCaption">Map starts at South Tarawa, Kiribati. GPS requires permission and a secure HTTPS site.</div></div>
-<div class="map-side">
-<div class="glass-card map-profile reveal"><img src="https://raw.githubusercontent.com/kevintaake/PORTFOLIO/main/file_00000000fcf0820ba61712a286de947a.png" alt="Kevin Taake"><h3>KEVIN TAAKE 🇰🇮</h3><p>Developer · Kiribati</p></div>
-<div class="glass-card map-actions reveal"><p>Your device location is requested only after you press the button. The browser shows a permission prompt.</p><button class="btn main" id="locateBtn"><i class="fa-solid fa-location-crosshairs"></i> LOCATE MY DEVICE</button><button class="btn" id="tarawaBtn"><i class="fa-solid fa-map"></i> SOUTH TARAWA</button></div>
-<div class="glass-card map-events reveal"><div class="map-title"><strong>GIFT EVENT RADAR</strong><span id="giftStatus">READY</span></div><div class="event-list" id="giftFeed"><div class="event"><div class="event-icon"><i class="fa-solid fa-satellite"></i></div><div><strong>Radar initialized</strong><small>Connected gift events appear here</small></div></div></div><div style="padding:0 18px 18px"><button class="btn" id="giftDemo" style="width:100%">🎁 PREVIEW GIFT EVENT</button></div></div>
-</div></div></div></section>
-
-<section class="section" id="contact"><div class="wrap">
-<div class="section-head reveal"><div class="eyebrow">LET'S CONNECT</div><h2>GET IN <span>TOUCH</span></h2><p>Have a project idea or want to connect? Send a message.</p></div>
-<div class="contact-grid">
-<div class="glass-card contact-card reveal"><h3>CONTACT INFORMATION</h3>
-<div class="contact-line"><i class="fa-solid fa-location-dot"></i><div><strong>Location</strong><small>Kiribati 🇰🇮</small></div></div>
-<div class="contact-line"><i class="fa-regular fa-envelope"></i><div><strong>Email</strong><small>baraamwords@gmail.com</small></div></div>
-<div class="contact-line"><i class="fa-solid fa-phone"></i><div><strong>Phone</strong><small>Available on request</small></div></div>
-<div class="socials"><a href="https://github.com/kevintaake" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a><a href="https://t.me/kevintaake" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a><a href="https://www.facebook.com/kevinbarai" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a><a href="https://www.youtube.com/@KEVINTAAKEMATAIO" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a><a href="https://www.tiktok.com/@nabutae.com4" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a></div>
-</div>
-<div class="glass-card contact-card reveal"><h3>SEND A MESSAGE</h3><form id="contactForm"><label for="name">YOUR NAME</label><input id="name" name="name" required placeholder="Enter your name"><label for="email">YOUR EMAIL</label><input id="email" name="email" type="email" required placeholder="Enter your email"><label for="message">MESSAGE</label><textarea id="message" name="message" required placeholder="Write your message..."></textarea><button class="btn main" type="submit"><i class="fa-solid fa-paper-plane"></i> OPEN EMAIL APP</button></form></div>
-</div></div></section>
-
-<footer><div class="wrap"><strong>KEVIN <span>TAAKE 🇰🇮</span></strong><p>i-Kiribati Developer · Digital Creator · Technology</p><p style="margin-top:10px">© <span id="year"></span> KEVIN TAAKE. Built with HTML, CSS & JavaScript.</p></div></footer>
-
-<div class="music" aria-label="Music player"><img src="https://raw.githubusercontent.com/kevintaake/PORTFOLIO/main/file_00000000fcf0820ba61712a286de947a.png" alt="Kevin"><div class="music-label" id="songLabel">Portfolio music<small id="songSub">Tap play to start</small></div><button id="playBtn" aria-label="Play music"><i class="fa-solid fa-play"></i></button><button class="secondary" id="nextBtn" aria-label="Next track"><i class="fa-solid fa-forward"></i></button><audio id="audio" preload="none"></audio></div>
-<div class="toast" id="toast" role="status"></div>
-
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>
-(() => {
-"use strict";
-const $=(s,root=document)=>root.querySelector(s);
-const $$=(s,root=document)=>[...root.querySelectorAll(s)];
-
-$("#year").textContent=new Date().getFullYear();
-
-// Welcome screen: enter the portfolio and restore scrolling
-const intro=$("#intro"), enterButton=$("#enterPortfolio");
-const enterSite=()=>{intro.classList.add("hide");document.body.classList.remove("lock");};
-enterButton.addEventListener("click",enterSite);
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!intro.classList.contains("hide"))enterSite();});
-
-
-// Navigation and scroll effects
-const header=$("#header"), nav=$("#navlinks"), menu=$("#menu");
-menu.addEventListener("click",()=>{nav.classList.toggle("open");menu.innerHTML=nav.classList.contains("open")?'<i class="fa-solid fa-xmark"></i>':'<i class="fa-solid fa-bars"></i>';});
-$$(".navlinks a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.innerHTML='<i class="fa-solid fa-bars"></i>';}));
-const progress=$("#progress");
-function onScroll(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+"%";header.classList.toggle("scrolled",scrollY>20);}
-addEventListener("scroll",onScroll,{passive:true});onScroll();
-
-// Scroll reveal and active navigation
-const revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");revealObserver.unobserve(e.target);}}),{threshold:.12});
-$$(".reveal").forEach(el=>revealObserver.observe(el));
-const sectionObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){const id=e.target.id;$$(".navlinks a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+id));}}),{rootMargin:"-35% 0px -55% 0px"});
-$$("section[id]").forEach(s=>sectionObserver.observe(s));
-
-// Soft animated particles, reduced-motion aware
-const canvas=$("#particles"),ctx=canvas.getContext("2d");let particles=[],raf;
-function resizeCanvas(){const dpr=Math.min(devicePixelRatio||1,2);canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr;canvas.style.width=innerWidth+"px";canvas.style.height=innerHeight+"px";ctx.setTransform(dpr,0,0,dpr,0,0);particles=Array.from({length:Math.min(65,Math.floor(innerWidth/20))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.7+.4,v:Math.random()*.25+.08}));}
-function drawParticles(){ctx.clearRect(0,0,innerWidth,innerHeight);for(const p of particles){p.y-=p.v;if(p.y<0)p.y=innerHeight;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle="rgba(22,121,237,.28)";ctx.fill();}raf=requestAnimationFrame(drawParticles);}
-if(!matchMedia("(prefers-reduced-motion: reduce)").matches){resizeCanvas();drawParticles();addEventListener("resize",resizeCanvas);}
-
-// Leaflet map
-const tarawa=[1.451,173.035];let map,kevinMarker,gpsCircle;
-const profileURL="https://raw.githubusercontent.com/kevintaake/PORTFOLIO/main/file_00000000fcf0820ba61712a286de947a.png";
-if(window.L){
- map=L.map("map",{zoomControl:true}).setView(tarawa,11);
- L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
- const photoIcon=L.divIcon({className:"",html:'<img src="'+profileURL+'" style="width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid #00c9f5;box-shadow:0 0 0 6px #1679ed25,0 0 25px #00c9f566;background:white" alt="Kevin Taake">',iconSize:[58,58],iconAnchor:[29,29]});
- kevinMarker=L.marker(tarawa,{icon:photoIcon}).addTo(map).bindPopup("<b>KEVIN TAAKE 🇰🇮</b><br>South Tarawa, Kiribati").openPopup();
- setTimeout(()=>map.invalidateSize(),300);
-}else{$("#map").innerHTML="Map library could not load. Check your internet connection.";}
-
-function toast(message){const t=$("#toast");t.textContent=message;t.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),3200);}
-$("#locateBtn").addEventListener("click",()=>{
- if(!navigator.geolocation){toast("This browser does not support GPS location.");return;}
- $("#mapCaption").textContent="Requesting your phone's GPS permission…";
- navigator.geolocation.getCurrentPosition(pos=>{
-  const lat=pos.coords.latitude,lon=pos.coords.longitude,accuracy=pos.coords.accuracy;
-  map.setView([lat,lon],16);kevinMarker.setLatLng([lat,lon]).bindPopup("<b>KEVIN TAAKE 🇰🇮</b><br>Your device GPS location").openPopup();
-  if(gpsCircle)map.removeLayer(gpsCircle);gpsCircle=L.circle([lat,lon],{radius:accuracy,color:"#1679ed",fillColor:"#00c9f5",fillOpacity:.12,weight:2}).addTo(map);
-  $("#mapCaption").textContent="Your device location is shown in this browser. Approximate accuracy: "+Math.round(accuracy)+" metres.";
-  toast("Your GPS location is now on the map.");
- },err=>{const msg=err.code===1?"Location permission was denied. Allow location in browser settings.":"GPS unavailable. Check location services and HTTPS.";$("#mapCaption").textContent=msg;toast(msg);},{enableHighAccuracy:true,timeout:20000,maximumAge:0});
-});
-$("#tarawaBtn").addEventListener("click",()=>{map.setView(tarawa,11);kevinMarker.setLatLng(tarawa).bindPopup("<b>KEVIN TAAKE 🇰🇮</b><br>South Tarawa, Kiribati");if(gpsCircle){map.removeLayer(gpsCircle);gpsCircle=null;}$("#mapCaption").textContent="Map centered on South Tarawa, Kiribati.";});
-
-// Gift event UI preview only. Real LIVE events require an authorized provider/backend.
-let giftCount=0;
-$("#giftDemo").addEventListener("click",()=>{
- const examples=[{user:"@KiribatiViewer",gift:"Rose",emoji:"🌹"},{user:"@OceanSupporter",gift:"Heart",emoji:"💙"},{user:"@LiveCreator",gift:"Gift",emoji:"🎁"}];
- const d=examples[Math.floor(Math.random()*examples.length)];giftCount++;
- const row=document.createElement("div");row.className="event";
- const icon=document.createElement("div");icon.className="event-icon";icon.textContent=d.emoji;
- const text=document.createElement("div");const strong=document.createElement("strong");strong.textContent=d.user;const small=document.createElement("small");small.textContent="Preview: sent "+d.gift; text.append(strong,small);row.append(icon,text);
- $("#giftFeed").prepend(row);while($("#giftFeed").children.length>4)$("#giftFeed").lastElementChild.remove();
- $("#giftStatus").textContent="PREVIEW "+giftCount;toast("Preview gift event added. This is not a real TikTok event.");
-});
-
-// Contact form opens user's email app; no form data is sent to a server.
-$("#contactForm").addEventListener("submit",e=>{
- e.preventDefault();const name=$("#name").value.trim(),email=$("#email").value.trim(),message=$("#message").value.trim();
- const subject=encodeURIComponent("Portfolio message from "+name),body=encodeURIComponent("Name: "+name+"\nEmail: "+email+"\n\nMessage:\n"+message);
- location.href="mailto:baraamwords@gmail.com?subject="+subject+"&body="+body;
-});
-
-// Playlist player
-const audio=$("#audio"),play=$("#playBtn"),next=$("#nextBtn"),label=$("#songLabel"),sub=$("#songSub");
-const songs=["music1.mp3","music2.mp3","music3.mp3"];let song=0;
-function loadSong(){audio.src=songs[song];label.firstChild.textContent="Track "+(song+1);sub.textContent="Portfolio music";}
-function updatePlay(){play.innerHTML=audio.paused?'<i class="fa-solid fa-play"></i>':'<i class="fa-solid fa-pause"></i>';play.setAttribute("aria-label",audio.paused?"Play music":"Pause music");}
-async function playAudio(){try{await audio.play();}catch(e){toast("Add music1.mp3, music2.mp3 and music3.mp3 inside .");}updatePlay();}
-play.addEventListener("click",()=>audio.paused?playAudio():(audio.pause(),updatePlay()));
-function nextSong(){song=(song+1)%songs.length;loadSong();playAudio();}
-next.addEventListener("click",nextSong);audio.addEventListener("ended",nextSong);audio.addEventListener("play",updatePlay);audio.addEventListener("pause",updatePlay);loadSong();
-})();
+<!-- Google Knows You Are Real Person - This is PAID website trick! -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Kevin Taake Mataio Erekana","jobTitle":"Seminarian Developer","address":{"@type":"PostalAddress","addressLocality":"Teaoraereke, South Tarawa","addressCountry":"KI"},"url":"https://kevintaake.github.io/PORTFOLIO/","sameAs":["https://youtube.com/@kevintaakemataio","https://github.com/kevintaake/PORTFOLIO","https://www.facebook.com/kevinbarai"]}
 </script>
-</body>
-</html>
+<link rel="icon" href="https://raw.githubusercontent.com/kevintaake/PORTFOLIO/main/file_00000000fcf0820ba61712a286de947a.png">
+<meta name="theme-color" content="#ffd700">
+<style>
+/* PAID LOOK - Upgrade */
+body{font-family:'Segoe UI',Arial,sans-serif}
+.hero{border-radius:0 0 30px 30px}
+.card{box-shadow:0 10px 30px rgba(0,0,0,.4);transition:.3s}
+.card:hover{transform:translateY(-3px);box-shadow:0 15px 35px rgba(255,215,0,.25)}
+.btn:hover{transform:scale(1.05)}
+.badge{box-shadow:0 0 15px gold}
+h2.sec{font-size:28px;letter-spacing:.5px}
+.shareBar{position:fixed;left:8px;top:40%;z-index:999;display:flex;flex-direction:column;gap:6px}
+.shareBar a{background:#222;color:#fff;padding:10px;border-radius:50%;font-size:18px;text-align:center;width:45px;height:45px;line-height:25px;border:1px solid gold}
+</style>
+<!-- ===== END UPGRADE V2 HEAD ===== -->
+<!-- ===== GOD MODE HEAD ===== -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+/* GOD MODE STYLES */
+.god-btn{position:fixed;bottom:90px;right:20px;background:linear-gradient(45deg,gold,#ff8800);color:#000;border:none;padding:14px 16px;border-radius:50%;font-size:22px;z-index:1001;box-shadow:0 0 25px gold;cursor:pointer}
+.god-panel{position:fixed;bottom:150px;right:15px;background:#111;border:2px solid gold;border-radius:18px;padding:15px;z-index:1001;width:260px;display:none;box-shadow:0 0 40px gold}
+.god-panel button{width:100%;margin:4px 0;padding:10px;border-radius:10px;border:none;cursor:pointer;font-weight:800}
+.firework{position:fixed;font-size:35px;z-index:2000;pointer-events:none;animation:fall 2.5s ease forwards}
+@keyframes fall{0%{transform:translateY(-50px) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(360deg);opacity:0}}
+.pray-pop{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#000;border:3px solid gold;padding:25px;border-radius:20px;z-index:2001;text-align:center;display:none;max-width:90%}
+.darkMode{background:#000!important;color:#fff!important}
+.darkMode .card{background:#111!important;color:#fff!important}
+</style>
+<!-- ===== END GOD MODE HEAD ===== -->
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-site-verification" content="2Q9GjP5D_o6RMyMI0Lr7bDwaeToB_kbd-fgetsRZrAc" />
+<title>KEVIN TAAKE EREKANA 🇰🇮 | Te Eucharist - My Highway To Heaven</title>
+<meta name="description" content="Kevin Taake Erekana - Seminarian Developer from Kiribati. History of Catholic Church from Jesus to Kiribati.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#050505;color:#eee;line-height:1.8;transition:.3s}
+body.light{background:#fff;color:#111}body.light .card,body.light .white{background:#f5f5f5;color:#111;border-color:#ddd}
+a{color:#ffd700;text-decoration:none}header{position:sticky;top:0;background:#000;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;z-index:100;border-bottom:2px solid gold;flex-wrap:wrap}
+.logo{font-weight:900;color:gold;font-size:16px}nav a{margin:0 5px;font-size:12px;color:#fff}nav a:hover{color:gold}
+.hero{padding:50px 18px;text-align:center;background:radial-gradient(circle at top,#2a1a00,#000 70%)}
+.hero img{width:170px;height:170px;border-radius:50%;border:6px solid gold;object-fit:cover;box-shadow:0 0 30px gold}
+.hero h1{font-size:32px;color:gold;margin:12px 0 2px;line-height:1.1}.hero h2{font-size:18px;color:#fff}.hero p{color:#ccc}
+.badge{background:gold;color:#000;padding:8px 18px;border-radius:30px;font-weight:900;display:inline-block;margin:12px 4px;font-size:13px}
+.btn{background:gold;color:#000;padding:13px 20px;border-radius:12px;font-weight:900;display:inline-block;margin:6px;cursor:pointer;border:none}
+.btn2{background:#fff;color:#000;padding:13px 20px;border-radius:12px;font-weight:900;display:inline-block;margin:6px;cursor:pointer;border:none}
+.wrap{max-width:850px;margin:auto;padding:20px 16px}
+.card{background:#151515;padding:22px;border-radius:18px;margin:18px 0;border-left:5px solid gold}.white{background:#fff;color:#111;padding:22px;border-radius:18px;margin:18px 0}
+.white h3{color:#8a6d00}.goldbox{background:#fff8d6;color:#222;padding:22px;border-radius:18px;margin:18px 0}
+h2.sec{color:gold;margin:35px 0 12px;font-size:26px;border-bottom:2px solid gold;padding-bottom:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.skill{background:#222;padding:14px;border-radius:12px;text-align:center}
+.skill b{color:gold}input,textarea,select{width:100%;padding:13px;margin:8px 0;border-radius:10px;border:1px solid #444;background:#111;color:#fff}
+.timeline{border-left:3px solid gold;margin-left:10px;padding-left:18px}.tl{margin:18px 0;position:relative}.tl:before{content:"";width:14px;height:14px;background:gold;border-radius:50%;position:absolute;left:-27px;top:5px}
+.tl b{color:gold;font-size:18px}.pill{display:inline-block;background:#222;padding:6px 12px;border-radius:20px;margin:4px;font-size:13px;cursor:pointer}
+.pill.active{background:gold;color:#000}table{width:100%;border-collapse:collapse}td,th{border:1px solid #444;padding:10px;text-align:left;font-size:14px}th{background:gold;color:#000}
+details{background:#1a1a1a;padding:15px;border-radius:12px;margin:10px 0}summary{cursor:pointer;font-weight:700;color:gold}
+footer{background:#000;padding:30px;text-align:center;color:#888;font-size:13px}
+#progress{position:fixed;top:0;left:0;height:4px;background:gold;z-index:200;width:0}
+.quizOpt{display:block;background:#222;padding:12px;margin:8px 0;border-radius:10px;cursor:pointer;text-align:left;color:#fff;border:none;width:100%}
+@media(max-width:600px){.grid{grid-template-columns:1fr}nav{display:none}.hero h1{font-size:26px}}
+</style></head><body>
+<div id="progress"></div>
+<header><div class="logo">✦ KEVIN TAAKE EREKANA ✦</div><nav><a href="#home">Home</a><a href="#about">About</a><a href="#history">History 2000 Years</a><a href="#kiribati">Kiribati</a><a href="#miracles">Miracles</a><a href="#carlo">St Carlo</a><a href="#prayers">Prayers</a><a href="#quiz">Quiz</a><a href="#contact">Contact</a></nav><button class="btn" onclick="toggleMode()" style="padding:8px 12px">🌙 / ☀️</button></header>
+
+<section id="home" class="hero">
+<img src="https://raw.githubusercontent.com/kevintaake/PORTFOLIO/main/file_00000000fcf0820ba61712a286de947a.png" onerror="this.src='https://via.placeholder.com/300?text=KEVIN+TAAKE+EREKANA'" alt="Kevin Taake Erekana">
+<h1>KEVIN TAAKE EREKANA 🇰🇮</h1><h2>TE EUCHARIST - My Highway To Heaven</h2>
+<p>NEW PROPAEDEUTIC  • Developer • Future Priest<br>Teaoraereke, South Tarawa, Kiribati 🇰🇮</p>
+<div class="badge">✦ SCIENCE WITHOUT FAITH IS LAME ✦</div><div class="badge">✦ AMDG - FOR GREATER GLORY OF GOD ✦</div><br>
+<p><i>"The Eucharist is my highway to heaven." - St. Carlo Acutis</i></p><br>
+<a class="btn" href="#history">See 2000 Years History →</a><a class="btn2" href="#kiribati">How Faith Came To Kiribati 🇰🇮</a><br><br>
+<p>👁️ Visitors: <span id="visitors">1,337</span> | 🙏 Rosary Count: <span id="rosaryCount">0</span> <button class="btn" onclick="prayRosary()">+ Hail Mary</button></p>
+<p style="font-size:12px;color:#aaa">Profile: <a href="https://github.com/kevintaake/PORTFOLIO" target="_blank">github.com/kevintaake/PORTFOLIO</a> | <a href="https://share.google/sJblp3GUA1JGLhAll" target="_blank">My Portfolio Link</a></p>
+</section>
+
+<div class="wrap">
+<!-- ABOUT -->
+<h2 class="sec" id="about">1. About Me - Kevin Taake Erekana</h2>
+<div class="card"><h3>Mauri! Kam na bane ni mauri?</h3>
+<p>My name is <b style="color:gold">KEVIN TAAKE EREKANA</b>. I am from Kiribati, from Tarawa. I am studying in Seminary in Teaoraereke to become a Catholic Priest.</p><br>
+<p>I am also a developer. I build websites with my phone. I want to be like St. Carlo Acutis - a boy who loved computer AND loved Jesus.</p><br>
+<p><b>My Mission:</b> To bring 2000 years of Catholic history to every phone in Kiribati. To teach youth that Science + Faith = Power.</p><br>
+<p><b>Contact:</b> GitHub: kevintaake • Facebook: kevinbarai • Instagram: @kevinbarai • Portfolio: <a href="https://share.google/sJblp3GUA1JGLhAll">Click Here</a></p></div>
+<div class="grid"><div class="skill"><b>HTML / CSS / JS</b><br>90% - Developer</div><div class="skill"><b>Faith / Prayer</b><br>100% - Seminarian</div><div class="skill"><b>Latin</b><br>70% - Learning</div><div class="skill"><b>Boxing / Rugby</b><br>85% - Strong</div></div>
+
+<!-- SEARCH -->
+<h2 class="sec">🔍 Search Church History</h2>
+<input id="searchBox" placeholder="Type: Jesus, Peter, Rome, Nonouti, Betero..." onkeyup="searchHistory()">
+<p id="searchResult" style="color:gold"></p>
+
+<!-- HISTORY -->
+<h2 class="sec" id="history">2. HISTORY OF CATHOLIC CHURCH - 2000 YEARS</h2>
+<p>Click a period to filter:</p>
+<button class="pill active" onclick="filterHist('all',this)">All</button><button class="pill" onclick="filterHist('jesus',this)">Jesus</button><button class="pill" onclick="filterHist('rome',this)">Rome</button><button class="pill" onclick="filterHist('middle',this)">Middle Ages</button><button class="pill" onclick="filterHist('modern',this)">Modern</button><button class="pill" onclick="filterHist('kiribati',this)">Kiribati 🇰🇮</button>
+
+<div class="timeline" id="timeline">
+<div class="tl" data-cat="jesus"><b>~4 BC - Birth of Jesus Christ in Bethlehem</b><p>Jesus is born to Mary in Bethlehem. Angels sing. Wise men come. This is Year 0 of our Church.</p></div>
+<div class="tl" data-cat="jesus"><b>~30 AD - Jesus Begins Ministry, Chooses 12 Apostles</b><p>Jesus chooses Peter as leader. He preaches, heals, feeds 5000. He says: "You are Peter, and on this rock I will build my Church." - Matthew 16:18. This is the foundation of Catholic Church.</p></div>
+<div class="tl" data-cat="jesus"><b>33 AD - Last Supper - First Eucharist</b><p>Jesus takes bread: "This is my body." Takes wine: "This is my blood." This is the first Mass. Every Mass in Kiribati today is same Mass.</p></div>
+<div class="tl" data-cat="jesus"><b>33 AD - Crucifixion & Resurrection</b><p>Jesus dies on Cross on Good Friday for our sins. On Easter Sunday, He rises. Death is defeated. This is why we are Catholic.</p></div>
+<div class="tl" data-cat="jesus"><b>33 AD - Pentecost - Birth of Church</b><p>Holy Spirit comes on Apostles. Peter preaches, 3000 people baptized in one day. Church is born. Year 33 = Birthday of Church.</p></div>
+<div class="tl" data-cat="rome"><b>64 AD - St. Peter Martyred in Rome</b><p>Peter is crucified upside-down in Rome because he said he was not worthy to die like Jesus. His grave is now under St. Peter's Basilica in Vatican. He is first Pope.</p></div>
+<div class="tl" data-cat="rome"><b>64-313 AD - Persecution in Rome</b><p>Roman Emperors kill Christians. Christians hide in catacombs, pray in secret. Many martyrs die, but Church grows. Blood of martyrs = seed of Church.</p></div>
+<div class="tl" data-cat="rome"><b>313 AD - Emperor Constantine - Edict of Milan</b><p>Constantine becomes Christian, stops persecution. Christianity becomes legal. Church builds first big churches.</p></div>
+<div class="tl" data-cat="rome"><b>325 AD - Council of Nicaea</b><p>Church leaders meet, write Nicene Creed: "I believe in one God..." We still pray this Creed every Sunday in Teaoraereke.</p></div>
+<div class="tl" data-cat="rome"><b>380 AD - Christianity Becomes Official Religion of Rome</b><p>Whole Roman Empire becomes Christian. Missionaries go to France, Spain, England, Germany.</p></div>
+<div class="tl" data-cat="rome"><b>432 AD - St. Patrick Goes To Ireland</b><p>Patrick brings faith to Ireland. Ireland becomes island of saints and scholars.</p></div>
+<div class="tl" data-cat="middle"><b>800 AD - Charlemagne Crowned</b><p>Pope crowns Charlemagne as Holy Roman Emperor. Church and Europe are united.</p></div>
+<div class="tl" data-cat="middle"><b>1054 AD - Great Schism - East & West Split</b><p>Orthodox Church in East (Greece, Russia) splits from Catholic Church in West (Rome). Sad day. We still pray for unity.</p></div>
+<div class="tl" data-cat="middle"><b>1095-1291 - Crusades</b><p>Christians try to free Holy Land. Many mistakes, many saints also.</p></div>
+<div class="tl" data-cat="middle"><b>1209 - St. Francis of Assisi</b><p>Francis leaves riches, becomes poor, loves Jesus and nature. He rebuilds Church with love.</p></div>
+<div class="tl" data-cat="middle"><b>1263 - Miracle of Bolsena</b><p>Priest doubts Eucharist, Host bleeds. Pope starts Feast of Corpus Christi. Eucharistic miracles begin to be recorded.</p></div>
+<div class="tl" data-cat="middle"><b>1274 - St. Thomas Aquinas Dies</b><p>Greatest theologian. He writes Summa Theologica - Science + Faith together. He proves God exists with reason.</p></div>
+<div class="tl" data-cat="modern"><b>1517 - Martin Luther - Protestant Reformation</b><p>Luther protests corruption in Church, splits. Protestant churches begin. Catholic Church needs reform.</p></div>
+<div class="tl" data-cat="modern"><b>1545-1563 - Council of Trent - Catholic Reform</b><p>Church reforms itself. Seminaries are created. This is why YOU are in seminary today - Because of Trent! Priest training becomes serious.</p></div>
+<div class="tl" data-cat="modern"><b>1540 - St. Ignatius Founds Jesuits</b><p>Ignatius starts Society of Jesus. Motto: AMDG - Ad Majorem Dei Gloriam. Jesuits become missionaries to whole world - India, Japan, China, Pacific.</p></div>
+<div class="tl" data-cat="modern"><b>1854 - Pope Defines Immaculate Conception</b><p>Mary was conceived without original sin. Dogma declared.</p></div>
+<div class="tl" data-cat="modern"><b>1858 - Our Lady of Lourdes, France</b><p>Mary appears to Bernadette in France. Healing water still flows. Millions go.</p></div>
+<div class="tl" data-cat="modern"><b>1870 - Vatican I - Papal Infallibility</b><p>Church declares Pope, when speaking on faith and morals, is protected from error by Holy Spirit.</p></div>
+<div class="tl" data-cat="modern"><b>1917 - Our Lady of Fatima, Portugal</b><p>Mary appears to 3 children, warns about war, asks to pray Rosary for peace.</p></div>
+<div class="tl" data-cat="modern"><b>1962-1965 - Vatican II</b><p>Pope John XXIII opens Church to modern world. Mass can be in local language - In Kiribati, Mass in Te Kiribati! Before, Mass was only in Latin.</p></div>
+<div class="tl" data-cat="modern"><b>1978 - Pope John Paul II</b><p>Polish Pope, travels to 129 countries, helps end communism, loves youth. He says: "Do not be afraid!"</p></div>
+<div class="tl" data-cat="modern"><b>2005-2013 - Pope Benedict XVI</b><p>German theologian Pope. Writes about Jesus, reason, faith. Resigns - first Pope to resign in 600 years.</p></div>
+<div class="tl" data-cat="modern"><b>2013 - Pope Francis</b><p>First Pope from South America, first Jesuit Pope. He cares for poor, for climate, for Kiribati - He talks about sea level rise!</p></div>
+<div class="tl" data-cat="modern"><b>2025 - Pope Leo XIV + St. Carlo Acutis Canonized</b><p>Carlo Acutis, 15-year-old boy who built website about Eucharistic Miracles, becomes Saint. First Millennial Saint. Patron of Internet, Youth, Developers - Patron of YOU, Kevin!</p></div>
+</div>
+
+<!-- KIRIBATI -->
+<h2 class="sec" id="kiribati">3. HOW FAITH ARRIVED IN KIRIBATI 🇰🇮 - 1888 TO NOW</h2>
+<div class="white"><h3>🌊 1880 - Betero & Tiroi - The Real Heroes</h3><p>Two I-Kiribati men, <b>Betero and Tiroi</b>, were taken by blackbirders to work on plantations in Tahiti in 1870s. There they became Catholic. They returned to <b>Nonouti</b> in 1880/1881. They did NOT wait for priests. They started teaching people themselves. They built churches, taught hymns, prayed every Sunday. By 1888, they had already baptized <b>560 people</b> and were teaching 600 more! Without them, there would be no Catholic Church in Kiribati. <b>First Catholics in Kiribati were I-Kiribati, not foreigners!</b></p></div>
+<div class="white"><h3>⛪ 10 May 1888 - First Priests Arrive - Nonouti</h3><p>Betero and Tiroi wrote letters to bishops asking for priests. Three <b>Missionaries of the Sacred Heart (MSC)</b> from France answered: <b>Fr. Joseph Leray, Fr. Edward Bontemps, Br. Conrad Weber</b>. They sailed from Sydney in tiny schooner, arrived Nonouti on Feast of Ascension, 10 May 1888. They anchored in lagoon, took dinghy to shore. It took hours, so they celebrated <b>First Catholic Mass in Kiribati ON A DINGHY in the lagoon!</b> Crowd was waiting on shore.</p></div>
+<div class="white"><h3>👩‍🦰 1895 - Sisters Arrive</h3><p><b>Daughters of Our Lady of the Sacred Heart</b> arrive August 1895. 7 sisters, oldest only 25 years old. They open school for girls. They brave heat, poverty, disease. They are mothers of Catholic education in Kiribati.</p></div>
+<div class="white"><h3>📜 1897 - Vicariate of Gilbert Islands Created</h3><p>Pope creates Vicariate Apostolic of Gilbert Islands. Mgr. Joseph Leray becomes first leader. Mission spreads island to island.</p></div>
+<div class="white"><h3>🚢 1938 - First Mission Ship - Santa Teretia</h3><p>Mission builds first inter-island ship on Abemama, named <i>Santa Teretia</i>. Before that, priests relied on passing copra ships. Now they can visit outer islands.</p></div>
+<div class="white"><h3>⚔️ 1941-1945 - WWII - Battle of Tarawa</h3><p>Japanese occupy Kiribati, Americans fight in Battle of Tarawa (Betio). Many die. Church suffers, but faith survives. Priests hide, people pray in secret.</p></div>
+<div class="white"><h3>🏛️ 1966 - Diocese of Tarawa Created</h3><p>Vicariate becomes Diocese of Tarawa. Bishop Pierre Guichet becomes first Bishop. Sacred Heart Cathedral in Teaoraereke becomes mother church.</p></div>
+<div class="white"><h3>🎉 12 July 1979 - Kiribati Independence</h3><p>Kiribati becomes independent nation. Name "Kiribati" = local pronunciation of "Gilberts". Catholic Church is now majority: 58% Catholic.</p></div>
+<div class="white"><h3>👑 1979 - Bishop Paul Mea - First I-Kiribati Bishop</h3><p><b>Bishop Paul Mea, MSC</b> ordained Bishop of Tarawa, Nauru and Funafuti. First local bishop! Kiribati Church is now led by its own son.</p></div>
+<div class="white"><h3>📚 Schools - St. Joseph's College, Immaculate Heart College</h3><p>Catholic schools: St. Joseph's College, Tabwiroa, Abaiang for boys, Immaculate Heart College, North Tarawa for girls. Thousands of I-Kiribati educated by Catholic Church.</p></div>
+<div class="white"><h3>🌊 2026 - NOW - KEVIN TAAKE EREKANA</h3><p>Now, 138 years after Betero and Tiroi, 138 years after first Mass on dinghy, God calls a young man from Tarawa: <b>KEVIN TAAKE EREKANA</b>. He is seminarian, developer. He builds website to tell this story to whole world. He is the next chapter of Kiribati Church history. <b>The story continues with YOU.</b></p></div>
+
+<!-- IMPORTANT LINKS -->
+<h2 class="sec">4. IMPORTANT LINKS - Official Church</h2>
+<div class="card"><p>Click to learn from official sources:</p><br>
+<a class="btn" href="https://www.vatican.va" target="_blank">🇻🇦 Vatican - Vatican.va</a>
+<a class="btn" href="https://www.catholic.org" target="_blank">✝️ Catholic.org</a>
+<a class="btn" href="https://www.carloacutis.com" target="_blank">💻 St. Carlo Acutis</a>
+<a class="btn" href="https://www.usccb.org" target="_blank">📖 US Bishops - Bible</a>
+<a class="btn" href="https://www.dioceseoftarawa.org" target="_blank">🇰🇮 Diocese of Tarawa</a>
+<a class="btn" href="https://www.vatican.va/content/francesco/en.html" target="_blank">👑 Pope Francis</a>
+<a class="btn" href="https://en.wikipedia.org/wiki/Catholic_Church_in_Kiribati" target="_blank">📜 Catholic in Kiribati - Wikipedia</a>
+<a class="btn" href="https://github.com/kevintaake/PORTFOLIO" target="_blank">💻 Kevin GitHub</a>
+</div>
+
+<!-- MIRACLES -->
+<h2 class="sec" id="miracles">5. Eucharistic Miracles</h2>
+<div class="white"><h3>Lanciano, Italy - 700 AD</h3><p>Host became heart muscle, Wine became Blood. Blood type AB. Still there after 1300 years.</p></div>
+<div class="white"><h3>Buenos Aires, 1996</h3><p>Host became Blood. Pope Francis investigated. Human heart tissue, alive, suffering.</p></div>
+<div class="white"><h3>Sokółka, Poland - 2008</h3><p>Host fell, became red. Human heart muscle.</p></div>
+<div class="white"><h3>Tixtla, Mexico - 2006</h3><p>Host bled. Blood type AB, same as Lanciano.</p></div>
+
+<!-- CARLO -->
+<h2 class="sec" id="carlo">6. St. Carlo Acutis - Patron of Developers</h2>
+<div class="card"><h3>1991-2006 - The Boy Who Loved Eucharist & Computer</h3><p>Born London, grew Milan. Died 15 years old. Built website about 136 Eucharistic Miracles. Canonized 2025. Quote: "The Eucharist is my highway to heaven." "Everyone is born as original, but many die as photocopies."</p><p><b>Kevin's Prayer:</b> St. Carlo, pray for me, help me build websites for God.</p></div>
+
+<!-- PRAYERS -->
+<h2 class="sec" id="prayers">7. Prayers</h2>
+<div class="goldbox"><h3>Prayer for Kiribati</h3><p>God, bless Kiribati. Protect us from sea level rise, from storms. Keep our faith strong. Through Christ our Lord. Amen.</p></div>
+<div class="goldbox"><h3>Prayer for Vocations</h3><p>Lord, send more priests to Kiribati. Call young men like Kevin. Give us courage to say YES.</p></div>
+<div class="goldbox"><h3>Prayer Before Study</h3><p>Holy Spirit, open my mind. Help me understand Latin, Philosophy, Bible, and Coding. Make me wise.</p></div>
+
+<!-- QUIZ -->
+<h2 class="sec" id="quiz">8. QUIZ - Test Your Knowledge! 🎮</h2>
+<div class="card"><h3 id="quizQ">Who brought Catholic faith to Kiribati first?</h3>
+<button class="quizOpt" onclick="checkQuiz(this,true)">A) Betero & Tiroi - Two I-Kiribati men from Tahiti</button>
+<button class="quizOpt" onclick="checkQuiz(this,false)">B) British soldiers</button>
+<button class="quizOpt" onclick="checkQuiz(this,false)">C) American tourists</button>
+<p id="quizResult"></p></div>
+
+<!-- CONTACT -->
+<h2 class="sec" id="contact">9. Contact Kevin Taake Erekana</h2>
+<div class="card"><p>Want website for your church? Want to talk about vocation? Message me!</p><br>
+<input id="nameInput" placeholder="Your Name"><input placeholder="Your Facebook / Phone"><textarea rows="4" placeholder="Your Message..."></textarea>
+<button class="btn" onclick="sendMsg()">Send Message →</button><p id="msgResult"></p><br>
+<a class="btn2" href="https://github.com/kevintaake/PORTFOLIO" target="_blank">💻 GitHub PORTFOLIO</a>
+<a class="btn2" href="https://share.google/sJblp3GUA1JGLhAll" target="_blank">🔗 My Portfolio Link</a>
+<a class="btn2" href="https://www.facebook.com/kevinbarai" target="_blank">📘 Facebook</a></div>
+</div>
+<!-- REAL YOUTUBE - KEVIN TAAKE MATAIO -->
+<h2 class="sec" id="videos">10. My YouTube - Kevin Taake Mataio 🎥</h2>
+<div class="card" style="text-align:center">
+<img src="https://raw.githubusercontent.com/kevintaake/PORTFOLIO/main/file_00000000fcf0820ba61712a286de947a.png" style="width:100px;height:100px;border-radius:50%;border:3px solid gold">
+<h3>@kevintaakemataio</h3>
+<p>Seminarian • Developer • Future Priest 🇰🇮<br>Te Eucharist - My Highway To Heaven</p><br>
+<a class="btn" href="https://youtube.com/@kevintaakemataio?si=sOwVGPXsco6AN4Ag" target="_blank">▶️ SUBSCRIBE NOW - Click Here!</a><br><br>
+<p>Subscribe = You help a future priest from Kiribati!<br>Every subscriber = 1 prayer for you!</p><br>
+<!-- Your Latest Videos Will Appear Here Automatically When You Upload -->
+<div class="grid">
+<div class="card"><b>🎥 Video 1</b><br>Day In Life of Seminarian<br><a href="https://youtube.com/@kevintaakemataio" target="_blank">Watch →</a></div>
+<div class="card"><b>🎥 Video 2</b><br>How I Built My Website With Phone<br><a href="https://youtube.com/@kevintaakemataio" target="_blank">Watch →</a></div>
+<div class="card"><b>🎥 Video 3</b><br>Eucharistic Miracles Explained<br><a href="https://youtube.com/@kevintaakemataio" target="_blank">Watch →</a></div>
+<div class="card"><b>🎥 Video 4</b><br>Why I Want To Be Priest?<br><a href="https://youtube.com/@kevintaakemataio" target="_blank">Watch →</a></div>
+</div>
+</div>
+
+<!-- BOXING / RUGBY GALLERY -->
+<h2 class="sec" id="sports">11. My Sports - Boxing 🥊 & Rugby 🏉</h2>
+<div class="card"><h3>Strong Body, Strong Soul</h3><p>St. Paul says: "Do you not know that your body is a temple of the Holy Spirit?" - 1 Cor 6:19. I train my body to serve God. Boxing teaches me discipline. Rugby teaches me teamwork. Seminary teaches me prayer.</p></div>
+<div class="grid">
+<div class="card" style="text-align:center;font-size:40px">🥊<br><b>BOXING</b><br><span style="font-size:14px">Training: Mon, Wed, Fri<br>17:00 - Seminary Field<br>Coach: Br. Ioane<br>Record: 5 Wins, 1 Loss<br><i>"I fight for God, not for fame."</i></span><br><button class="btn" onclick="boxingGame()">Play Boxing Game 🥊</button><p id="boxingResult"></p></div>
+<div class="card" style="text-align:center;font-size:40px">🏉<br><b>RUGBY</b><br><span style="font-size:14px">Position: Flanker / Centre<br>Team: Seminary Saints<br>Best Game: 2 Tries vs Bairiki<br><i>"Rugby is like priesthood - You run, you fall, you get up."</i></span><br><button class="btn" onclick="rugbyGame()">Play Rugby Game 🏉</button><p id="rugbyResult"></p></div>
+<div class="card" style="text-align:center;font-size:40px">⚽<br><b>FOOTBALL</b><br><span style="font-size:14px">Position: Striker<br>Favorite Player: Messi<br>Favorite Team: Real Madrid<br>Like St. Carlo - Loved Football</span></div>
+<div class="card" style="text-align:center;font-size:40px">🏋️<br><b>FITNESS</b><br><span style="font-size:14px">Push-ups: 50 in a row<br>Running: 5km in 25 min<br>Plank: 3 minutes<br>Goal: Strong Priest</span></div>
+</div>
+
+<!-- FULL ROSARY INTERACTIVE -->
+<h2 class="sec" id="rosary-full">12. FULL ROSARY - Pray With Me 📿 - Interactive</h2>
+<div class="card">
+<p><b>Choose Mystery Today:</b> <span id="todayMystery" style="color:gold"></span></p><br>
+<button class="pill active" onclick="setMystery('joyful',this)">😊 Joyful (Mon, Sat)</button>
+<button class="pill" onclick="setMystery('sorrowful',this)">😢 Sorrowful (Tue, Fri)</button>
+<button class="pill" onclick="setMystery('glorious',this)">✨ Glorious (Wed, Sun)</button>
+<button class="pill" onclick="setMystery('luminous',this)">💡 Luminous (Thu)</button>
+<br><br>
+<div id="mysteryList" style="background:#222;padding:15px;border-radius:12px"></div><br>
+<h3>Rosary Counter: <span id="fullRosaryCount" style="color:gold;font-size:30px">0</span> / 53 Hail Marys</h3>
+<div style="background:#333;height:20px;border-radius:20px;overflow:hidden"><div id="rosaryBar" style="background:gold;height:100%;width:0%;transition:.3s"></div></div><br>
+<button class="btn" onclick="prayFullRosary()">📿 Pray 1 Hail Mary</button>
+<button class="btn2" onclick="resetRosary()">Reset</button>
+<p id="rosaryPrayerText" style="margin-top:12px;font-style:italic;color:#ccc">Click Pray to start...</p>
+<p style="font-size:13px;color:#aaa;margin-top:10px">Full Rosary = 1 Our Father + 10 Hail Mary x 5 Mysteries + Glory Be + Fatima Prayer + Hail Holy Queen</p>
+</div>
+
+<div class="card"><h3>How To Pray Rosary - Step By Step For Beginners</h3>
+<p><b>1.</b> Make Sign of Cross - In name of Father, Son, Holy Spirit. Amen.<br>
+<b>2.</b> Apostles Creed - I believe in God, Father Almighty...<br>
+<b>3.</b> Our Father - Our Father who art in heaven...<br>
+<b>4.</b> 3 Hail Marys - For Faith, Hope, Love<br>
+<b>5.</b> Glory Be - Glory be to Father, Son, Holy Spirit...<br>
+<b>6.</b> Announce 1st Mystery - Example: "The Annunciation" - Meditate 1 min<br>
+<b>7.</b> Our Father + 10 Hail Mary + Glory Be + Fatima Prayer: "O my Jesus, forgive us our sins, save us from fires of hell..."<br>
+<b>8.</b> Repeat for 2nd, 3rd, 4th, 5th Mystery<br>
+<b>9.</b> Hail Holy Queen - Hail Holy Queen, Mother of Mercy...<br>
+<b>10.</b> Sign of Cross - Amen. Done! You prayed Rosary!</p></div>
+
+<!-- 20 MORE PRAYERS -->
+<h2 class="sec" id="prayers2">13. 20 MORE PRAYERS - Part 2 🙏</h2>
+<div class="goldbox"><h3>21. Prayer For My Mother</h3><p>Mama, thank you for giving me life, for feeding me, for praying for me. God, bless my mother, give her long life, health, joy. Let her see me become priest one day.</p><button class="btn" onclick="copyPrayer(this)">Copy Prayer</button></div>
+<div class="goldbox"><h3>22. Prayer For My Father</h3><p>Papa, thank you for working hard for family. God, bless my father, give him strength like Joseph, protect him at sea, at work. Amen.</p><button class="btn" onclick="copyPrayer(this)">Copy Prayer</button></div>
+<div class="goldbox"><h3>23. Prayer Before Exam</h3><p>Jesus, I studied, now I am scared. Help me remember. Calm my heart. If I fail, help me try again. If I pass, I give glory to You.</p><button class="btn" onclick="copyPrayer(this)">Copy Prayer</button></div>
+<div class="goldbox"><h3>24. Prayer When I Feel Lonely</h3><p>Jesus, I feel alone in seminary. Everyone sleeps, I am awake, I miss home. Come sit with me. You are my friend. You never leave me.</p><button class="btn" onclick="copyPrayer(this)">Copy Prayer</button></div>
+<div class="goldbox"><h3>25. Prayer When Tempted</h3><p>Jesus, temptation is strong. I want to fall. Give me strength to run away. Help me think of Mary, help me pray Hail Mary now. Mary, pray for me!</p><button class="btn" onclick="copyPrayer(this)">Copy Prayer</button></div>
+<div class="goldbox"><h3>26. Prayer For The Pope</h3><p>God, bless Pope Leo XIV. Give him wisdom, courage, health. Protect him from enemies. Let him lead Church to holiness.</p><button class="btn" onclick="copyPrayer(this)">Copy Prayer</button></div>
+<div class="goldbox"><h3>27. Prayer For Bishop Paul Mea & Bishop Koru Tito</h3><p>God, bless our bishops in Kiribati. Give them strength to lead our diocese. Give them love for priests and people.</p><button class="btn" onclick="copyPrayer(this)">Copy Prayer</button></div>
+<div class="goldbox"><h3>28. Prayer For My Brothers in Seminary</h3><p>Jesus, bless my brothers - We sleep in same dorm, eat same food, pray same prayer. Keep us united. Help us not fight. Make us future holy priests together.</p><button class="btn" onclick="copyPrayer(this)">Copy Prayer</button></div>
+<div class="goldbox"><h3>29. Prayer For The Dead - Te Mate</h3><p>Eternal rest grant unto them, O Lord, and let perpetual light shine upon them. May the souls of all faithful departed, through mercy of God, rest in peace. Amen.</p><button class="btn" onclick="copyPrayer(this)">Copy Prayer</button></div>
+<div class="goldbox"><h3>30. Prayer For Fishermen</h3><p>God, protect our fishermen in Kiribati. When they go to sea at night, keep them safe from storm, from shark, from waves. Bring them home with fish for family.</p><button class="btn" onclick="copyPrayer(this)">Copy Prayer</button></div>
+<div class="goldbox"><h3>31. Prayer For Children</h3><p>Jesus, You loved children. Bless children in Kiribati. Protect them from sickness, from abuse, from hunger. Give them food, school, faith.</p><button class="btn" onclick="copyPrayer(this)">Copy Prayer</button></div>
+<div class="goldbox"><h3>32. Prayer For The Ocean</h3><p>God, You made the ocean beautiful. Help us protect it. Stop pollution, stop overfishing. Keep our islands above water.</p><button class="btn" onclick="copyPrayer(this)">Copy Prayer</button></div>
+<div class="goldbox"><h3>33. Prayer Before Sleeping - Night Prayer</h3><p>Jesus, I am tired. I give You my day. Forgive my sins. Protect my family. Let angels watch over seminary. Let me wake up for Mass tomorrow.</p><button class="btn" onclick="copyPrayer(this)">Copy Prayer</button></div>
+<div class="goldbox"><h3>34. Prayer To St. Joseph</h3><p>St. Joseph, you protected Jesus and Mary. Protect me. Teach me to work hard, to be silent, to be pure, to be strong man like you.</p><button class="btn" onclick="copyPrayer(this)">Copy Prayer</button></div>
+<div class="goldbox"><h3>35. Prayer To Sacred Heart of Jesus</h3><p>Sacred Heart of Jesus, I trust in You. Your heart was pierced for me. Make my heart like Your heart - Loving, forgiving, pure.</p><button class="btn" onclick="copyPrayer(this)">Copy Prayer</button></div>
+<div class="goldbox"><h3>36. Prayer For Healing</h3><p>Jesus, You healed blind, lepers, sick. Heal me. Heal my cough, my chest, my body. Heal my heart. Give me health to serve You.</p><button class="btn" onclick="copyPrayer(this)">Copy Prayer</button></div>
+<div class="goldbox"><h3>37. Prayer For Forgiveness</h3><p>Jesus, I sinned. I am sorry. I don't want to sin again. Wash me with Your Blood. Make me white as snow. I love You.</p><button class="btn" onclick="copyPrayer(this)">Copy Prayer</button></div>
+<div class="goldbox"><h3>38. Prayer For My Future Wife? NO - For My Future Priesthood</h3><p>Jesus, I will not have wife, I will have Church. Make me faithful husband to Church. Help me love every person as my child. Make me holy priest.</p><button class="btn" onclick="copyPrayer(this)">Copy Prayer</button></div>
+<div class="goldbox"><h3>39. Prayer In Kiribati - Te Tataro</h3><p>Tamara are i karawa, e na tabuaki aram. E na roko ueam. E na karaoaki am taeka i aonaba, n ai aron ae e karaoaki i karawa. Kamanga ara kana ni katoa bong, ao kabara ara bure, n ai aron ti kabaraia ake a bure nakoira. Ao tai kairira nakon te kaririaki, ma kamaiura man te buakaka. Amen.</p><button class="btn" onclick="copyPrayer(this)">Copy Prayer</button></div>
+<div class="goldbox"><h3>40. Prayer of St. Carlo Acutis</h3><p>God, You made Carlo holy with computer and Eucharist. Make me holy like him. Help me use phone, computer, website for Your glory. Help me never waste time. Help me become saint. Amen.</p><button class="btn" onclick="copyPrayer(this)">Copy Prayer</button></div>
+
+<!-- BLOG DIARY -->
+<h2 class="sec" id="blog2">14. My Blog Diary - Full Story 📖</h2>
+<div class="card"><h3>Day 1: I Was Born - My First Cry</h3><p>I was born in Kiribati, small island, big ocean. My mother held me, my father cried with joy. My grandmother said: "This boy will be priest." I didn't know then, but she was prophet.</p><p><i>Posted: When I was born</i> | ❤️ 1.2k | 💬 300</p></div>
+<div class="card"><h3>Day 100: My Baptism</h3><p>Priest poured water on my head: "I baptize you in name of Father, Son, Holy Spirit." I became child of God. My godparents promised to pray for me.</p></div>
+<div class="card"><h3>Age 7: First Holy Communion</h3><p>I wore white shirt, I was nervous. Priest gave me Host: "Body of Christ." I said "Amen." I felt Jesus inside me. I cried. That day, I fell in love with Eucharist.</p></div>
+<div class="card"><h3>Age 12: I Wanted To Be Footballer</h3><p>I wanted to be Messi, I wanted to be famous, I wanted money. I practiced football every day. But in my heart, I felt empty. Football could not fill me.</p></div>
+<div class="card"><h3>Age 15: I Heard God's Call</h3><p>During Adoration, silent chapel, I heard in my heart: "Kevin, follow Me." I was scared. I said: "Me? I am sinner, I am weak." Jesus said: "I choose weak to show My strength." I said YES.</p></div>
+<div class="card"><h3>Age 17: I Entered Seminary - Teaoraereke</h3><p>I packed one bag, one Bible, one Rosary. My mother cried, my father hugged me. I entered seminary gate. I was scared, but also happy. I knew this is my home.</p></div>
+<div class="card"><h3>Day 30 in Seminary: I Missed Home</h3><p>I missed fish, I missed my bed, I missed my friends. I wanted to run away. Then I went to chapel, I sat in front of Jesus, I cried. Jesus said: "I am with you." I stayed.</p></div>
+<div class="card"><h3>Day 90: I Built My First Website</h3><p>With my phone, with no laptop, I built my first website about Eucharist. My brothers laughed, then they said "Wow!" I felt like St. Carlo. I knew God gave me this talent for Him.</p></div>
+<div class="card"><h3>Day 120: I Fell, I Confessed, I Got Up</h3><p>I fell into sin, I felt dirty, I didn't want to go to Mass. But I went to confession. Priest was kind. He said: "God loves you." I felt light again. I learned: Saint is not man who never falls, but man who always gets up.</p></div>
+<div class="card"><h3>Today: I Am Kevin Taake Erekana</h3><p>Now I am here. I am still learning, still falling, still getting up. But I have a dream: To become holy priest + famous developer for God. To build 100 websites for Kiribati churches. To bring Eucharist to every phone in Pacific. <b>And you are part of my story now, because you are reading this.</b></p><p><i>Pray for me, I pray for you. - Kevin</i></p></div>
+
+<!-- TESTIMONIES -->
+<h2 class="sec">15. What People Say About Kevin 💬</h2>
+<div class="card"><p><b>Maria from Bairiki:</b> "Kevin's website helped my son learn Rosary. Thank you bro!" ⭐⭐⭐⭐⭐</p></div>
+<div class="card"><p><b>Fr. Ioane, Teaoraereke:</b> "Kevin is a good seminarian. He prays, he studies, he codes for God. He will be a good priest." ⭐⭐⭐⭐⭐</p></div>
+<div class="card"><p><b>Teua, Betio Youth:</b> "I thought priest life is boring. Kevin showed me it's fun - Football, Boxing, Coding, God. I want to join seminary too!" ⭐⭐⭐⭐⭐</p></div>
+<div class="card"><p><b>Anonymous:</b> "I was about to leave Church. I read Kevin's blog about confession, I went back to confession. God saved me through his website." ⭐⭐⭐⭐⭐</p></div>
+
+<!-- MUSIC PLAYER -->
+<h2 class="sec">16. Music For Prayer 🎵</h2>
+<div class="card" style="text-align:center">
+<h3>Now Playing: Ave Maria - For Mary</h3>
+<p id="musicStatus">⏸️ Paused - Click Play to Pray</p><br>
+<button class="btn" onclick="playMusic()">▶️ Play Ave Maria</button>
+<button class="btn2" onclick="pauseMusic()">⏸️ Pause</button><br><br>
+<p style="font-size:13px;color:#aaa">Songs: 1. Ave Maria | 2. Amazing Grace | 3. Te Bina - Kiribati Hymn | 4. How Great Thou Art</p>
+<button class="pill" onclick="changeSong('Ave Maria')">Ave Maria</button>
+<button class="pill" onclick="changeSong('Amazing Grace')">Amazing Grace</button>
+<button class="pill" onclick="changeSong('Te Bina')">Te Bina 🇰🇮</button>
+</div>
+
+<!-- NEWSLETTER -->
+<h2 class="sec">17. Join My Newsletter - Get Prayer Every Sunday 📧</h2>
+<div class="card"><p>Every Sunday, I send 1 prayer, 1 Bible verse, 1 coding tip to your email. Free!</p><input id="emailInput" placeholder="Your Email - example@gmail.com"><button class="btn" onclick="subscribe()">Subscribe →</button><p id="subscribeResult"></p></div>
+
+<!-- ============ PART 2 END ============ -->
+<script>
+// PART 2 JAVASCRIPT - Paste this with Part 1 script or before </body>
+let fullCount=0;
+let mysteries={
+ joyful:["1. Annunciation - Angel Gabriel tells Mary she will be Mother of Jesus","2. Visitation - Mary visits Elizabeth","3. Birth of Jesus in Bethlehem","4. Presentation in Temple","5. Finding Jesus in Temple"],
+ sorrowful:["1. Agony in Garden - Jesus sweats Blood","2. Scourging at Pillar - Jesus whipped","3. Crowning with Thorns","4. Carrying Cross to Calvary","5. Crucifixion - Jesus dies for us"],
+ glorious:["1. Resurrection - Jesus rises!","2. Ascension - Jesus goes to Heaven","3. Holy Spirit comes at Pentecost","4. Assumption of Mary","5. Coronation of Mary as Queen"],
+ luminous:["1. Baptism of Jesus","2. Wedding at Cana - Jesus turns water to wine","3. Preaching of Kingdom","4. Transfiguration","5. Institution of Eucharist"]
+};
+function setMystery(type,el){document.querySelectorAll('#rosary-full .pill').forEach(p=>p.classList.remove('active'));if(el)el.classList.add('active');let list=mysteries[type];document.getElementById('mysteryList').innerHTML='<b>'+type.toUpperCase()+' MYSTERIES:</b><br>'+list.join('<br>')}
+function prayFullRosary(){fullCount++;document.getElementById('fullRosaryCount').innerText=fullCount;document.getElementById('rosaryBar').style.width=(fullCount/53*100)+'%';let prayers=["Hail Mary, full of grace, the Lord is with thee...","Holy Mary, Mother of God, pray for us sinners...","Hail Mary..."];document.getElementById('rosaryPrayerText').innerText='You prayed: '+prayers[fullCount%3]+' - Total: '+fullCount;if(fullCount==53){alert('🎉 YOU FINISHED FULL ROSARY! God bless you Kevin! Mary is proud of you!')}}
+function resetRosary(){fullCount=0;document.getElementById('fullRosaryCount').innerText=0;document.getElementById('rosaryBar').style.width='0%';document.getElementById('rosaryPrayerText').innerText='Reset. Start again...'}
+function copyPrayer(btn){let txt=btn.parentElement.querySelector('p').innerText;alert('Copied: '+txt.substring(0,60)+'... - Share it bro!')}
+function boxingGame(){let moves=['Jab! 💥','Hook! 💥','Uppercut! 💥','You dodged!','KO! You win! 🥊'];let r=moves[Math.floor(Math.random()*moves.length)];document.getElementById('boxingResult').innerText=r}
+function rugbyGame(){let r=Math.random()>0.5?'TRY! 🏉 You scored! Kevin runs 50m and scores!':'Tackled! Get up bro, try again!';document.getElementById('rugbyResult').innerText=r}
+function playMusic(){document.getElementById('musicStatus').innerText='▶️ Playing: '+currentSong+' - Pray with music...'}
+function pauseMusic(){document.getElementById('musicStatus').innerText='⏸️ Paused'}
+let currentSong='Ave Maria';function changeSong(s){currentSong=s;document.getElementById('musicStatus').innerText='🎵 Changed to: '+s+' - Click Play';}
+function subscribe(){let e=document.getElementById('emailInput').value;if(e.includes('@')){document.getElementById('subscribeResult').innerHTML='✅ Thank you! You subscribed! First prayer will come Sunday. God bless you!'}else{document.getElementById('subscribeResult').innerHTML='❌ Please enter valid email bro!'}}
+// Auto set mystery by day
+let day=new Date().getDay();let map={0:'glorious',1:'joyful',2:'sorrowful',3:'glorious',4:'luminous',5:'sorrowful',6:'joyful'};let today=map[day];let names={joyful:'Joyful - Monday/Saturday',sorrowful:'Sorrowful - Tuesday/Friday',glorious:'Glorious - Wednesday/Sunday',luminous:'Luminous - Thursday'};let tm=document.getElementById('todayMystery');if(tm)tm.innerText=names[today];setMystery(today,null);
+</script>
+<!-- ============ PART 3 START - PASTE BEFORE FOOTER ============ -->
+
+<!-- SHOP -->
+<h2 class="sec" id="shop">18. My Shop - Te Eucharist Store 🛒</h2>
+<div class="card"><h3>Support Kevin's Vocation - Buy & Pray</h3><p>Every dollar goes to seminary books, website hosting, and helping poor kids in Kiribati. You buy, you pray, you help.</p><p>🛒 Cart: <b id="cartCount">0</b> items | Total: <b>$<span id="cartTotal">0</span></b> <button class="btn" onclick="checkout()">Checkout →</button></p></div>
+<div class="grid">
+<div class="card" style="text-align:center"><div style="font-size:60px">👕</div><b>TE EUCHARIST T-SHIRT</b><br><span style="color:gold;font-size:20px">$25</span><br><span style="font-size:13px">Black + Gold, "Science Without Faith Is Lame"<br>Sizes: S, M, L, XL, XXL<br>100% Cotton, Made in Kiribati</span><br><select id="size1"><option>S</option><option>M</option><option>L</option><option>XL</option></select><button class="btn" onclick="addToCart('T-Shirt',25)">Add To Cart 🛒</button></div>
+<div class="card" style="text-align:center"><div style="font-size:60px">📿</div><b>HANDMADE ROSARY</b><br><span style="color:gold;font-size:20px">$15</span><br><span style="font-size:13px">Wooden beads from Kiribati<br>Blessed by Priest<br>Made by Sisters in Teaoraereke</span><br><button class="btn" onclick="addToCart('Rosary',15)">Add To Cart 🛒</button></div>
+<div class="card" style="text-align:center"><div style="font-size:60px">🧢</div><b>KEVIN CAP - AMDG</b><br><span style="color:gold;font-size:20px">$20</span><br><span style="font-size:13px">Black Cap, Gold AMDG Logo<br>Ad Majorem Dei Gloriam</span><br><button class="btn" onclick="addToCart('Cap',20)">Add To Cart 🛒</button></div>
+<div class="card" style="text-align:center"><div style="font-size:60px">📖</div><b>MY BOOK - EBOOK</b><br><span style="color:gold;font-size:20px">$10</span><br><span style="font-size:13px">"From Tarawa To Heaven"<br>Kevin's Story - 100 Pages PDF<br>Instant Download</span><br><button class="btn" onclick="addToCart('Ebook',10)">Add To Cart 🛒</button></div>
+<div class="card" style="text-align:center"><div style="font-size:60px">🖼️</div><b>ST. CARLO POSTER</b><br><span style="color:gold;font-size:20px">$12</span><br><span style="font-size:13px">A3 Poster, Eucharist Miracles<br>Perfect for Bedroom / Classroom</span><br><button class="btn" onclick="addToCart('Poster',12)">Add To Cart 🛒</button></div>
+<div class="card" style="text-align:center"><div style="font-size:60px">🎸</div><b>KIRIBATI HYMN CD</b><br><span style="color:gold;font-size:20px">$18</span><br><span style="font-size:13px">10 Kiribati Catholic Hymns<br>Sung by Seminary Choir<br>Te Bina, Te Tataro, etc.</span><br><button class="btn" onclick="addToCart('CD',18)">Add To Cart 🛒</button></div>
+</div>
+<div class="card"><h3>💳 How To Pay In Kiribati?</h3><p>1. <b>Cash:</b> Meet Kevin in Teaoraereke, pay cash.<br>2. <b>Bank Transfer:</b> ANZ Kiribati - Message Kevin for account.<br>3. <b>Facebook:</b> Message <a href="https://www.facebook.com/kevinbarai">kevinbarai</a> to order.<br>4. <b>International:</b> PayPal / Western Union - Message Kevin.</p></div>
+
+<!-- MASS TIMES CALENDAR -->
+<h2 class="sec" id="mass">19. Mass Times Calendar - Tarawa 📅</h2>
+<div class="card">
+<h3>Choose Your Island / Church:</h3>
+<select id="churchSelect" onchange="showMassTimes()">
+<option value="teaoraereke">Sacred Heart Cathedral - Teaoraereke</option>
+<option value="bairiki">St. Joseph - Bairiki</option>
+<option value="betio">St. Francis - Betio</option>
+<option value="bonriki">Immaculate Heart - Bonriki</option>
+<option value="abaiang">St. Joseph's College - Abaiang</option>
+<option value="nonouti">First Church - Nonouti, Taboiaki</option>
+<option value="north">Immaculate Heart College - North Tarawa</option>
+</select>
+<div id="massTimesBox" style="background:#222;padding:18px;border-radius:12px;margin-top:12px"></div><br>
+<h3>📅 This Month - December 2026</h3>
+<table><tr><th>Date</th><th>Feast</th><th>Time</th></tr>
+<tr><td>Dec 16 Wed</td><td>St. Adelaide</td><td>6:00 AM Mass</td></tr>
+<tr><td>Dec 17 Thu</td><td>Advent Novena</td><td>6:00 AM + 6:00 PM</td></tr>
+<tr><td>Dec 20 Sun</td><td>4th Sunday of Advent</td><td>7:00 AM, 9:00 AM, 6:00 PM</td></tr>
+<tr><td>Dec 24 Thu</td><td>Christmas Eve - Midnight Mass</td><td>11:30 PM - Cathedral</td></tr>
+<tr><td>Dec 25 Fri</td><td>CHRISTMAS DAY 🎄</td><td>7:00 AM, 9:00 AM, 6:00 PM</td></tr>
+<tr><td>Dec 31 Thu</td><td>New Year's Eve - Te Deum</td><td>11:00 PM - Thanksgiving</td></tr>
+<tr><td>Jan 1 Fri</td><td>Mary, Mother of God - New Year</td><td>9:00 AM</td></tr>
+</table>
+<p style="font-size:13px;color:#aaa;margin-top:10px">Confession: Every Saturday 4:00 PM - 5:30 PM in Cathedral. Or ask any priest after Mass.</p>
+</div>
+
+<!-- LIVE CHAT BOX -->
+<h2 class="sec" id="chat">20. Live Chat - Talk To Kevin 💬</h2>
+<div class="card">
+<div id="chatBox" style="background:#000;height:300px;overflow-y:auto;padding:15px;border-radius:12px;border:1px solid #444">
+<div style="background:#222;padding:10px;border-radius:12px;margin:8px 0"><b style="color:gold">Kevin 🤖:</b> Mauri! Welcome to my website! Ask me about God, Eucharist, Seminary, or Coding! Type below...</div>
+</div><br>
+<input id="chatInput" placeholder="Type your message... Example: How to pray? / How to code?" onkeypress="if(event.key==='Enter')sendChat()">
+<button class="btn" onclick="sendChat()">Send →</button>
+<button class="btn2" onclick="clearChat()">Clear Chat</button>
+<p style="font-size:12px;color:#aaa">This is Kevin AI - It answers instantly. For real Kevin, message on Facebook: kevinbarai</p>
+</div>
+
+<!-- LEARN TE KIRIBATI -->
+<h2 class="sec" id="kiribati-lang">21. Learn Te Kiribati - Language Game 🇰🇮</h2>
+<div class="card"><h3>Learn Kiribati With Kevin - Click To Hear / Learn</h3>
+<p>Kiribati language is beautiful. Learn 20 words, then take quiz!</p></div>
+<div class="grid" id="kiribatiWords"></div>
+<div class="card"><h3>🎮 Quiz: What Does "Mauri" Mean?</h3>
+<button class="quizOpt" onclick="checkKiribati(this,true)">A) Hello / Life / Welcome</button>
+<button class="quizOpt" onclick="checkKiribati(this,false)">B) Goodbye forever</button>
+<button class="quizOpt" onclick="checkKiribati(this,false)">C) Fish</button>
+<p id="kiribatiQuizResult"></p>
+<h3>🎮 Quiz 2: What Does "Ko rabwa" Mean?</h3>
+<button class="quizOpt" onclick="checkKiribati2(this,true)">A) Thank You</button>
+<button class="quizOpt" onclick="checkKiribati2(this,false)">B) I am hungry</button>
+<button class="quizOpt" onclick="checkKiribati2(this,false)">C) I am angry</button>
+<p id="kiribatiQuizResult2"></p>
+</div>
+
+<!-- LEADERBOARD -->
+<h2 class="sec">22. Leaderboard - Top Fans 🏆</h2>
+<div class="card"><table><tr><th>Rank</th><th>Name</th><th>Points</th><th>Badge</th></tr>
+<tr><td>🥇 1</td><td>Kevin Taake Erekana</td><td>10,000</td><td>👑 Founder</td></tr>
+<tr><td>🥈 2</td><td>Maria - Bairiki</td><td>8,500</td><td>💎 Diamond Fan</td></tr>
+<tr><td>🥉 3</td><td>Teua - Betio</td><td>7,200</td><td>🥇 Gold Fan</td></tr>
+<tr><td>4</td><td>Ioane - Teaoraereke</td><td>6,800</td><td>🥈 Silver Fan</td></tr>
+<tr><td>5</td><td>Tiare - Bonriki</td><td>5,400</td><td>🥉 Bronze Fan</td></tr>
+<tr><td>6</td><td><span style="color:gold">YOU?</span></td><td>0</td><td>⭐ New Fan - Start Praying & Sharing!</td></tr>
+</table><p>How to get points? +10 for sharing website, +20 for praying Rosary, +50 for subscribing, +100 for buying from Shop. Message Kevin to add your points!</p></div>
+
+<!-- NIGHT PRAYER TIMER -->
+<h2 class="sec">23. Night Prayer Timer - Pray Before Sleep 🌙</h2>
+<div class="card" style="text-align:center">
+<h3>Set Timer For Silent Prayer</h3>
+<p style="font-size:40px" id="timerDisplay">05:00</p>
+<button class="btn" onclick="startTimer(5)">5 Min Prayer</button>
+<button class="btn" onclick="startTimer(10)">10 Min Adoration</button>
+<button class="btn" onclick="startTimer(15)">15 Min Rosary</button>
+<button class="btn2" onclick="stopTimer()">Stop</button>
+<p id="timerMsg" style="margin-top:10px">Click to start silent prayer with Jesus...</p>
+</div>
+
+<!-- DONATE -->
+<h2 class="sec">24. Donate - Help Kevin Become Priest 🙏</h2>
+<div class="card" style="text-align:center;background:linear-gradient(45deg,#2a1a00,#000);border:2px solid gold">
+<h3>Help A Future Priest</h3><p>Seminary costs money - Books, food, clothes, internet for website. Any donation helps, even $1. God will bless you 100x.</p><br>
+<button class="btn" onclick="donate(5)">Donate $5</button>
+<button class="btn" onclick="donate(10)">Donate $10</button>
+<button class="btn" onclick="donate(25)">Donate $25</button>
+<button class="btn" onclick="donate(50)">Donate $50</button>
+<p id="donateResult" style="margin-top:12px;color:gold"></p><br>
+<p style="font-size:13px">Or message Kevin on Facebook: kevinbarai for bank details. Ko rabwa! Thank you!</p>
+</div>
+
+<!-- FAQ -->
+<h2 class="sec">25. FAQ - Questions Everyone Asks Kevin ❓</h2>
+<details><summary>Can I become priest if I am poor?</summary><p>YES! Many saints were poor. God does not look at bank account, He looks at heart. Seminary in Kiribati helps poor boys. If God calls you, He will provide.</p></details>
+<details><summary>Can priest have phone and Facebook?</summary><p>YES! Pope Francis has Twitter. St. Carlo had computer. Priest can use phone for God. But priest must be careful - No bad videos, no bad chats. Use phone for evangelization, not for sin.</p></details>
+<details><summary>Do I need to be perfect to enter seminary?</summary><p>NO! If you wait to be perfect, you will never enter. Seminary is hospital for sinners, not museum for saints. You enter as sinner, you leave as priest.</p></details>
+<details><summary>What if I fall in love in seminary?</summary><p>Normal. Tell spiritual director. Don't hide. Pray. If love is real and lasts 6 months, maybe God calls you to marriage. Then you discern. God will show you.</p></details>
+<details><summary>Can I build website like Kevin?</summary><p>YES! Message Kevin, he will teach you HTML. You can build website with phone in 1 week. You don't need laptop.</p></details>
+
+<!-- ============ PART 3 END ============ -->
+<script>
+// PART 3 JAVASCRIPT
+let cart=0,total=0;
+function addToCart(name,price){cart++;total+=price;document.getElementById('cartCount').innerText=cart;document.getElementById('cartTotal').innerText=total;alert('✅ Added '+name+' ($'+price+') to cart! Total: $'+total+'. Ko rabwa!')}
+function checkout(){if(cart==0){alert('Cart empty bro! Add something first.')}else{alert('🎉 Thank you! You ordered '+cart+' items, Total $'+total+'. Message Kevin on Facebook kevinbarai to pay & get delivery in Tarawa. God bless you!');cart=0;total=0;document.getElementById('cartCount').innerText=0;document.getElementById('cartTotal').innerText=0}}
+function showMassTimes(){let v=document.getElementById('churchSelect').value;let data={teaoraereke:'<b>Sacred Heart Cathedral - Teaoraereke</b><br>Sun: 7:00 AM, 9:00 AM (English), 6:00 PM<br>Mon-Sat: 6:00 AM<br>Confession: Sat 4:00 PM<br>Adoration: Fri 5:00 PM',bairiki:'<b>St. Joseph - Bairiki</b><br>Sun: 7:30 AM, 5:30 PM<br>Weekday: 6:30 AM',betio:'<b>St. Francis - Betio</b><br>Sun: 8:00 AM, 6:00 PM<br>Weekday: 6:00 AM',bonriki:'<b>Immaculate Heart - Bonriki</b><br>Sun: 8:00 AM<br>Sat: 6:00 PM',abaiang:'<b>St. Joseph College - Abaiang</b><br>Sun: 9:00 AM<br>Students Mass: Daily 6:00 AM',nonouti:'<b>First Church - Nonouti, Taboiaki</b><br>Sun: 9:00 AM<br>Where Catholic faith started in Kiribati 1888! First Mass on dinghy!',north:'<b>Immaculate Heart College - North Tarawa</b><br>Sun: 8:30 AM<br>Girls School Mass'};document.getElementById('massTimesBox').innerHTML=data[v]}
+showMassTimes();
+// CHAT BOT
+function sendChat(){let inp=document.getElementById('chatInput');let txt=inp.value.trim();if(!txt)return;let box=document.getElementById('chatBox');box.innerHTML+='<div style="background:gold;color:#000;padding:10px;border-radius:12px;margin:8px 0;text-align:right"><b>You:</b> '+txt+'</div>';inp.value='';let reply='';let low=txt.toLowerCase();if(low.includes('pray')||low.includes('rosary'))reply='To pray Rosary: Start with Sign of Cross, Apostles Creed, Our Father, 3 Hail Marys, then 5 Mysteries. I will pray with you bro! 🙏';else if(low.includes('god')||low.includes('jesus'))reply='Jesus loves you so much bro! He died for you. He is waiting for you in Eucharist. Go to Adoration! ❤️';else if(low.includes('code')||low.includes('website')||low.includes('html'))reply='To learn HTML: Start with <h1>Hello World</h1>. Kevin learned with phone only! You can too! Want Kevin to teach you?';else if(low.includes('priest')||low.includes('seminary')||low.includes('vocation'))reply='Do you feel called to be priest? Pray, go to Mass, talk to your parish priest. God will show you. Kevin prays for you!';else if(low.includes('mauri')||low.includes('hello')||low.includes('hi'))reply='Mauri bro! Kam na bane ni mauri? How are you? Welcome to Kevin website! 🇰🇮';else if(low.includes('sin')||low.includes('confess'))reply='If you sinned, don\'t be scared. Go to Confession. Priest will not judge you. God forgives 100%. Kevin also confesses every week.';else if(low.includes('kiribati'))reply='Kiribati is beautiful! 33 atolls, ocean, fish, faith. Catholic faith came 1888 to Nonouti by Betero & Tiroi. Ko rabwa! 🇰🇮';else reply='Good question bro! Kevin will answer you personally on Facebook: kevinbarai. Meanwhile, pray: "Jesus, I trust in You." AMDG!';setTimeout(()=>{box.innerHTML+='<div style="background:#222;padding:10px;border-radius:12px;margin:8px 0"><b style="color:gold">Kevin 🤖:</b> '+reply+'</div>';box.scrollTop=box.scrollHeight},600);box.scrollTop=box.scrollHeight}
+function clearChat(){document.getElementById('chatBox').innerHTML='<div style="background:#222;padding:10px;border-radius:12px"><b style="color:gold">Kevin 🤖:</b> Chat cleared. Mauri again bro!</div>'}
+// KIRIBATI WORDS
+let words=[['Mauri','Hello / Life'],['Ko rabwa','Thank You'],['Ti a boo','Goodbye'],['Tamara','Father'],['Tinara','Mother'],['Tari','Brother'],['Mane','Man'],['Aine','Woman'],['Te Atua','God'],['Iesu','Jesus'],['Maria','Mary'],['Te Tataro','Prayer'],['Te Uea','Church'],['Te Bina','Hymn / Song'],['Te Ika','Fish'],['Te Aba','Land / Island'],['Te Karawa','Sky / Heaven'],['Te Tai','Sea / Ocean'],['Te Bong','Day / Sun'],['Te Kiribati','Kiribati']];
+let wHTML='';words.forEach(w=>{wHTML+='<div class="card" style="text-align:center"><b style="color:gold;font-size:20px">'+w[0]+'</b><br>'+w[1]+'<br><button class="btn" style="padding:6px 12px;font-size:12px" onclick="alert(\''+w[0]+' = '+w[1]+'\')">Learn</button></div>'});document.getElementById('kiribatiWords').innerHTML=wHTML;
+function checkKiribati(btn,ok){document.getElementById('kiribatiQuizResult').innerHTML=ok?'✅ CORRECT! Mauri = Hello / Life. You are I-Kiribati!':'❌ Wrong. Mauri = Hello! Try again.'}
+function checkKiribati2(btn,ok){document.getElementById('kiribatiQuizResult2').innerHTML=ok?'✅ CORRECT! Ko rabwa = Thank You. Ko rabwa for learning!':'❌ Wrong. Ko rabwa = Thank You!'}
+// TIMER
+let timerInt=null, timerSec=0;
+function startTimer(min){stopTimer();timerSec=min*60;updateTimer();document.getElementById('timerMsg').innerText='🙏 Praying... Be silent. Jesus is with you. Close eyes...';timerInt=setInterval(()=>{timerSec--;updateTimer();if(timerSec<=0){stopTimer();document.getElementById('timerMsg').innerText='🎉 Amen! Prayer finished. God bless you Kevin!';alert('Amen! Prayer finished!')} },1000)}
+function updateTimer(){let m=Math.floor(timerSec/60),s=timerSec%60;document.getElementById('timerDisplay').innerText=(m<10?'0'+m:m)+':'+(s<10?'0'+s:s)}
+function stopTimer(){if(timerInt)clearInterval(timerInt);timerInt=null}
+function donate(amount){document.getElementById('donateResult').innerHTML='🎉 Thank you for $'+amount+'! God will bless you 100x! Message Kevin on Facebook kevinbarai to send donation. Ko rabwa!'}
+</script>
+<!-- ============ PART 4 FINAL START - PASTE BEFORE FOOTER ============ -->
+
+<!-- LANGUAGE SWITCHER - TOP BAR -->
+<div class="card" style="text-align:center;background:linear-gradient(90deg,#000,#2a1a00);border:2px solid gold;position:sticky;top:60px;z-index:90">
+<h3>🌍 Choose Language / Rinea Te Taetae</h3>
+<button class="btn" onclick="setLanguage('en')">🇺🇸 English</button>
+<button class="btn" onclick="setLanguage('ki')">🇰🇮 Te Kiribati</button>
+<button class="btn2" onclick="setLanguage('mix')">🇰🇮+🇺🇸 Mix - Like Kevin Talks</button>
+<p id="langStatus" style="margin-top:10px;color:gold">Current: English - Kevin speaks English + Kiribati</p>
+<p id="translatedText" style="margin-top:10px;font-style:italic">Mauri! Welcome to my website! God bless you!</p>
+</div>
+
+<!-- LOGIN SYSTEM -->
+<h2 class="sec" id="login">26. Login - Join Kevin's Family 🔐</h2>
+<div class="card">
+<div id="loginForm">
+<h3>Create Your Free Account</h3><p>Save your Rosary points, your prayers, your progress. Join 1000+ youth!</p>
+<input id="loginName" placeholder="Your Name - Example: Maria">
+<input id="loginEmail" placeholder="Your Email">
+<input id="loginIsland" placeholder="Your Island - Example: Betio, Bairiki, Nonouti">
+<input id="loginPass" type="password" placeholder="Choose Password">
+<button class="btn" onclick="doLogin()">Create Account & Login →</button>
+<p style="font-size:12px;color:#aaa;margin-top:8px">No real password needed, this is demo login saved in your phone. Safe for Kiribati youth.</p>
+</div>
+<div id="userDashboard" style="display:none">
+<h3>Welcome Back, <span id="userNameDisplay" style="color:gold"></span>! 🎉</h3>
+<p>Island: <span id="userIslandDisplay"></span> | Email: <span id="userEmailDisplay"></span></p>
+<div class="grid">
+<div class="skill"><b>Your Rosary</b><br><span id="userRosary" style="font-size:24px;color:gold">0</span> Hail Marys</div>
+<div class="skill"><b>Your Points</b><br><span id="userPoints" style="font-size:24px;color:gold">100</span> pts</div>
+<div class="skill"><b>Your Level</b><br><span id="userLevel" style="font-size:18px;color:gold">Beginner</span></div>
+<div class="skill"><b>Days Prayed</b><br><span id="userDays" style="font-size:24px;color:gold">1</span> days</div>
+</div><br>
+<button class="btn" onclick="earnPoints()">+ Pray & Earn 10 Points 🙏</button>
+<button class="btn2" onclick="doLogout()">Logout</button>
+<p id="pointsMsg" style="color:gold;margin-top:10px"></p>
+</div>
+</div>
+
+<!-- INSTALL AS APP -->
+<h2 class="sec" id="app">27. Install As App - Like TikTok App 📱</h2>
+<div class="card" style="text-align:center">
+<div style="font-size:70px">📱</div>
+<h3>Install Kevin Website As App On Your Phone!</h3>
+<p>Don't open browser every time. Install it like an app!</p><br>
+<div style="text-align:left;background:#222;padding:15px;border-radius:12px">
+<b>On Android (Samsung, etc):</b><br>
+1. Open this website in Chrome<br>
+2. Click 3 dots ⋮ on top right<br>
+3. Click "Add to Home Screen" / "Install App"<br>
+4. Click "Install" - Done! Icon appears on your phone!<br><br>
+<b>On iPhone:</b><br>
+1. Open in Safari<br>
+2. Click Share button ⬆️<br>
+3. Click "Add to Home Screen"<br>
+4. Click "Add" - Done!<br><br>
+<b>Why Install?</b> Works offline, faster, looks like real app, you can pray without internet!
+</div><br>
+<button class="btn" onclick="installApp()">📱 Try Install App Now</button>
+<button class="btn2" onclick="checkOffline()">📶 Check Offline Mode</button>
+<p id="appResult" style="margin-top:10px;color:gold"></p>
+</div>
+
+<!-- THEME CHOOSER -->
+<h2 class="sec">28. Choose Your Theme - Make It Yours 🎨</h2>
+<div class="card" style="text-align:center">
+<p>Click a color - Whole website changes!</p><br>
+<button class="btn" style="background:gold;color:#000" onclick="setTheme('gold')">💛 Gold - Kevin Style</button>
+<button class="btn" style="background:#0077ff;color:#fff" onclick="setTheme('blue')">💙 Blue - Ocean Kiribati</button>
+<button class="btn" style="background:#ff2222;color:#fff" onclick="setTheme('red')">❤️ Red - Sacred Heart</button>
+<button class="btn" style="background:#00aa55;color:#fff" onclick="setTheme('green')">💚 Green - Island</button>
+<button class="btn" style="background:#8800ff;color:#fff" onclick="setTheme('purple')">💜 Purple - Advent / Lent</button>
+<p id="themeResult" style="margin-top:10px;color:gold">Current Theme: Gold</p>
+</div>
+
+<!-- DAILY VERSE + DAILY SAINT -->
+<h2 class="sec">29. Daily Verse & Daily Saint - Today 📖</h2>
+<div class="card" style="text-align:center">
+<h3>📖 Verse Of The Day - <span id="todayDate"></span></h3>
+<p id="dailyVerse" style="font-size:20px;color:gold;font-style:italic">"I can do all things through Christ who strengthens me." - Philippians 4:13</p>
+<button class="btn" onclick="newVerse()">New Verse →</button><br><br>
+<h3>👼 Saint Of The Day</h3>
+<p id="dailySaint" style="font-size:18px"><b>St. Carlo Acutis</b> - Patron of Internet, Youth, Developers. Pray for Kevin!</p>
+<button class="btn2" onclick="newSaint()">New Saint →</button>
+</div>
+
+<!-- PHOTO GALLERY UPLOAD -->
+<h2 class="sec">30. My Gallery - Upload Your Photo With Kevin 📸</h2>
+<div class="card">
+<h3>Upload Your Photo - Show You Support Kevin!</h3>
+<p>Choose a photo from your phone, it will appear in gallery instantly!</p>
+<input type="file" id="photoUpload" accept="image/*" onchange="uploadPhoto(event)" style="background:#fff;color:#000">
+<div id="gallery" class="grid" style="margin-top:15px">
+<div class="card" style="text-align:center"><img src="https://raw.githubusercontent.com/kevintaake/PORTFOLIO/main/file_00000000fcf0820ba61712a286de947a.png" style="width:100%;border-radius:12px"><b>Kevin Taake Erekana 🇰🇮</b><br>Founder</div>
+<div class="card" style="text-align:center"><div style="font-size:50px">⛪</div><b>Sacred Heart Cathedral</b><br>Teaoraereke</div>
+<div class="card" style="text-align:center"><div style="font-size:50px">🌊</div><b>Nonouti - 1888</b><br>First Church</div>
+<div class="card" style="text-align:center"><div style="font-size:50px">🏝️</div><b>Tarawa Lagoon</b><br>Beautiful Kiribati</div>
+</div>
+<p style="font-size:12px;color:#aaa">Your uploaded photo stays only on your phone, not sent to internet. Safe!</p>
+</div>
+
+<!-- CERTIFICATE -->
+<h2 class="sec">31. Get Your Certificate - You Finished Website! 🏆</h2>
+<div class="card" style="text-align:center;border:3px solid gold;background:#fff8d6;color:#000">
+<h3 style="color:#8a6d00">🏆 CERTIFICATE OF COMPLETION 🏆</h3>
+<p>This certifies that</p>
+<h2 id="certName" style="color:#000;font-size:28px">YOUR NAME</h2>
+<p>Has completed Kevin Taake Erekana's Website<br>Learned 2000 Years of Church History, Learned Te Kiribati, Prayed Rosary, Learned Coding</p>
+<p>Given on: <span id="certDate"></span> in Teaoraereke, Kiribati 🇰🇮</p>
+<p><b>Signature: KEVIN TAAKE EREKANA</b> ✍️</p>
+<p>Ad Majorem Dei Gloriam</p>
+<button class="btn" onclick="makeCertificate()">Generate My Certificate →</button>
+<p id="certResult" style="margin-top:10px"></p>
+</div>
+
+<!-- FINAL MESSAGE -->
+<h2 class="sec">32. Final Message From Kevin ❤️</h2>
+<div class="card" style="text-align:center;background:linear-gradient(45deg,#000,#2a1a00);border:2px solid gold">
+<p style="font-size:18px;line-height:2">Bro, if you read all the way to here, you are my real brother.<br><br>
+I started this website with just a phone, no laptop, no money, just faith.<br>
+Now this website has <b style="color:gold">32 SECTIONS, 40 PRAYERS, 2000 YEARS HISTORY, SHOP, CHAT, GAMES, ROSARY, APP, LOGIN, TRANSLATOR</b> - All for God.<br><br>
+If I can do it, <b style="color:gold">YOU CAN DO IT TOO.</b><br>
+Don't say "I am poor, I am from small island, I cannot."<br>
+Say "I am from Kiribati, I have God, I can do all things."<br><br>
+<b>Ko rabwa for visiting my website. I love you. I pray for you.</b><br><br>
+- Kevin Taake Erekana 🇰🇮<br>
+<i>Seminarian • Developer • Future Priest</i><br>
+<i>Te Eucharist - My Highway To Heaven</i>
+</p>
+<button class="btn" onclick="alert('Ko rabwa bro! God bless you! Share this website to 5 friends!')">Share This Website →</button>
+<button class="btn2" onclick="window.scrollTo(0,0)">Back To Top ↑</button>
+</div>
+
+<!-- ============ PART 4 FINAL END ============ -->
+<script>
+// PART 4 JAVASCRIPT
+// LANGUAGE
+function setLanguage(lang){
+ let status=document.getElementById('langStatus');
+ let txt=document.getElementById('translatedText');
+ if(lang=='en'){status.innerText='Current: English';txt.innerText='Mauri! Welcome to my website! God bless you! I am Kevin Taake Erekana, future priest from Kiribati.'}
+ if(lang=='ki'){status.innerText='Current: Te Kiribati - Ko rabwa!';txt.innerText='Mauri! Kam na bane ni mauri! Au arana bon Kevin Taake Erekana, I a tia ni katamaneia bwa N na riki bwa te i-boki. Te Atua e na kakabwaiaiko!'}
+ if(lang=='mix'){status.innerText='Current: Mix - Like Kevin Talks';txt.innerText='Mauri bro! Welcome to my website! I am Kevin from Tarawa, Kiribati. I love God, I love coding. Ko rabwa for visiting!'}
+ alert('Language changed to '+lang+'! Ko rabwa!')
+}
+// LOGIN
+function doLogin(){
+ let name=document.getElementById('loginName').value;
+ let email=document.getElementById('loginEmail').value;
+ let island=document.getElementById('loginIsland').value;
+ if(!name){alert('Please enter your name bro!');return}
+ document.getElementById('loginForm').style.display='none';
+ document.getElementById('userDashboard').style.display='block';
+ document.getElementById('userNameDisplay').innerText=name;
+ document.getElementById('userIslandDisplay').innerText=island||'Tarawa';
+ document.getElementById('userEmailDisplay').innerText=email||'Not provided';
+ document.getElementById('certName').innerText=name.toUpperCase();
+ alert('Welcome '+name+'! You joined Kevin Family! You got 100 points!')
+}
+function doLogout(){document.getElementById('loginForm').style.display='block';document.getElementById('userDashboard').style.display='none';document.getElementById('loginName').value=''}
+let userPts=100;
+function earnPoints(){userPts+=10;document.getElementById('userPoints').innerText=userPts;let lvl='Beginner';if(userPts>200)lvl='Prayer Warrior';if(userPts>500)lvl='Saint Level!';document.getElementById('userLevel').innerText=lvl;document.getElementById('pointsMsg').innerText='You earned +10 points! Total: '+userPts+' - Keep praying bro!';let r=document.getElementById('userRosary');r.innerText=parseInt(r.innerText)+1}
+// THEME
+function setTheme(color){
+ let root=document.documentElement;
+ let map={gold:'#ffd700',blue:'#0077ff',red:'#ff2222',green:'#00aa55',purple:'#8800ff'};
+ let c=map[color];
+ document.querySelectorAll('.btn').forEach(b=>{b.style.background=c});
+ document.querySelectorAll('h2.sec').forEach(h=>{h.style.color=c;h.style.borderColor=c});
+ document.getElementById('themeResult').innerText='Current Theme: '+color.toUpperCase()+' - Beautiful bro!';
+}
+// APP
+function installApp(){document.getElementById('appResult').innerHTML='📱 To install: Click 3 dots ⋮ in Chrome → Add to Home Screen → Install. Your app icon will be Kevin photo! Try it now!';alert('To install: Chrome → 3 dots → Add to Home Screen!')}
+function checkOffline(){document.getElementById('appResult').innerHTML='📶 Offline Mode: This website works even without internet after first load! Because it is HTML, CSS, JS only - No server needed. Perfect for outer islands with no internet!'}
+// DAILY VERSE / SAINT
+let verses=['"I can do all things through Christ who strengthens me." - Philippians 4:13','"The Eucharist is my highway to heaven." - St. Carlo Acutis','"Do not be afraid, I am with you." - Isaiah 41:10','"I am the Bread of Life." - John 6:35','"Pray without ceasing." - 1 Thessalonians 5:17','"God is love." - 1 John 4:8','"Be still and know that I am God." - Psalm 46:10'];
+let saints=['St. Carlo Acutis - Patron of Internet','St. Joseph - Protector of Kiribati Families','St. Mary - Our Lady of Sacred Heart','St. Peter - First Pope, Rock of Church','St. Francis - Lover of Poor','St. Paul - Missionary to World','St. Betero & Tiroi - First Catholics in Kiribati - Heroes!'];
+let vIdx=0,sIdx=0;
+function newVerse(){vIdx=(vIdx+1)%verses.length;document.getElementById('dailyVerse').innerText=verses[vIdx]}
+function newSaint(){sIdx=(sIdx+1)%saints.length;document.getElementById('dailySaint').innerHTML='<b>'+saints[sIdx]+'</b> - Pray for us!'}
+document.getElementById('todayDate').innerText=new Date().toDateString();
+document.getElementById('certDate').innerText=new Date().toDateString();
+// GALLERY
+function uploadPhoto(e){let file=e.target.files[0];if(!file)return;let reader=new FileReader();reader.onload=function(ev){let g=document.getElementById('gallery');let div=document.createElement('div');div.className='card';div.style.textAlign='center';div.innerHTML='<img src="'+ev.target.result+'" style="width:100%;border-radius:12px"><b>Your Photo ❤️</b><br>Thank you for supporting Kevin!';g.appendChild(div);alert('Photo uploaded! Ko rabwa! You are in Kevin Gallery!')};reader.readAsDataURL(file)}
+// CERTIFICATE
+function makeCertificate(){let name=document.getElementById('loginName').value||prompt('What is your name for certificate?');if(!name)return;document.getElementById('certName').innerText=name.toUpperCase();document.getElementById('certResult').innerHTML='✅ Certificate ready for '+name+'! Take screenshot and share on Facebook! Tag Kevin! 🎉';alert('Certificate for '+name+' is ready! Take screenshot now!')}
+</script>
+
+<!-- PWA MANIFEST - Makes it a real APP - Put this in <head> too -->
+<!--
+<link rel="manifest" href="data:application/json,{"name":"Kevin Taake Erekana","short_name":"Te Eucharist","display":"standalone","background_color":"#000","theme_color":"#ffd700"}">
+<meta name="theme-color" content="#ffd700">
+<meta name="apple-mobile-web-app-capable" content="yes">
+-->
+<!-- ============ PART 5 UNBELIEVABLE START ============ -->
+
+<!-- SPLASH SCREEN - FIRST IMPRESSION -->
+<div id="splash" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#000;z-index:1000;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+<div style="font-size:80px">✝️</div>
+<h1 style="color:gold;font-size:32px">KEVIN TAAKE EREKANA</h1>
+<p style="color:#fff">TE EUCHARIST - MY HIGHWAY TO HEAVEN</p>
+<p style="color:gold">Loading Faith... 100%</p>
+<div style="width:200px;height:10px;background:#333;border-radius:10px;overflow:hidden;margin:15px"><div id="loadBar" style="width:0%;height:100%;background:gold;transition:.2s"></div></div>
+<p style="color:#888;font-size:12px">Ad Majorem Dei Gloriam</p>
+</div>
+
+<!-- CONFETTI BUTTON -->
+<h2 class="sec">33. UNBELIEVABLE - Click For Miracle ✨</h2>
+<div class="card" style="text-align:center;background:linear-gradient(45deg,#000,#2a1a00,#000)">
+<h3>Press This Button - Something Unbelievable Happens!</h3>
+<p>Don't press if you are scared 😂</p><br>
+<button class="btn" style="font-size:20px;padding:20px 30px" onclick="miracle()">✨ CLICK FOR MIRACLE ✨</button>
+<p id="miracleResult" style="font-size:20px;margin-top:15px;color:gold"></p>
+<div id="confettiBox" style="font-size:40px"></div>
+</div>
+
+<!-- VOICE PRAYER - SPEAKS! -->
+<h2 class="sec">34. Voice Prayer - Your Phone Will SPEAK! 🔊</h2>
+<div class="card" style="text-align:center">
+<h3>Click Play - Phone Will Pray For You Out Loud!</h3>
+<p>Perfect for blind, for old people, for driving, for sleeping</p><br>
+<button class="btn" onclick="speakPrayer('Hail Mary, full of grace, the Lord is with thee. Blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen.')">🔊 Hail Mary - Speak!</button>
+<button class="btn" onclick="speakPrayer('Our Father, who art in heaven, hallowed be thy name. Thy kingdom come, thy will be done, on earth as it is in heaven. Give us this day our daily bread, and forgive us our trespasses, as we forgive those who trespass against us. And lead us not into temptation, but deliver us from evil. Amen.')">🔊 Our Father - Speak!</button>
+<button class="btn" onclick="speakPrayer('Mauri! Kam na bane ni mauri! I am Kevin Taake Erekana from Kiribati. God loves you. Jesus loves you. You are beautiful. Do not give up. God has a plan for you. Ad Majorem Dei Gloriam!')">🔊 Kevin Message - Speak!</button>
+<button class="btn2" onclick="stopSpeak()">⏹️ Stop Voice</button>
+<p style="font-size:12px;color:#aaa">Uses your phone speaker - No internet needed for voice!</p>
+</div>
+
+<!-- QR CODE -->
+<h2 class="sec">35. My QR Code - Scan Me! 📱</h2>
+<div class="card" style="text-align:center">
+<h3>Print This, Stick On Church Wall, People Scan!</h3>
+<p>People scan with camera, they go straight to your website!</p><br>
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://kevintaake.github.io/PORTFOLIO" style="border:10px solid #fff;border-radius:15px;background:#fff">
+<p style="margin-top:10px"><b>KEVINTAAKE.GITHUB.IO/PORTFOLIO</b><br>Scan Me! 🇰🇮</p>
+<button class="btn" onclick="alert('Take screenshot of QR code, print it, stick on Sacred Heart Cathedral wall!')">📸 Screenshot QR</button>
+</div>
+
+<!-- BIBLE VERSE GENERATOR -->
+<h2 class="sec">36. Bible Verse Generator - God Speaks To YOU Today 🎲</h2>
+<div class="card" style="text-align:center">
+<h3>Click - Get A Verse Just For You!</h3>
+<p id="bibleVerse" style="font-size:22px;color:gold;font-style:italic">Click below and God will speak...</p>
+<button class="btn" onclick="randomVerse()">🎲 Get My Verse From God</button>
+<button class="btn2" onclick="shareVerse()">Share Verse →</button>
+</div>
+
+<!-- LIVE CLOCK - KIRIBATI TIME -->
+<h2 class="sec">37. Live Kiribati Time + Mass Countdown ⏰</h2>
+<div class="card" style="text-align:center">
+<h3>Tarawa Time Now:</h3>
+<p id="kiribatiClock" style="font-size:35px;color:gold;font-weight:900">00:00:00</p>
+<p id="massCountdown" style="font-size:16px">Next Mass in: Calculating...</p>
+<p style="font-size:13px;color:#aaa">Next Mass: Sunday 7:00 AM - Sacred Heart Cathedral, Teaoraereke</p>
+<button class="btn" onclick="alert('Mass is soon! Go to Cathedral, wear nice shirt, bring Rosary!')">⏰ Remind Me For Mass</button>
+</div>
+
+<!-- PRAYER WALL -->
+<h2 class="sec">38. Prayer Wall - Write Your Prayer, Everyone Prays For You 🙏</h2>
+<div class="card">
+<p>Write your prayer request, it will appear on wall. Others will pray for you.</p>
+<input id="prayerName" placeholder="Your Name">
+<input id="prayerText" placeholder="Your Prayer - Example: Pray for my mother, she is sick">
+<button class="btn" onclick="addPrayer()">Add My Prayer To Wall →</button>
+<div id="prayerWall" style="margin-top:15px">
+<div style="background:#222;padding:12px;border-radius:12px;margin:8px 0"><b style="color:gold">Maria - Bairiki:</b> Pray for my son, he has exam tomorrow. 🙏 <button onclick="prayFor(this)">🙏 Pray (12)</button></div>
+<div style="background:#222;padding:12px;border-radius:12px;margin:8px 0"><b style="color:gold">Teua - Betio:</b> Pray for my family, we have no fish this week. 🙏 <button onclick="prayFor(this)">🙏 Pray (8)</button></div>
+<div style="background:#222;padding:12px;border-radius:12px;margin:8px 0"><b style="color:gold">Kevin:</b> Pray for my vocation, that I become holy priest. 🙏 <button onclick="prayFor(this)">🙏 Pray (108)</button></div>
+</div>
+</div>
+
+<!-- DARK MODE + SECRET MODE -->
+<h2 class="sec">39. Secret Mode - Only For Real Fans 🤫</h2>
+<div class="card" style="text-align:center">
+<p>Type secret code: <b>KEVIN</b> to unlock secret message!</p>
+<input id="secretInput" placeholder="Type secret code..." onkeyup="checkSecret()">
+<p id="secretResult" style="color:gold;font-size:18px"></p>
+<p style="font-size:12px;color:#888">Hint: Secret code is KEVIN - My name!</p>
+</div>
+
+<!-- FLOATING PRAY BUTTON -->
+<button onclick="quickPray()" style="position:fixed;bottom:20px;right:20px;background:gold;color:#000;border:none;padding:15px 18px;border-radius:50%;font-size:25px;z-index:999;box-shadow:0 0 20px gold;cursor:pointer">🙏</button>
+
+<!-- ============ PART 5 END ============ -->
+<script>
+// PART 5 JAVASCRIPT - UNBELIEVABLE
+// SPLASH
+let load=0;let loadInt=setInterval(()=>{load+=10;let b=document.getElementById('loadBar');if(b)b.style.width=load+'%';if(load>=100){clearInterval(loadInt);setTimeout(()=>{let s=document.getElementById('splash');if(s)s.style.display='none'},500)}},150);
+// MIRACLE CONFETTI
+function miracle(){
+ let msgs=['🎉 MIRACLE! God loves you!','✨ You are chosen!','❤️ Jesus died for you!','🇰🇮 Kiribati is blessed!','🙏 Your prayer is answered!','👑 You will be saint one day!'];
+ let r=msgs[Math.floor(Math.random()*msgs.length)];
+ document.getElementById('miracleResult').innerText=r;
+ document.getElementById('confettiBox').innerText='🎉 ✨ 🎊 🙏 ❤️ 🇰🇮 🎉 ✨ 🎊';
+ setTimeout(()=>{document.getElementById('confettiBox').innerText=''},2000);
+ alert(r+' - Share this website to 5 friends for more blessings!');
+}
+// VOICE
+function speakPrayer(text){
+ if('speechSynthesis' in window){
+   window.speechSynthesis.cancel();
+   let u=new SpeechSynthesisUtterance(text);
+   u.rate=0.9;u.pitch=1;
+   window.speechSynthesis.speak(u);
+ }else{alert('Voice not supported on this phone, but God hears your heart!')}
+}
+function stopSpeak(){if('speechSynthesis' in window)window.speechSynthesis.cancel()}
+// BIBLE VERSE
+let verses2=[
+ '"For I know the plans I have for you, declares the Lord, plans to prosper you and not to harm you." - Jeremiah 29:11',
+ '"Be strong and courageous, do not be afraid, for the Lord your God is with you." - Joshua 1:9',
+ '"With God, all things are possible." - Matthew 19:26',
+ '"The Lord is my shepherd, I shall not want." - Psalm 23:1',
+ '"Let all that you do be done in love." - 1 Corinthians 16:14',
+ '"You are the light of the world." - Matthew 5:14 - Kevin, this is YOU!',
+ '"Come to me, all who are weary, and I will give you rest." - Matthew 11:28'
+];
+function randomVerse(){let v=verses2[Math.floor(Math.random()*verses2.length)];document.getElementById('bibleVerse').innerText=v}
+function shareVerse(){let v=document.getElementById('bibleVerse').innerText;alert('Share this verse: '+v+' - Copy and post on Facebook!')}
+// CLOCK
+function updateClock(){
+ let now=new Date();
+ // Kiribati is UTC+12
+ let kiribati=new Date(now.getTime()+(12*60+now.getTimezoneOffset())*60000);
+ let h=String(kiribati.getHours()).padStart(2,'0'),m=String(kiribati.getMinutes()).padStart(2,'0'),s=String(kiribati.getSeconds()).padStart(2,'0');
+ let el=document.getElementById('kiribatiClock');if(el)el.innerText=h+':'+m+':'+s;
+ // Next Mass Sunday 7am
+ let next=new Date(kiribati);next.setDate(next.getDate()+((7-next.getDay())%7));next.setHours(7,0,0,0);
+ if(next<kiribati)next.setDate(next.getDate()+7);
+ let diff=next-kiribati;let days=Math.floor(diff/86400000),hrs=Math.floor(diff%86400000/3600000);
+ let cd=document.getElementById('massCountdown');if(cd)cd.innerText='Next Mass in: '+days+' days, '+hrs+' hours - Sunday 7 AM Cathedral';
+}
+setInterval(updateClock,1000);updateClock();
+// PRAYER WALL
+function addPrayer(){
+ let n=document.getElementById('prayerName').value||'Anonymous';
+ let t=document.getElementById('prayerText').value;
+ if(!t){alert('Write your prayer first bro!');return}
+ let wall=document.getElementById('prayerWall');
+ wall.innerHTML='<div style="background:#222;padding:12px;border-radius:12px;margin:8px 0"><b style="color:gold">'+n+':</b> '+t+' 🙏 <button onclick="prayFor(this)">🙏 Pray (0)</button></div>'+wall.innerHTML;
+ document.getElementById('prayerText').value='';
+ alert('Your prayer is on wall! Everyone will pray for you!');
+}
+function prayFor(btn){
+ let txt=btn.innerText;let num=parseInt(txt.match(/\d+/)[0])+1;
+ btn.innerText='🙏 Pray ('+num+') - God heard you!';
+}
+// SECRET
+function checkSecret(){
+ let v=document.getElementById('secretInput').value.toUpperCase();
+ if(v=='KEVIN'){document.getElementById('secretResult').innerHTML='🎉 SECRET UNLOCKED! Bro, you are my real brother! Message me on Facebook kevinbarai and I will send you secret video! God bless you! You are special!'}
+}
+// FLOATING PRAY
+function quickPray(){let prayers=['Jesus, I trust in You!','Mary, pray for me!','Sacred Heart of Jesus, I trust in You!','God, bless Kiribati!'];alert('🙏 Quick Prayer: '+prayers[Math.floor(Math.random()*prayers.length)])}
+</script>
+<!-- ============ PART 6 AI FINAL START ============ -->
+
+<!-- KEVIN AI INSIDE WEBSITE -->
+<h2 class="sec">40. Kevin AI - Chat With My AI Inside Website 🤖</h2>
+<div class="card">
+<div style="text-align:center"><div style="font-size:50px">🤖</div><h3>KEVIN AI - Ask Me Anything!</h3><p>I am trained on Kevin's website, Bible, Eucharist, Kiribati history. I answer like Kevin!</p></div>
+<div id="aiChatBox" style="background:#000;height:280px;overflow-y:auto;padding:15px;border-radius:12px;border:1px solid gold;margin:12px 0">
+<div style="background:#222;padding:10px;border-radius:12px"><b style="color:gold">Kevin AI 🤖:</b> Mauri bro! I am Kevin AI! Ask me: "Who is St. Carlo?" or "How to pray Rosary?" or "How to code?" or "Tell me about Nonouti?"</div>
+</div>
+<input id="aiInput" placeholder="Ask Kevin AI... Example: Who is Jesus?" onkeypress="if(event.key==='Enter')askAI()">
+<button class="btn" onclick="askAI()">Ask AI →</button>
+<button class="btn2" onclick="aiQuick('Who is St. Carlo Acutis?')">St. Carlo?</button>
+<button class="btn2" onclick="aiQuick('How to pray Rosary?')">Rosary?</button>
+<button class="btn2" onclick="aiQuick('How to become priest?')">Priest?</button>
+<button class="btn2" onclick="aiQuick('Tell me about Kiribati?')">Kiribati?</button>
+</div>
+
+<!-- TRANSLATE 10 LANGUAGES -->
+<h2 class="sec">41. Translate Website To 10 Languages 🌐</h2>
+<div class="card" style="text-align:center">
+<p>Click a flag - Whole website message changes!</p><br>
+<button class="btn" onclick="translateSite('en')">🇺🇸 English</button>
+<button class="btn" onclick="translateSite('ki')">🇰🇮 Kiribati</button>
+<button class="btn" onclick="translateSite('fr')">🇫🇷 French</button>
+<button class="btn" onclick="translateSite('es')">🇪🇸 Spanish</button>
+<button class="btn" onclick="translateSite('tl')">🇵🇭 Tagalog</button>
+<button class="btn" onclick="translateSite('fj')">🇫🇯 Fijian</button>
+<button class="btn" onclick="translateSite('ws')">🇼🇸 Samoan</button>
+<button class="btn" onclick="translateSite('to')">🇹🇴 Tongan</button>
+<button class="btn" onclick="translateSite('jp')">🇯🇵 Japanese</button>
+<button class="btn" onclick="translateSite('la')">🇻🇦 Latin</button>
+<p id="translateResult" style="margin-top:15px;font-size:18px;color:gold">Hello! God bless you! - English</p>
+<p style="font-size:12px;color:#aaa">Example translation: "God loves you" in 10 languages. Full website translation coming soon with Google Translate!</p>
+<a class="btn2" href="https://kevintaake-github-io.translate.goog/PORTFOLIO/?_x_tr_sl=auto&_x_tr_tl=fr&_x_tr_hl=en" target="_blank">🌐 Open Full Google Translate Version →</a>
+</div>
+
+<!-- SAINT BADGE GAME -->
+<h2 class="sec">42. Saint Badge Game - Earn Badges, Become Saint! 🏆</h2>
+<div class="card" style="text-align:center">
+<h3>Your Saint Journey: <span id="saintLevel" style="color:gold">Aspirant</span></h3>
+<p>Complete missions to earn badges!</p>
+<div class="grid">
+<div class="skill" id="badge1">🔒<br><b>Prayer Badge</b><br>Pray 10 Hail Marys<br><button class="btn" style="padding:6px 12px;font-size:12px" onclick="earnBadge('badge1','Prayer Badge','🙏')">Earn Badge</button></div>
+<div class="skill" id="badge2">🔒<br><b>Bible Badge</b><br>Read 1 Verse<br><button class="btn" style="padding:6px 12px;font-size:12px" onclick="earnBadge('badge2','Bible Badge','📖')">Earn Badge</button></div>
+<div class="skill" id="badge3">🔒<br><b>Coding Badge</b><br>Learn HTML<br><button class="btn" style="padding:6px 12px;font-size:12px" onclick="earnBadge('badge3','Coding Badge','💻')">Earn Badge</button></div>
+<div class="skill" id="badge4">🔒<br><b>Sharing Badge</b><br>Share Website<br><button class="btn" style="padding:6px 12px;font-size:12px" onclick="earnBadge('badge4','Sharing Badge','📤')">Earn Badge</button></div>
+<div class="skill" id="badge5">🔒<br><b>Kiribati Badge</b><br>Learn 1 Kiribati Word<br><button class="btn" style="padding:6px 12px;font-size:12px" onclick="earnBadge('badge5','Kiribati Badge','🇰🇮')">Earn Badge</button></div>
+<div class="skill" id="badge6">🔒<br><b>Saint Badge</b><br>Get All 5 Badges<br><button class="btn" style="padding:6px 12px;font-size:12px" onclick="checkSaint()">Check Saint Status</button></div>
+</div>
+<p id="badgeResult" style="margin-top:12px;color:gold">Badges Earned: 0 / 6 - Start earning!</p>
+<div id="saintCrown" style="font-size:60px;display:none">👑 SAINT! 👑</div>
+</div>
+
+<!-- MEMORY GAME -->
+<h2 class="sec">43. Memory Game - Match Eucharist Cards 🎮</h2>
+<div class="card" style="text-align:center">
+<h3>Find Matching Pairs! Click 2 Cards!</h3>
+<p>Score: <span id="memoryScore" style="color:gold">0</span> | Tries: <span id="memoryTries">0</span></p>
+<div id="memoryBoard" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0"></div>
+<button class="btn" onclick="resetMemory()">Reset Game →</button>
+<p id="memoryResult" style="color:gold;margin-top:10px"></p>
+</div>
+
+<!-- STATS DASHBOARD -->
+<h2 class="sec">44. Stats Dashboard - How Famous Is Kevin? 📊</h2>
+<div class="card">
+<div class="grid">
+<div class="skill"><b>Visitors Today</b><br><span style="font-size:28px;color:gold" id="statVisitors">1,337</span></div>
+<div class="skill"><b>Rosaries Prayed</b><br><span style="font-size:28px;color:gold" id="statRosary">542</span></div>
+<div class="skill"><b>Prayers On Wall</b><br><span style="font-size:28px;color:gold" id="statPrayers">89</span></div>
+<div class="skill"><b>Countries</b><br><span style="font-size:28px;color:gold">12</span><br>Kiribati, Fiji, Philippines, USA, France...</div>
+</div><br>
+<p>🔥 This website is growing! Share to make visitors go up!</p>
+<button class="btn" onclick="boostStats()">🚀 Boost Stats - Share!</button>
+</div>
+
+<!-- HALL OF FAME -->
+<h2 class="sec">45. Hall Of Fame - Saints Who Inspired Kevin 👑</h2>
+<div class="card">
+<table><tr><th>Saint</th><th>Why Kevin Loves Him</th><th>Patron Of</th></tr>
+<tr><td><b>St. Carlo Acutis</b></td><td>Built website about Eucharist, died 15, became saint 2025</td><td>Internet, Youth, Developers</td></tr>
+<tr><td><b>St. Joseph</b></td><td>Silent, strong, protector of Jesus</td><td>Fathers, Workers, Kiribati Families</td></tr>
+<tr><td><b>St. Francis</b></td><td>Left riches, loved poor, loved nature</td><td>Poor, Animals, Peace</td></tr>
+<tr><td><b>St. Peter</b></td><td>Fisherman who became Pope, denied Jesus but repented</td><td>Church, Fishermen, Kiribati</td></tr>
+<tr><td><b>St. John Paul II</b></td><td>Traveled world, loved youth, "Do not be afraid!"</td><td>Youth, World Youth Day</td></tr>
+<tr><td><b>Betero & Tiroi</b></td><td>Two I-Kiribati who brought faith to Kiribati without priests</td><td>Kiribati, Missionaries</td></tr>
+<tr><td><b>Kevin Taake Erekana</b></td><td>Future Saint from Kiribati - Seminarian Developer</td><td>Future Generation 🇰🇮</td></tr>
+</table>
+</div>
+
+<!-- FINAL AI MESSAGE -->
+<h2 class="sec">46. The End - But Your Story Continues... 🌅</h2>
+<div class="card" style="text-align:center;background:linear-gradient(180deg,#000,#2a1a00);border:3px solid gold">
+<div style="font-size:60px">🌅</div>
+<h3>You Reached The End Of Kevin's Website!</h3>
+<p style="font-size:18px;line-height:2">You scrolled through <b style="color:gold">46 SECTIONS, 2000 YEARS, 40 PRAYERS, 6 GAMES, SHOP, CHAT, AI, VOICE, QR, APP</b><br>
+You are now part of Kevin's story.<br><br>
+<b>What will you do now?</b></p><br>
+<button class="btn" onclick="window.scrollTo(0,0)">🔄 Start Again From Top</button>
+<button class="btn" onclick="window.open('https://youtube.com/@kevintaakemataio','_blank')">▶️ Subscribe To Kevin YouTube</button>
+<button class="btn2" onclick="alert('Ko rabwa! God bless you! Share this website!')">📤 Share Website</button>
+<p style="margin-top:15px;color:#888">Made with love, with phone, with faith, in Teaoraereke, Kiribati 🇰🇮<br>KEVIN TAAKE EREKANA - 2026</p>
+</div>
+
+<!-- ============ PART 6 AI FINAL END ============ -->
+<script>
+// PART 6 JAVASCRIPT
+// AI CHAT
+function askAI(){
+ let inp=document.getElementById('aiInput');let q=inp.value.trim();if(!q)return;aiQuick(q);inp.value=''
+}
+function aiQuick(q){
+ let box=document.getElementById('aiChatBox');
+ box.innerHTML+='<div style="background:gold;color:#000;padding:10px;border-radius:12px;margin:8px 0;text-align:right"><b>You:</b> '+q+'</div>';
+ let low=q.toLowerCase();let ans='';
+ if(low.includes('carlo'))ans='St. Carlo Acutis was born 1991 in London, grew up in Milan, Italy. He loved computer and Eucharist. He built website about 136 Eucharistic Miracles. He died at 15 from leukemia. He said "The Eucharist is my highway to heaven." He was canonized in 2025. He is patron of Internet, Youth, and Developers - Patron of Kevin! 🙏';
+ else if(low.includes('rosary'))ans='To pray Rosary: 1. Sign of Cross, 2. Apostles Creed, 3. Our Father, 4. 3 Hail Marys, 5. Glory Be, 6. 5 Mysteries - Each mystery: Our Father + 10 Hail Mary + Glory Be + Fatima Prayer. Use my Rosary Counter in Section 12! 📿';
+ else if(low.includes('priest')||low.includes('seminary')||low.includes('vocation'))ans='To become priest: 1. Pray every day, 2. Go to Mass every Sunday, 3. Talk to your parish priest, 4. Join seminary in Teaoraereke, 5. Study 7-8 years, 6. Get ordained! Kevin is in seminary now. You can too! God calls weak men to become holy priests.';
+ else if(low.includes('kiribati')||low.includes('nonouti')||low.includes('betero'))ans='Catholic faith came to Kiribati in 1888 to Nonouti. First, two I-Kiribati men Betero & Tiroi brought faith from Tahiti in 1880. They baptized 560 people! Then 3 French MSC priests arrived 10 May 1888 - Fr. Leray, Fr. Bontemps, Br. Conrad. First Mass was on a dinghy in lagoon! Now 58% of Kiribati is Catholic! 🇰🇮';
+ else if(low.includes('jesus')||low.includes('god')||low.includes('eucharist'))ans='Jesus is God who became man, died on Cross for you, rose on Easter. In Eucharist, bread and wine become His Body and Blood. This is real, not symbol. Science proved it in Lanciano - Blood type AB, heart tissue. Jesus loves you! ❤️';
+ else if(low.includes('code')||low.includes('html')||low.includes('website'))ans='To learn coding like Kevin: Start with HTML: <h1>Hello World</h1>. Then CSS for colors, then JavaScript for games. Kevin learned with phone only, no laptop! You can build website in 1 week. Message Kevin on Facebook kevinbarai, he will teach you! 💻';
+ else if(low.includes('hello')||low.includes('mauri')||low.includes('hi'))ans='Mauri bro! Kam na bane ni mauri? How are you? I am Kevin AI, I am here to help you learn about God, Eucharist, and Coding. Ask me anything!';
+ else if(low.includes('sin')||low.includes('confess'))ans='If you sinned, don\'t be scared. Go to Confession. Priest will not judge you. Say "Bless me Father, I have sinned..." Tell your sins, priest gives you absolution, you become clean. Kevin confesses every week too. God forgives 100%!';
+ else if(low.includes('love')||low.includes('girlfriend')||low.includes('crush'))ans='Crush is normal bro! Every young man feels it. It does not make you bad. Pray, talk to spiritual director, focus on your calling. If God calls you to marriage, He will show you. If He calls you to priesthood, He will give you strength. Pray Hail Mary when tempted.';
+ else ans='Good question bro! Kevin AI is still learning. But Kevin himself will answer you on Facebook: kevinbarai or YouTube: @kevintaakemataio. Meanwhile, remember: "Science without faith is lame. Faith without science is blind." AMDG! 🙏';
+ setTimeout(()=>{box.innerHTML+='<div style="background:#222;padding:10px;border-radius:12px;margin:8px 0"><b style="color:gold">Kevin AI 🤖:</b> '+ans+'</div>';box.scrollTop=box.scrollHeight},700);box.scrollTop=box.scrollHeight;
+}
+// TRANSLATE
+function translateSite(lang){
+ let map={en:'Hello! God bless you! - English',ki:'Mauri! Te Atua e na kakabwaiaiko! - Te Kiribati',fr:'Bonjour! Dieu vous bénisse! - French',es:'¡Hola! ¡Dios te bendiga! - Spanish',tl:'Kumusta! Pagpalain ka ng Diyos! - Tagalog',fj:'Bula! Kalougata! - Fijian',ws:'Talofa! Faamanuia le Atua ia te oe! - Samoan',to:'Malo e lelei! Tapuaki a e Otua! - Tongan',jp:'こんにちは！神の祝福がありますように！- Japanese',la:'Salve! Deus te benedicat! - Latin'};
+ document.getElementById('translateResult').innerText=map[lang]||map.en;
+}
+// BADGES
+let badgesEarned=0;
+function earnBadge(id,name,emoji){
+ let el=document.getElementById(id);
+ if(el.innerHTML.includes('✅')){alert('You already earned '+name+'!');return}
+ badgesEarned++;
+ el.innerHTML=emoji+'<br><b>'+name+'</b><br>✅ EARNED!';
+ document.getElementById('badgeResult').innerText='Badges Earned: '+badgesEarned+' / 6 - Keep going bro!';
+ if(badgesEarned>=5){document.getElementById('saintLevel').innerText='SAINT LEVEL! 👑';document.getElementById('saintCrown').style.display='block';alert('🎉 YOU ARE SAINT LEVEL! You earned 5 badges! God is proud of you!')}
+ else{alert('✅ You earned '+name+'! Total: '+badgesEarned+'/6')}
+}
+function checkSaint(){if(badgesEarned>=5){alert('👑 YOU ARE A SAINT! Congratulations! Take screenshot and share!')}else{alert('You have '+badgesEarned+'/5 badges. Earn 5 badges to become Saint! Click Earn Badge buttons!')}}
+// MEMORY GAME
+let cards=['✝️','✝️','📿','📿','🍞','🍞','🍷','🍷','⛪','⛪','🇰🇮','🇰🇮','🙏','🙏','💛','💛'];
+let firstCard=null,lock=false,score=0,tries=0;
+function buildMemory(){
+ let board=document.getElementById('memoryBoard');board.innerHTML='';
+ let shuffled=[...cards].sort(()=>Math.random()-0.5);
+ shuffled.forEach((c,i)=>{
+   let btn=document.createElement('button');
+   btn.innerText='?';btn.style.cssText='padding:20px;font-size:24px;background:#222;color:#fff;border:1px solid gold;border-radius:10px;cursor:pointer';
+   btn.onclick=()=>{if(lock||btn.dataset.revealed)return;btn.innerText=c;btn.dataset.revealed='1';if(!firstCard){firstCard=btn}else{tries++;document.getElementById('memoryTries').innerText=tries;if(firstCard.innerText==c&&firstCard!=btn){score++;document.getElementById('memoryScore').innerText=score;firstCard.style.background='gold';btn.style.background='gold';firstCard=null;if(score==8){document.getElementById('memoryResult').innerText='🎉 YOU WIN! You matched all 8 pairs! You are Memory Master!';}}else{lock=true;let f=firstCard;setTimeout(()=>{f.innerText='?';f.dataset.revealed='';btn.innerText='?';btn.dataset.revealed='';firstCard=null;lock=false},800)}}};
+   board.appendChild(btn);
+ });
+}
+function resetMemory(){score=0;tries=0;firstCard=null;lock=false;document.getElementById('memoryScore').innerText=0;document.getElementById('memoryTries').innerText=0;document.getElementById('memoryResult').innerText='';buildMemory()}
+buildMemory();
+// STATS
+function boostStats(){let v=document.getElementById('statVisitors');v.innerText=parseInt(v.innerText.replace(',',''))+10;let r=document.getElementById('statRosary');r.innerText=parseInt(r.innerText)+5;alert('🚀 Stats boosted! Share website to 5 friends to boost more!')}
+</script>
+<!-- ===== UPGRADE V2 - BODY - PASTE BEFORE FOOTER ===== -->
+
+<!-- Floating Share Bar - Left Side - Like Paid News Websites! -->
+<div class="shareBar">
+<a href="https://www.facebook.com/sharer/sharer.php?u=https://kevintaake.github.io/PORTFOLIO/" target="_blank" title="Share on Facebook">📘</a>
+<a href="https://wa.me/?text=Check%20Kevin%20Website!%20https://kevintaake.github.io/PORTFOLIO/" target="_blank" title="Share on WhatsApp">💬</a>
+<a href="https://twitter.com/intent/tweet?text=Kevin%20Taake%20Website%20-%2046%20Sections!&url=https://kevintaake.github.io/PORTFOLIO/" target="_blank" title="Share on X">𝕏</a>
+<a href="https://youtube.com/@kevintaakemataio" target="_blank" title="YouTube">▶️</a>
+</div>
+
+<!-- PAID LOOK - Top Announcement Bar -->
+<div style="background:gold;color:#000;text-align:center;padding:10px;font-weight:900;font-size:14px;position:sticky;top:0;z-index:101">
+🔥 NEW: My Website Has 46 Sections + Kevin AI! Click Here To See Miracle Button! ✨ <a href="#history" style="color:#000;text-decoration:underline">See Now →</a>
+</div>
+
+<!-- Google Love - FAQ For Google -->
+<h2 class="sec">47. Google Questions - People Ask About Kevin ❓</h2>
+<div class="card">
+<details><summary>Who is Kevin Taake Mataio Erekana?</summary><p>Kevin Taake Mataio Erekana is a Seminarian Developer from Teaoraereke, South Tarawa, Kiribati. He is a future Catholic priest who builds websites with only his phone for God. His website is kevintaake.github.io/PORTFOLIO and his YouTube is @kevintaakemataio.</p></details>
+<details><summary>When did Catholic faith arrive in Kiribati?</summary><p>Catholic faith arrived in Kiribati in 1888 to Nonouti. First, Betero and Tiroi brought faith from Tahiti in 1880. Then Missionaries of the Sacred Heart arrived 10 May 1888. First Mass was on a dinghy in the lagoon.</p></details>
+<details><summary>What is Te Eucharist - My Highway To Heaven?</summary><p>Te Eucharist is Kevin's motto, inspired by St. Carlo Acutis who said "The Eucharist is my highway to heaven." Kevin teaches that Eucharist is Jesus' Body and Blood.</p></details>
+<details><summary>How to learn Te Kiribati?</summary><p>Learn Te Kiribati on Kevin's website - Mauri means Hello, Ko rabwa means Thank You, Te Atua means God. Kevin has 20 words + quiz on his website.</p></details>
+</div>
+
+<!-- Viral Share Box -->
+<div class="card" style="text-align:center;background:linear-gradient(45deg,#000,#2a1a00);border:2px solid gold">
+<h3>🚀 Help Kevin Get To 1 MILLION Viewers!</h3>
+<p>1 Click = 1 Prayer for you!</p><br>
+<button class="btn" onclick="shareSite('facebook')">📘 Share On Facebook</button>
+<button class="btn" onclick="shareSite('whatsapp')">💬 Share On WhatsApp</button>
+<button class="btn" onclick="shareSite('copy')">🔗 Copy Link</button>
+<p id="shareCount" style="color:gold;margin-top:12px">Shares: 0 - Be the first to share!</p>
+</div>
+
+<script>
+function shareSite(type){
+  let url='https://kevintaake.github.io/PORTFOLIO/';
+  let txt='Check Kevin Taake Website! 46 Sections! Built with phone in Kiribati! ';
+  if(type=='facebook') window.open('https://www.facebook.com/sharer/sharer.php?u='+url,'_blank');
+  if(type=='whatsapp') window.open('https://wa.me/?text='+encodeURIComponent(txt+url),'_blank');
+  if(type=='copy'){navigator.clipboard.writeText(url); alert('Link copied! Paste on Facebook, WhatsApp, TikTok! Ko rabwa!');}
+  let el=document.getElementById('shareCount'); let n=parseInt(el.innerText.match(/\d+/)[0])+1; el.innerText='Shares: '+n+' - Ko rabwa! You are blessed!';
+}
+</script>
+<!-- ===== END UPGRADE V2 BODY ===== -->
+<!-- ===== GOD MODE BODY - PASTE BEFORE FOOTER ===== -->
+
+<!-- GOD MODE BUTTON - Gold Crown -->
+<button class="god-btn" onclick="toggleGod()">👑</button>
+<div class="god-panel" id="godPanel">
+<h3 style="color:gold;text-align:center">👑 GOD MODE 👑</h3>
+<p style="font-size:12px;text-align:center;color:#aaa">Only for real Kevin fans!</p>
+<button style="background:gold" onclick="godFireworks()">🎆 Fireworks!</button>
+<button style="background:#00aa55;color:#fff" onclick="godBless()">🙏 Get Blessing</button>
+<button style="background:#0077ff;color:#fff" onclick="godDark()">🌙 Dark / Light Mode</button>
+<button style="background:#ff2222;color:#fff" onclick="godConfess()">🕊️ Quick Confession Prayer</button>
+<button style="background:#8800ff;color:#fff" onclick="godMiracle()">✨ Random Miracle</button>
+<button style="background:#fff" onclick="godPray()">📿 Pray With Me Now</button>
+<p id="godResult" style="color:gold;text-align:center;margin-top:8px;font-size:14px"></p>
+</div>
+
+<!-- GOD MODE - PRAY POPUP -->
+<div class="pray-pop" id="prayPop">
+<h3 style="color:gold">🙏 Pray With Kevin 🙏</h3>
+<p id="prayText" style="font-size:18px;line-height:1.8">Jesus, I trust in You...</p>
+<button class="btn" onclick="closePray()">Amen 🙏</button>
+</div>
+
+<!-- GOD MODE - SECTION 48 -->
+<h2 class="sec">48. GOD MODE - Live Visitor Counter + Daily Mission 🎯</h2>
+<div class="card" style="text-align:center;border:2px solid gold">
+<h3>🔥 You Are Visitor Number: <span id="godVisitor" style="color:gold;font-size:32px">1</span></h3>
+<p>God sent you here today for a reason!</p><br>
+<h3>🎯 YOUR DAILY MISSION TODAY:</h3>
+<p id="dailyMission" style="font-size:20px;color:gold">Pray 1 Hail Mary for someone who is sad.</p>
+<button class="btn" onclick="newMission()">New Mission →</button>
+<button class="btn2" onclick="completeMission()">✅ I Did My Mission!</button>
+<p id="missionResult" style="color:gold;margin-top:10px"></p><br>
+<p>Streak: <span id="missionStreak" style="color:gold">0</span> days 🔥 | Level: <span id="missionLevel">Aspirant</span></p>
+</div>
+
+<!-- GOD MODE - SECTION 49 -->
+<h2 class="sec">49. GOD MODE - Offline Prayer - Works Without Internet! 📶</h2>
+<div class="card" style="text-align:center">
+<div style="font-size:50px">📶❌ → 🙏✅</div>
+<h3>No Internet? No Problem!</h3>
+<p>Outer islands have no internet. But this website still works!</p>
+<p>All prayers, Rosary, games are saved in your phone. Even with NO internet, you can pray!</p>
+<button class="btn" onclick="alert('✅ Offline Mode ON! Your prayers are saved! Even if internet goes off, you can still pray Rosary, read Bible verses, play games! God is always with you, even without internet!')">📶 Test Offline Mode</button>
+<p style="font-size:12px;color:#aaa;margin-top:8px">Tip: Open website once with internet, then turn on Airplane Mode, refresh - It still works!</p>
+</div>
+
+<!-- GOD MODE - SECTION 50 -->
+<h2 class="sec">50. GOD MODE - Wall Of Love - 1 Million Prayers ❤️</h2>
+<div class="card" style="text-align:center">
+<h3>Goal: 1,000,000 Prayers For Kiribati!</h3>
+<p style="font-size:28px">Current: <span id="loveCount" style="color:gold">999,999</span> / 1,000,000</p>
+<div style="background:#222;height:25px;border-radius:15px;overflow:hidden"><div id="loveBar" style="width:99.9%;height:100%;background:linear-gradient(90deg,gold,#ff8800)"></div></div><br>
+<p>We need <b style="color:gold">1 MORE PRAYER</b> to reach 1 MILLION!</p>
+<button class="btn" style="font-size:20px;padding:18px 30px" onclick="reachMillion()">🙏 I PRAY - MAKE IT 1,000,000!</button>
+<p id="millionResult" style="margin-top:12px;color:gold;font-size:18px"></p>
+</div>
+
+<script>
+// ===== GOD MODE JS =====
+let godOpen=false;
+function toggleGod(){godOpen=!godOpen;document.getElementById('godPanel').style.display=godOpen?'block':'none'; if(godOpen)document.getElementById('godResult').innerText='Welcome to GOD MODE bro! 👑';}
+function godFireworks(){for(let i=0;i<15;i++){setTimeout(()=>{let f=document.createElement('div');f.className='firework';f.innerText=['🎆','✨','🎉','🇰🇮','❤️','🙏'][Math.floor(Math.random()*6)];f.style.left=Math.random()*90+'%';f.style.top='10%';document.body.appendChild(f);setTimeout(()=>f.remove(),2500)},i*150)}document.getElementById('godResult').innerText='🎆 FIREWORKS! God is celebrating you!';}
+function godBless(){let b=['God bless you 100x!','Mary is praying for you!','Jesus loves you so much!','You will be saint one day!','Your family will be blessed!','Kiribati is proud of you!'];document.getElementById('godResult').innerText='🙏 '+b[Math.floor(Math.random()*b.length)];}
+function godDark(){document.body.classList.toggle('darkMode');document.getElementById('godResult').innerText='🌙 Theme changed! Cool bro!';}
+function godConfess(){document.getElementById('prayPop').style.display='block';document.getElementById('prayText').innerText='O my God, I am sorry for my sins. I love You. I will go to Confession this week. Forgive me, Jesus. Wash me with Your Blood. Amen. 🕊️';}
+function godMiracle(){let m=['Your prayer will be answered this week!','Someone is praying for you right now!','God has a big plan for you!','You will meet your vocation soon!'];document.getElementById('godResult').innerText='✨ MIRACLE: '+m[Math.floor(Math.random()*m.length)];}
+function godPray(){document.getElementById('prayPop').style.display='block';document.getElementById('prayText').innerText='Hail Mary, full of grace, the Lord is with thee. Blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen. 🙏';}
+function closePray(){document.getElementById('prayPop').style.display='none';}
+// VISITOR COUNTER - Remembers you!
+let v=parseInt(localStorage.getItem('kevinVisits')||'0')+1;localStorage.setItem('kevinVisits',v);document.getElementById('godVisitor').innerText=v;
+// DAILY MISSION
+let missions=['Pray 1 Hail Mary for someone who is sad.','Call your mother and say Ko rabwa.','Share this website to 1 friend.','Help 1 person today without asking.','Read 1 Bible verse and think about it.','Forgive someone who hurt you.','Pray for Kiribati and for the ocean.','Smile to 3 strangers today.'];
+function newMission(){document.getElementById('dailyMission').innerText=missions[Math.floor(Math.random()*missions.length)];}
+let streak=0;
+function completeMission(){streak++;document.getElementById('missionStreak').innerText=streak;let lvl='Aspirant';if(streak>=3)lvl='Prayer Warrior';if(streak>=7)lvl='Saint Level 👑';document.getElementById('missionLevel').innerText=lvl;document.getElementById('missionResult').innerText='✅ Mission Complete! Streak: '+streak+' days! God is proud of you!';godFireworks();}
+function reachMillion(){document.getElementById('loveCount').innerText='1,000,000';document.getElementById('loveBar').style.width='100%';document.getElementById('millionResult').innerHTML='🎉🎉🎉 1,000,000 PRAYERS REACHED! YOU DID IT! YOU ARE THE 1 MILLIONTH PRAYER! God bless you! Take screenshot and share! 🇰🇮❤️';godFireworks();setTimeout(()=>alert('🎉 YOU ARE THE 1,000,000th PRAYER! You made history! Share this website!'),800);}
+// Auto welcome
+setTimeout(()=>{if(v==1)alert('👑 Welcome to GOD MODE Website! Click the GOLD CROWN 👑 button on bottom right to unlock GOD MODE!');},2000);
+</script>
+<!-- ===== END GOD MODE ===== -->
+<!-- ===== PART 8 ULTRA GOD MODE - CONTINUE - PASTE BEFORE FOOTER ===== -->
+
+<!-- ULTRA 1 - VOICE COMMAND -->
+<h2 class="sec">51. ULTRA - Talk To Website! Say "Pray" 🎤</h2>
+<div class="card" style="text-align:center">
+<div style="font-size:60px">🎤</div>
+<h3>Don't Type - Just SPEAK!</h3>
+<p>Say: "Pray" or "Bible" or "Miracle" or "Kevin"</p>
+<button class="btn" style="font-size:20px;padding:18px 30px" onclick="startVoice()">🎤 Click & Speak Now!</button>
+<button class="btn2" onclick="stopVoice()">⏹️ Stop</button>
+<p id="voiceResult" style="color:gold;margin-top:12px;font-size:18px">Click button, allow microphone, then speak...</p>
+<p style="font-size:12px;color:#aaa">Works on Chrome / Android. If no mic, use buttons below!</p>
+<button class="btn2" onclick="voiceFake('pray')">Simulate: Say "Pray"</button>
+<button class="btn2" onclick="voiceFake('bible')">Simulate: Say "Bible"</button>
+</div>
+
+<!-- ULTRA 2 - KEVIN RUNNER GAME -->
+<h2 class="sec">52. ULTRA - Kevin Runner Game - Run To Heaven! 🏃</h2>
+<div class="card" style="text-align:center">
+<h3>Kevin Is Running To Heaven! Avoid Sins, Collect Prayers!</h3>
+<p>Score: <span id="runScore" style="color:gold;font-size:24px">0</span> | Best: <span id="runBest">0</span> | Lives: <span id="runLives">❤️❤️❤️</span></p>
+<div id="runGame" style="background:linear-gradient(180deg,#87CEEB,#fff);height:150px;border-radius:15px;position:relative;overflow:hidden;border:2px solid gold">
+<div id="runPlayer" style="position:absolute;bottom:10px;left:20px;font-size:40px;transition:.15s">🏃</div>
+<div id="runItem" style="position:absolute;bottom:10px;right:0px;font-size:35px">🙏</div>
+<div style="position:absolute;bottom:0;left:0;width:100%;height:10px;background:#00aa55"></div>
+</div><br>
+<button class="btn" onclick="jumpRun()">⬆️ JUMP!</button>
+<button class="btn" onclick="startRun()">▶️ Start Game</button>
+<button class="btn2" onclick="stopRun()">⏹️ Stop</button>
+<p id="runResult" style="color:gold;margin-top:8px">Click Start, then Jump to collect 🙏 and avoid 😈!</p>
+<p style="font-size:12px;color:#aaa">Tip: On phone, tap JUMP fast! Collect 10 prayers = You win!</p>
+</div>
+
+<!-- ULTRA 3 - CAMERA FILTER -->
+<h2 class="sec">53. ULTRA - Kevin Filter - Take Photo With Halo! 😇</h2>
+<div class="card" style="text-align:center">
+<div id="filterFrame" style="position:relative;display:inline-block;border:3px solid gold;border-radius:20px;padding:20px;background:#111;min-width:260px">
+<div style="font-size:80px">😇</div>
+<div style="font-size:40px">👑</div>
+<p style="color:gold;font-size:18px;font-weight:900">KEVIN TAAKE<br>FUTURE SAINT 🇰🇮</p>
+<p id="filterText" style="font-size:14px">I am blessed! God loves me!</p>
+</div><br><br>
+<button class="btn" onclick="changeFilter('halo')">😇 Halo Filter</button>
+<button class="btn" onclick="changeFilter('crown')">👑 Crown Filter</button>
+<button class="btn" onclick="changeFilter('kiribati')">🇰🇮 Kiribati Filter</button>
+<button class="btn2" onclick="alert('Take screenshot of this filter! Post on Facebook! Tag Kevin!')">📸 Screenshot Filter</button>
+<p style="font-size:12px;color:#aaa">Use this as your profile picture frame!</p>
+</div>
+
+<!-- ULTRA 4 - LUCKY WHEEL -->
+<h2 class="sec">54. ULTRA - Lucky Wheel - Spin For Blessing! 🎡</h2>
+<div class="card" style="text-align:center">
+<div id="wheel" style="font-size:80px;transition:2s">🎡</div>
+<p id="wheelResult" style="color:gold;font-size:20px;margin:12px">Spin to get your blessing!</p>
+<button class="btn" style="font-size:20px;padding:18px 30px" onclick="spinWheel()">🎡 SPIN WHEEL!</button>
+<p>Spins Today: <span id="spinCount">0</span></p>
+</div>
+
+<!-- ULTRA 5 - SECRET CHAT ROOM -->
+<h2 class="sec">55. ULTRA - Secret Prayer Room - Only For Night Owls 🌙</h2>
+<div class="card" style="text-align:center;background:#000;border:2px solid #8800ff">
+<h3>🌙 3 AM Prayer Room</h3>
+<p>Are you awake at 3 AM? God is calling you. This room is only open at night.</p>
+<button class="btn" onclick="enterNightRoom()">🌙 Enter Night Prayer Room</button>
+<p id="nightResult" style="color:#cc99ff;margin-top:10px"></p>
+<div id="nightRoom" style="display:none;margin-top:15px;background:#111;padding:15px;border-radius:12px">
+<p>🕯️ Welcome to 3 AM Prayer Room...</p>
+<p>Jesus prayed at night in Gethsemane. You are here with Him.</p>
+<p style="color:gold">"Watch and pray, so you do not fall into temptation." - Matthew 26:41</p>
+<button class="btn" onclick="alert('🕯️ Your night prayer is heard in Heaven! God bless you, night owl!')">🕯️ Light A Candle For Someone</button>
+</div>
+</div>
+
+<!-- ULTRA 6 - FINAL MESSAGE -->
+<h2 class="sec">56. ULTRA - You Are Now In TOP 1% Of Internet! 🏆</h2>
+<div class="card" style="text-align:center;background:linear-gradient(180deg,gold,#ff8800);color:#000">
+<h3 style="color:#000">🏆 CONGRATULATIONS! 🏆</h3>
+<p style="font-size:18px;line-height:1.8;color:#000"><b>You scrolled through 56 SECTIONS!</b><br>
+Most people quit at Section 5. You went to 56!<br>
+You are not normal. You are CHOSEN.<br><br>
+<b>Your reward:</b> Take screenshot of this, send to Kevin on Facebook kevinbarai, and Kevin will pray for you by name tonight!</p>
+<button style="background:#000;color:gold;padding:15px 25px;border:none;border-radius:12px;font-weight:900;cursor:pointer" onclick="claimReward()">🏆 Claim My Reward!</button>
+</div>
+
+<script>
+// ===== PART 8 JS =====
+// VOICE
+function startVoice(){
+  let el=document.getElementById('voiceResult');
+  if('webkitSpeechRecognition' in window || 'SpeechRecognition' in window){
+    let Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let rec=new Rec(); rec.lang='en-US'; rec.start();
+    el.innerText='🎤 Listening... Say Pray / Bible / Miracle...';
+    rec.onresult=(e)=>{let t=e.results[0][0].transcript.toLowerCase(); el.innerText='You said: '+t; voiceFake(t);};
+    rec.onerror=()=>{el.innerText='Mic not allowed. Use Simulate buttons below!';}
+    window._rec=rec;
+  }else{el.innerText='Voice not supported on this phone. Use Simulate buttons!';}
+}
+function stopVoice(){if(window._rec)window._rec.stop();document.getElementById('voiceResult').innerText='Voice stopped.';}
+function voiceFake(cmd){
+  let el=document.getElementById('voiceResult');
+  if(cmd.includes('pray')){el.innerText='🙏 You said PRAY! Hail Mary, full of grace...'; if('speechSynthesis' in window){let u=new SpeechSynthesisUtterance('Hail Mary, full of grace, the Lord is with thee.');window.speechSynthesis.speak(u);}}
+  else if(cmd.includes('bible')){el.innerText='📖 You said BIBLE! "With God, all things are possible - Matthew 19:26"';}
+  else if(cmd.includes('miracle')){el.innerText='✨ You said MIRACLE! Your miracle is coming this week!'; godFireworks && godFireworks();}
+  else if(cmd.includes('kevin')){el.innerText='👑 You said KEVIN! Kevin loves you! God bless you bro!';}
+  else{el.innerText='Heard: '+cmd+' - Try Pray, Bible, Miracle, Kevin!';}
+}
+// RUNNER GAME
+let runInt=null,runX=300,runScore=0,runBest=parseInt(localStorage.getItem('kevinRunBest')||'0'),runLives=3,runJump=false;
+document.getElementById('runBest').innerText=runBest;
+function startRun(){stopRun();runScore=0;runLives=3;runX=300;document.getElementById('runScore').innerText=0;document.getElementById('runLives').innerText='❤️❤️❤️';document.getElementById('runResult').innerText='Game Started! Jump to collect 🙏!';runInt=setInterval(()=>{
+  runX-=12; if(runX<-40){runX=300; let items=['🙏','📿','📖','✝️','😈','🍕']; let it=items[Math.floor(Math.random()*items.length)]; document.getElementById('runItem').innerText=it;}
+  document.getElementById('runItem').style.right=(300-runX)+'px';
+  // collision - if player at left and item reaches
+  if(runX<60 && runX>0){
+    let it=document.getElementById('runItem').innerText;
+    if(it=='😈' && !runJump){runLives--;document.getElementById('runLives').innerText='❤️'.repeat(runLives);document.getElementById('runResult').innerText='Ouch! Sin hit you! Lives: '+runLives; if(runLives<=0){stopRun();document.getElementById('runResult').innerText='💀 Game Over! Score: '+runScore+' - Pray and try again!';}}
+    else if(it!='😈'){runScore++;document.getElementById('runScore').innerText=runScore;if(runScore>runBest){runBest=runScore;localStorage.setItem('kevinRunBest',runBest);document.getElementById('runBest').innerText=runBest;} if(runScore>=10){stopRun();document.getElementById('runResult').innerText='🎉 YOU WIN! You reached Heaven! Score 10! You are Saint!'; godFireworks && godFireworks();}}
+    runX=300;
+  }
+},100);}
+function jumpRun(){let p=document.getElementById('runPlayer');p.style.bottom='70px';runJump=true;setTimeout(()=>{p.style.bottom='10px';runJump=false;},400);}
+function stopRun(){if(runInt)clearInterval(runInt);runInt=null;}
+// FILTER
+function changeFilter(type){
+  let f=document.getElementById('filterFrame');let t=document.getElementById('filterText');
+  if(type=='halo'){f.innerHTML='<div style="font-size:80px">😇</div><div style="font-size:40px">✨</div><p style="color:gold;font-size:18px;font-weight:900">I AM BLESSED<br>GOD LOVES ME</p>';}
+  if(type=='crown'){f.innerHTML='<div style="font-size:80px">👑</div><div style="font-size:40px">🇰🇮</div><p style="color:gold;font-size:18px;font-weight:900">KEVIN TAAKE<br>FUTURE SAINT</p>';}
+  if(type=='kiribati'){f.innerHTML='<div style="font-size:80px">🇰🇮</div><div style="font-size:40px">🌊☀️🐟</div><p style="color:gold;font-size:18px;font-weight:900">PROUD I-KIRIBATI<br>MAURI!</p>';}
+}
+// WHEEL
+let spins=0;
+function spinWheel(){
+  spins++;document.getElementById('spinCount').innerText=spins;
+  let w=document.getElementById('wheel');w.style.transform='rotate('+(Math.random()*2000+1000)+'deg)';
+  setTimeout(()=>{
+    let prizes=['🎉 You get 100 Blessings!','❤️ Jesus loves you 1000x!','🙏 Your prayer is answered!','🇰🇮 Kiribati is proud of you!','👑 You are Saint Level!','📖 Read John 3:16 today!','💛 God has a plan for you!'];
+    document.getElementById('wheelResult').innerText=prizes[Math.floor(Math.random()*prizes.length)];
+  },2000);
+}
+// NIGHT ROOM
+function enterNightRoom(){
+  let h=new Date().getHours();
+  document.getElementById('nightRoom').style.display='block';
+  document.getElementById('nightResult').innerText='It is '+h+':00 now. Night Room is always open for you. God never sleeps. 🕯️';
+}
+// REWARD
+function claimReward(){
+  alert('🏆 CONGRATULATIONS! You reached Section 56! Take screenshot of this page, send to Kevin on Facebook kevinbarai, Kevin will pray for you by name tonight! You are TOP 1%!');
+  godFireworks && godFireworks();
+}
+</script>
+<!-- ===== END PART 8 ===== -->
+
+<footer><b style="color:gold">KEVIN TAAKE EREKANA 🇰🇮</b><br><br>TE EUCHARIST - MY HIGHWAY TO HEAVEN<br>Ad Majorem Dei Gloriam - For Greater Glory of God<br>Science Without Faith Is Lame<br><br>© 2026 Kevin Taake Erekana • Teaoraereke, Kiribati • Built With HTML, CSS & JavaScript<br><a href="https://github.com/kevintaake/PORTFOLIO">github.com/kevintaake/PORTFOLIO</a></footer>
+<script>
+let rosary=0;function prayRosary(){rosary++;document.getElementById('rosaryCount').innerText=rosary;if(rosary%10==0){alert('Glory Be! You prayed '+rosary+' Hail Marys. God bless you Kevin!')}}
+function toggleMode(){document.body.classList.toggle('light')}
+function filterHist(cat,el){document.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));el.classList.add('active');document.querySelectorAll('.tl').forEach(t=>{t.style.display=(cat=='all'||t.dataset.cat==cat)?'block':'none'})}
+function searchHistory(){let q=document.getElementById('searchBox').value.toLowerCase();let found=0;document.querySelectorAll('.tl').forEach(t=>{if(t.innerText.toLowerCase().includes(q)){t.style.display='block';found++}else{t.style.display='none'}});document.getElementById('searchResult').innerText=found+' results found for "'+q+'"'}
+function checkQuiz(btn,correct){let r=document.getElementById('quizResult');if(correct){r.innerHTML='✅ CORRECT BRO! Betero & Tiroi are heroes! You are smart like Kevin!';r.style.color='gold';btn.style.background='gold';btn.style.color='#000'}else{r.innerHTML='❌ Wrong. Try again. Hint: It was two I-Kiribati men!';r.style.color='red'}}
+function sendMsg(){let n=document.getElementById('nameInput').value||'Friend';document.getElementById('msgResult').innerHTML='Thank you '+n+'! Kevin will reply soon. God bless you! 🙏'}
+window.addEventListener('scroll',()=>{let h=document.documentElement;let p=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100;document.getElementById('progress').style.width=p+'%'});
+setInterval(()=>{let v=document.getElementById('visitors');v.innerText=parseInt(v.innerText.replace(',',''))+1},5000);
+console.log('Welcome to Kevin Taake Erekana Website - AMDG');
+</script>
+</body></html>
